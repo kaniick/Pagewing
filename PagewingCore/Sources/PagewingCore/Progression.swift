@@ -258,6 +258,13 @@ public struct LevelProgress: Sendable, Hashable {
         (Double(stories) / Double(max(storiesNeeded, 1)) + Double(stars) / Double(max(starsNeeded, 1))) / 2
     }
     public var isComplete: Bool { stories >= storiesNeeded && stars >= starsNeeded }
+
+    public init(stories: Int, storiesNeeded: Int, stars: Int, starsNeeded: Int) {
+        self.stories = stories
+        self.storiesNeeded = storiesNeeded
+        self.stars = stars
+        self.starsNeeded = starsNeeded
+    }
 }
 
 /// Everything that changed when a story was finished, for the celebration screen.

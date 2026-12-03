@@ -136,6 +136,11 @@ public struct SkipBudget: Sendable, Hashable {
     public var freeLeft: Int
     public var banked: Int
     public var total: Int { freeLeft + banked }
+
+    public init(freeLeft: Int, banked: Int) {
+        self.freeLeft = freeLeft
+        self.banked = banked
+    }
 }
 
 public enum Skips {
