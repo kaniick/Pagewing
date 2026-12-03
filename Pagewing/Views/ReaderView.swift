@@ -190,7 +190,9 @@ struct ReaderView: View {
         self.childID = childID
         self.demo = demo
         _story = State(initialValue: story)
-        _session = State(initialValue: ReaderSession(story: story))
+        let session = ReaderSession(story: story)
+        if demo == .quiz { session.phase = .quiz }
+        _session = State(initialValue: session)
     }
 
     var body: some View {
@@ -226,7 +228,7 @@ struct ReaderView: View {
     private func start() async {
         switch demo {
         case .reading?: session.beginDemo(wordsRead: 9)
-        case .quiz?: session.phase = .quiz
+        case .quiz?: break
         case .complete?:
             session.beginDemo(wordsRead: 0)
             finish(firstTry: story.questions.count)
