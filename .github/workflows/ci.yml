@@ -92,9 +92,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO -quiet
 
       - name: Test summary
-        if: failure()
+        if: always()
         run: |
-          xcrun xcresulttool get test-results summary --path TestResults.xcresult --compact || true
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult --compact | python3 -c '
+          import json, sys
+          s = json.load(sys.stdin)
+          print("App tests:", s.get("result"), "passed", s.get("passedTests"), "failed", s.get("failedTests"), "skipped", s.get("skippedTests"))' || true
           xcrun xcresulttool get test-results tests --path TestResults.xcresult --compact | python3 -c '
           import json, sys
           def walk(n, path=""):

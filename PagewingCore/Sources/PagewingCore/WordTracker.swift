@@ -59,6 +59,7 @@ public struct WordTracker: Sendable {
         return true
     }
 
+    @discardableResult
     public mutating func update(transcript: String) -> Bool {
         update(transcript: transcript.split(whereSeparator: { $0.isWhitespace }).map(String.init))
     }
