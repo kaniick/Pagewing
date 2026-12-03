@@ -55,7 +55,7 @@ struct PWTheme: Equatable {
     }
 
     static let lagoon = light(.lagoon, primary: "#166A84", deepInk: "#16303B", bg: "#EDF4F8", border: "#D6E4EC", tint: "#E0F0F5")
-    static let meadow = light(.meadow, primary: "#2C7A4B", deepInk: "#1B3324", bg: "#EFF6EC", border: "#D5E6D2", tint: "#E1F1E3",
+    static let meadow = light(.meadow, primary: "#276E43", deepInk: "#1B3324", bg: "#EFF6EC", border: "#D5E6D2", tint: "#E1F1E3",
                               readFill: "#DDF0FA", readInk: "#1F5F8A")
     static let sunset = light(.sunset, primary: "#A3432A", deepInk: "#3A2219", bg: "#FCF2EC", border: "#F0DCD0", tint: "#FBE5DA")
     static let berry = light(.berry, primary: "#7447AE", deepInk: "#2B1F3D", bg: "#F4EFFA", border: "#E3D9F1", tint: "#ECE3F8")

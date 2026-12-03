@@ -61,11 +61,18 @@ jobs:
             xcrun simctl ui "$sim" appearance light || true
             xcrun simctl install "$sim" "$APP"
             for screen in "$@"; do
-              xcrun simctl terminate "$sim" "$BUNDLE" 2>/dev/null || true
-              xcrun simctl launch "$sim" "$BUNDLE" -PWScreen "$screen"
-              sleep 7
-              xcrun simctl io "$sim" screenshot "shots/pagewing-$device-$screen.png"
-              echo "captured $device $screen"
+              out="shots/pagewing-$device-$screen.png"
+              for attempt in 1 2 3 4; do
+                xcrun simctl terminate "$sim" "$BUNDLE" 2>/dev/null || true
+                sleep 2
+                xcrun simctl launch "$sim" "$BUNDLE" -PWScreen "$screen"
+                sleep $((6 + attempt * 3))
+                xcrun simctl io "$sim" screenshot "$out"
+                # A blank frame (app still launching) compresses to almost nothing.
+                size=$(stat -f%z "$out")
+                echo "captured $device $screen attempt $attempt ($size bytes)"
+                [ "$size" -gt 150000 ] && break
+              done
             done
             xcrun simctl shutdown "$sim" || true
           }
