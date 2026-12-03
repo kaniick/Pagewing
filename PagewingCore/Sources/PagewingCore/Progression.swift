@@ -26,6 +26,10 @@ public struct Trophy: Sendable, Hashable, Identifiable {
         Trophy(id: "words-10k", name: "Word Mountain", emoji: "⛰️", detail: "Read 10,000 words aloud") { $0.wordsRead >= 10_000 },
         Trophy(id: "words-50k", name: "Word Galaxy", emoji: "🌌", detail: "Read 50,000 words aloud") { $0.wordsRead >= 50_000 },
         Trophy(id: "facts-5", name: "Fact Finder", emoji: "🔬", detail: "Finish 5 true-facts stories") { $0.nonfictionFinished >= 5 },
+        Trophy(id: "stars-25", name: "Star Gazer", emoji: "🌟", detail: "Have 25 stars") { $0.totalStars >= 25 },
+        Trophy(id: "stars-100", name: "Star Catcher", emoji: "💫", detail: "Have 100 stars") { $0.totalStars >= 100 },
+        Trophy(id: "stars-250", name: "Constellation", emoji: "🌠", detail: "Have 250 stars") { $0.totalStars >= 250 },
+        Trophy(id: "practice-10", name: "Word Wizard", emoji: "🪄", detail: "Master 10 practice words") { $0.wordsMastered >= 10 },
         Trophy(id: "made-for-me", name: "Starring Me", emoji: "⭐️", detail: "Read a story written just for you") { $0.generatedFinished >= 1 },
         Trophy(id: "level-4", name: "Taking Off", emoji: "🛩️", detail: "Reach level 4") { $0.level >= 4 },
         Trophy(id: "level-8", name: "High Flyer", emoji: "☁️", detail: "Reach level 8") { $0.level >= 8 },
@@ -117,6 +121,10 @@ public struct ReaderStats: Sendable, Hashable {
     public var currentStreak = 0
     public var bestStreak = 0
     public var level = 1
+    /// Stars from stories plus practice bonuses, before spending.
+    public var starsEarned = 0
+    public var starsSpent = 0
+    public var wordsMastered = 0
 
     public init() {}
 }
@@ -173,6 +181,59 @@ public enum Progression {
         Trophy.all.filter { $0.isEarned(stats) }
     }
 
+    /// Full stats from the family data. `totalStars` is the spendable balance:
+    /// stars earned (stories + practice bonuses) minus stars traded for skips.
+    public static func stats(for child: ChildProfile, in data: FamilyData, now: Date = Date(), calendar: Calendar = .current) -> ReaderStats {
+        var s = stats(for: child, records: data.records, now: now, calendar: calendar)
+        let wallet = data.wallet(for: child.id)
+        s.xp += wallet.bonusXP
+        s.starsEarned = s.totalStars + wallet.bonusStars
+        s.starsSpent = data.starSpends.filter { $0.childID == child.id }.reduce(0) { $0 + $1.stars }
+        s.totalStars = max(0, s.starsEarned - s.starsSpent)
+        s.wordsMastered = data.practice.filter { $0.childID == child.id && $0.isMastered }.count
+        return s
+    }
+
+    /// Trophies the child has: ones they qualify for now plus ones unlocked before (never revoked).
+    public static func trophies(for child: ChildProfile, in data: FamilyData, now: Date = Date(), calendar: Calendar = .current) -> Set<String> {
+        let current = Set(earnedTrophies(stats(for: child, in: data, now: now, calendar: calendar)).map(\.id))
+        return current.union(data.trophyUnlocks.filter { $0.childID == child.id }.map(\.trophyID))
+    }
+
+    /// Records any newly qualified trophies so they stay unlocked. Returns the new ones.
+    @discardableResult
+    public static func syncTrophies(childID: UUID, data: inout FamilyData, now: Date = Date(), calendar: Calendar = .current) -> [Trophy] {
+        guard let child = data.children.first(where: { $0.id == childID }) else { return [] }
+        let had = Set(data.trophyUnlocks.filter { $0.childID == childID }.map(\.trophyID))
+        let new = earnedTrophies(stats(for: child, in: data, now: now, calendar: calendar)).filter { !had.contains($0.id) }
+        data.trophyUnlocks += new.map { TrophyUnlock(childID: childID, trophyID: $0.id, date: now) }
+        return new
+    }
+
+    /// Stars needed at a level before moving up: two per required story, so readers who never spend
+    /// meet it naturally, but stars traded for skips at this level set progress back.
+    public static func starsToLevelUp(needed: Int) -> Int { 2 * max(1, needed) }
+
+    /// Stars earned from stories at the child's current level minus stars spent while at that level.
+    public static func levelStars(child: ChildProfile, data: FamilyData) -> Int {
+        let earned = data.records.filter { $0.childID == child.id && $0.level == child.level }.reduce(0) { $0 + $1.stars }
+        let spent = data.starSpends.filter { $0.childID == child.id && $0.level == child.level }.reduce(0) { $0 + $1.stars }
+        return max(0, earned - spent)
+    }
+
+    public static func levelProgress(child: ChildProfile, data: FamilyData) -> LevelProgress {
+        let needed = max(1, data.settings.storiesToLevelUp)
+        let base = levelProgress(child: child, records: data.records, needed: needed)
+        return LevelProgress(stories: base.done, storiesNeeded: needed,
+                             stars: min(levelStars(child: child, data: data), starsToLevelUp(needed: needed)),
+                             starsNeeded: starsToLevelUp(needed: needed))
+    }
+
+    public static func shouldLevelUp(child: ChildProfile, data: FamilyData) -> Bool {
+        guard shouldLevelUp(child: child, records: data.records, needed: data.settings.storiesToLevelUp) else { return false }
+        return levelStars(child: child, data: data) >= starsToLevelUp(needed: data.settings.storiesToLevelUp)
+    }
+
     /// The child moves up once they've finished `needed` different stories at their level
     /// with at least two stars, unless a parent locked their level.
     public static func shouldLevelUp(child: ChildProfile, records: [ReadingRecord], needed: Int) -> Bool {
@@ -186,6 +247,17 @@ public enum Progression {
         let good = Set(records.filter { $0.childID == child.id && $0.level == child.level && $0.stars >= 2 }.map(\.storyID))
         return (min(good.count, needed), needed)
     }
+}
+
+public struct LevelProgress: Sendable, Hashable {
+    public var stories: Int
+    public var storiesNeeded: Int
+    public var stars: Int
+    public var starsNeeded: Int
+    public var fraction: Double {
+        (Double(stories) / Double(max(storiesNeeded, 1)) + Double(stars) / Double(max(starsNeeded, 1))) / 2
+    }
+    public var isComplete: Bool { stories >= storiesNeeded && stars >= starsNeeded }
 }
 
 /// Everything that changed when a story was finished, for the celebration screen.
@@ -206,8 +278,8 @@ public enum Completion {
     ) -> CompletionResult? {
         guard let idx = data.children.firstIndex(where: { $0.id == childID }) else { return nil }
         let child = data.children[idx]
-        let before = Progression.stats(for: child, records: data.records, now: now, calendar: calendar)
-        let trophiesBefore = Set(Progression.earnedTrophies(before).map(\.id))
+        Progression.syncTrophies(childID: childID, data: &data, now: now, calendar: calendar)
+        let before = Progression.stats(for: child, in: data, now: now, calendar: calendar)
         let avatarsBefore = Set(Avatar.unlocked(xp: before.xp).map(\.id))
 
         let stars = Progression.stars(firstTryCorrect: firstTryCorrect, questionCount: questionCount)
@@ -231,13 +303,13 @@ public enum Completion {
         }
 
         var leveledUp: Int?
-        if Progression.shouldLevelUp(child: data.children[idx], records: data.records, needed: data.settings.storiesToLevelUp) {
+        if Progression.shouldLevelUp(child: data.children[idx], data: data) {
             data.children[idx].level += 1
             leveledUp = data.children[idx].level
         }
 
-        let after = Progression.stats(for: data.children[idx], records: data.records, now: now, calendar: calendar)
-        let newTrophies = Progression.earnedTrophies(after).filter { !trophiesBefore.contains($0.id) }
+        let after = Progression.stats(for: data.children[idx], in: data, now: now, calendar: calendar)
+        let newTrophies = Progression.syncTrophies(childID: childID, data: &data, now: now, calendar: calendar)
         let newAvatars = Avatar.unlocked(xp: after.xp).filter { !avatarsBefore.contains($0.id) }
         return CompletionResult(record: record, reward: reward, newTrophies: newTrophies, newAvatars: newAvatars, leveledUpTo: leveledUp)
     }

@@ -1,10 +1,10 @@
 import Foundation
 import PagewingCore
 
-/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night`.
+/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings`.
 /// Uses a throwaway family file in the temp folder, never the real one. Debug builds only.
 enum DemoMode {
-    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night }
+    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings }
 
     static var screen: Screen? {
         #if DEBUG
@@ -56,6 +56,31 @@ enum DemoMode {
         }
         if let i = data.children.firstIndex(where: { $0.id == leo.id }) { data.children[i].level = 8 }
         data.ledger.append(LedgerEntry(childID: ava.id, kind: .granted, minutes: -20, note: "Saturday cartoons"))
+
+        // Skips and practice: one earlier star trade (at level 2) and a few practice words.
+        let threeDaysAgo = cal.date(byAdding: .day, value: -3, to: now) ?? now
+        data.starSpends.append(StarSpend(childID: ava.id, date: threeDaysAgo, stars: 15, skips: 3, level: 2))
+        data.setWallet(SkipWallet(childID: ava.id, bankedSkips: screen == .trade ? 0 : 3))
+        let practice: [(String, String, String, Int, Int)] = [
+            ("enormous", "The enormous dog barked at the gate.", "Big Dog, Little Dog", 3, 1),
+            ("through", "The wind blew through the trees.", "The Windy Day", 2, 2),
+            ("castle", "Max built a castle out of boxes.", "Max Builds a Fort", 2, 0),
+            ("because", "She smiled because the sun came out.", "Rainy Day Puddles", 1, 0),
+            ("giant", "A giant snail sat on the path.", "The Snail Race", 2, 3)
+        ]
+        for (i, p) in practice.enumerated() {
+            var w = PracticeWord(childID: ava.id, word: p.0, display: p.0, sentence: p.1, storyTitle: p.2, skipCount: p.3,
+                                 date: cal.date(byAdding: .day, value: -i, to: now) ?? now)
+            w.successSessions = (0..<p.4).map { _ in UUID() }
+            w.successDates = (0..<p.4).map { cal.date(byAdding: .day, value: -$0, to: now) ?? now }
+            if p.4 >= PracticeWord.sessionsToMaster { w.masteredAt = now }
+            data.practice.append(w)
+        }
+        var added = PracticeWord(childID: ava.id, word: "laugh", display: "laugh", date: now, addedByParent: true)
+        added.successSessions = []
+        data.practice.append(added)
+        Progression.syncTrophies(childID: ava.id, data: &data)
+        Progression.syncTrophies(childID: leo.id, data: &data)
         try? store.save(data)
         return AppModel(store: store)
     }

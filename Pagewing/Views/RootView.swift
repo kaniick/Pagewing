@@ -183,6 +183,14 @@ struct DemoRootView: View {
             switch screen {
             case .library, .night:
                 NavigationStack { ChildHomeView(childID: ava.id, onParents: {}) }
+            case .practice:
+                NavigationStack { ChildHomeView(childID: ava.id, onParents: {}, startTab: .practice) }
+            case .skip:
+                ReaderView(story: story, childID: ava.id, demo: .skip)
+            case .trade:
+                ReaderView(story: story, childID: ava.id, demo: .trade)
+            case .skipsettings:
+                NavigationStack { SkipPracticeParentView(childID: ava.id) }
             case .reading:
                 ReaderView(story: story, childID: ava.id, demo: .reading)
             case .quiz:
@@ -199,6 +207,6 @@ struct DemoRootView: View {
                 NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
             }
         }
-        .pwTheme(screen == .parent || screen == .profiles ? .lagoon : model.theme(for: ava.id))
+        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings ? .lagoon : model.theme(for: ava.id))
     }
 }

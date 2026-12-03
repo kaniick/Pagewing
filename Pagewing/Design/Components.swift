@@ -177,6 +177,8 @@ struct PWBarButton: View {
     let title: String
     var prominent = false
     var dot = false
+    var badge: String?
+    var dimmed = false
     let action: () -> Void
 
     var body: some View {
@@ -187,10 +189,19 @@ struct PWBarButton: View {
                     if dot {
                         Circle().fill(Color(hex: "#E5484D")).frame(width: 8, height: 8).offset(x: 9, y: -3)
                     }
+                    if let badge {
+                        Text(badge)
+                            .font(PWFont.ui(11, .bold, relativeTo: .caption2))
+                            .foregroundStyle(dimmed ? pw.inkSoft : pw.skipFill)
+                            .padding(.horizontal, 5).frame(minWidth: 18, minHeight: 18)
+                            .background(dimmed ? pw.border : pw.skipInk, in: Capsule())
+                            .offset(x: 16, y: -8)
+                    }
                 }
                 Text(title).font(PWFont.ui(14, .semibold, relativeTo: .footnote))
             }
             .foregroundStyle(prominent ? pw.onPrimary : pw.ink)
+            .opacity(dimmed ? 0.5 : 1)
             .frame(maxWidth: .infinity, minHeight: 58)
             .background(prominent ? pw.primary : pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.tile, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: PWRadius.tile, style: .continuous).strokeBorder(prominent ? .clear : pw.border))
@@ -462,4 +473,24 @@ private struct PWListStyle: ViewModifier {
 
 extension View {
     func pwList() -> some View { modifier(PWListStyle()) }
+}
+
+/// A skipped word: coral tint, dashed outline and a skip icon (never colour alone).
+struct SkippedChip: View {
+    @Environment(\.pw) private var pw
+    let text: String
+    var size: CGFloat = 16
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
+        HStack(spacing: 5) {
+            Image(systemName: "forward.fill").font(.system(size: size * 0.6, weight: .bold))
+            Text(text).font(PWFont.ui(size, .semibold, relativeTo: .body))
+        }
+        .foregroundStyle(pw.skipInk)
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(pw.skipFill, in: shape)
+        .overlay(shape.strokeBorder(pw.skipInk, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
+        .accessibilityLabel("\(text), skipped")
+    }
 }

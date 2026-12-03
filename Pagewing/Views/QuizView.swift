@@ -165,6 +165,8 @@ struct CompletionView: View {
     let child: ChildProfile?
     let helps: Int
     let durationSeconds: Int
+    var skipped: [SkippedWord] = []
+    var onPractice: () -> Void = {}
     let next: Story?
     let onReadAgain: () -> Void
     let onNext: (Story) -> Void
@@ -227,6 +229,23 @@ struct CompletionView: View {
                     PWStatTile(value: "\(result.record.firstTryCorrect)/\(result.record.questionCount)", label: "questions")
                     PWStatTile(value: "\(helps)", label: helps == 1 ? "help" : "helps")
                     PWStatTile(value: durationText, label: "time")
+                }
+
+                if !skipped.isEmpty {
+                    PWCard(stroke: pw.skipInk.opacity(0.35)) {
+                        VStack(alignment: .leading, spacing: PWSpace.m) {
+                            PWEyebrow(text: "Words you skipped", color: pw.skipInk)
+                            FlowLayout(spacing: 8, lineSpacing: 8) {
+                                ForEach(Array(Set(skipped.map(\.display))).sorted(), id: \.self) { w in
+                                    SkippedChip(text: w)
+                                }
+                            }
+                            Text("They’re on your Practice list. Say each one 3 times on different days to master it.")
+                                .font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                            Button(action: onPractice) { Label("Practice now", systemImage: "mic.fill") }
+                                .buttonStyle(PWButtonStyle(kind: .secondary))
+                        }
+                    }
                 }
 
                 if result.leveledUpTo != nil || !result.newTrophies.isEmpty || !result.newAvatars.isEmpty {

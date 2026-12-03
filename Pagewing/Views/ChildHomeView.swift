@@ -2,14 +2,16 @@ import SwiftUI
 import PagewingCore
 
 struct ChildHomeView: View {
-    enum Shelf: Hashable { case mine, earlier, read }
+    enum Shelf: Hashable { case mine, earlier, read, practice }
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
     let childID: UUID
     var onParents: () -> Void = {}
+    var startTab: Shelf?
     @State private var reading: Story?
+    @State private var practice: PracticeRequest?
     @State private var showTrophies = false
     @State private var showLooks = false
     @State private var shelfTab: Shelf = .mine
@@ -22,6 +24,10 @@ struct ChildHomeView: View {
                 .fullScreenCover(item: $reading) { story in
                     ReaderView(story: story, childID: child.id).pwTheme(model.theme(for: child.id))
                 }
+                .fullScreenCover(item: $practice) { req in
+                    PracticeSessionView(childID: child.id, only: req.words).pwTheme(theme)
+                }
+                .onAppear { if let startTab { shelfTab = startTab } }
                 .sheet(isPresented: $showTrophies) { TrophiesView(childID: child.id).pwTheme(theme) }
                 .sheet(isPresented: $showLooks) { AvatarPickerView(childID: child.id).pwTheme(theme) }
         } else {
@@ -36,6 +42,7 @@ struct ChildHomeView: View {
         let mine = shelf.filter { !$0.isGenerated && $0.level == child.level }
         let earlier = shelf.filter { !$0.isGenerated && $0.level < child.level }
         let read = shelf.filter { model.isRead(storyID: $0.id, childID: child.id) }
+        let toPractise = model.practiceList(for: child.id).filter { !$0.isMastered }.count
         ScrollView {
             VStack(alignment: .leading, spacing: PWSpace.l) {
                 TopBar(child: child, xp: model.stats(for: child).xp, onLooks: { showLooks = true },
@@ -46,7 +53,8 @@ struct ChildHomeView: View {
                 PWTabs(tabs: [
                     .init(id: Shelf.read, title: "Read ✓", subtitle: "\(read.count) stories"),
                     .init(id: Shelf.mine, title: "Level \(child.level)", subtitle: "Your stories", dot: !made.isEmpty),
-                    .init(id: Shelf.earlier, title: "Warm-ups", subtitle: child.level > 1 ? "Levels 1–\(child.level - 1)" : "None yet")
+                    .init(id: Shelf.earlier, title: "Warm-ups", subtitle: child.level > 1 ? "Levels 1–\(child.level - 1)" : "None yet"),
+                    .init(id: Shelf.practice, title: "Practice", subtitle: toPractise == 1 ? "1 word" : "\(toPractise) words", dot: toPractise > 0)
                 ], selection: $shelfTab)
                 switch shelfTab {
                 case .mine:
@@ -65,6 +73,8 @@ struct ChildHomeView: View {
                         rows(earlier.filter { $0.level == level }, child: child)
                     }
                     if earlier.isEmpty { emptyNote("Warm-up stories from earlier levels appear here as you level up.") }
+                case .practice:
+                    PracticeTab(childID: child.id) { practice = PracticeRequest(words: $0) }
                 case .read:
                     if read.isEmpty {
                         emptyNote("Stories you finish land here, with your stars.")
@@ -106,7 +116,10 @@ struct ChildHomeView: View {
                     PWPill(icon: "dollarsign.circle.fill", text: RewardEngine.formatMoney(cents: balance.cents, currencyCode: child.rewards.currencyCode),
                            detail: "saved", style: .accentOutline)
                 }
-                PWPill(icon: "star.fill", text: "\(stats.totalStars)", detail: "stars")
+                PWPill(icon: "star.fill", text: "\(stats.totalStars)", detail: "stars to spend")
+                if model.wallet(for: child.id).bankedSkips > 0 {
+                    PWPill(icon: "forward.fill", text: "\(model.wallet(for: child.id).bankedSkips)", detail: "saved skips")
+                }
                 PWPill(icon: "flame.fill", text: "\(stats.currentStreak)", detail: stats.currentStreak == 1 ? "day" : "days")
             }
             .padding(.vertical, 2)
@@ -128,14 +141,25 @@ struct ChildHomeView: View {
                         HStack {
                             Text("Next: \(next.title)").font(PWFont.subhead).foregroundStyle(pw.ink)
                             Spacer()
-                            Text("\(progress.done)/\(progress.needed)").font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                            Text("\(progress.stories)/\(progress.storiesNeeded) · \(progress.stars)/\(progress.starsNeeded) ⭐").font(PWFont.caption).foregroundStyle(pw.inkSoft)
                         }
-                        PWProgressBar(value: Double(progress.done) / Double(max(progress.needed, 1)))
-                        Text("Finish \(max(progress.needed - progress.done, 0)) more with 2+ stars to level up")
+                        PWProgressBar(value: progress.fraction)
+                        Text(levelHint(progress))
                             .font(PWFont.caption).foregroundStyle(pw.inkSoft)
                     }
                 }
             }
+        }
+    }
+
+    private func levelHint(_ p: LevelProgress) -> String {
+        let stories = max(p.storiesNeeded - p.stories, 0)
+        let stars = max(p.starsNeeded - p.stars, 0)
+        switch (stories, stars) {
+        case (0, 0): return "Ready to level up!"
+        case (_, 0): return "Finish \(stories) more with 2+ stars to level up"
+        case (0, _): return "Earn \(stars) more ⭐ at this level to level up"
+        default: return "Finish \(stories) more with 2+ stars and earn \(stars) more ⭐ to level up"
         }
     }
 
@@ -295,7 +319,8 @@ struct TrophiesView: View {
         NavigationStack {
             if let child = model.child(childID) {
                 let stats = model.stats(for: child)
-                let earned = Trophy.all.filter { $0.isEarned(stats) }
+                let have = model.trophies(for: child)
+                let earned = Trophy.all.filter { have.contains($0.id) }
                 ScrollView {
                     VStack(alignment: .leading, spacing: PWSpace.l) {
                         PWCard {
@@ -319,7 +344,7 @@ struct TrophiesView: View {
                         }
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 158), spacing: 12)], spacing: 12) {
                             ForEach(Trophy.all) { trophy in
-                                TrophyCard(trophy: trophy, earned: trophy.isEarned(stats))
+                                TrophyCard(trophy: trophy, earned: have.contains(trophy.id))
                             }
                         }
                     }

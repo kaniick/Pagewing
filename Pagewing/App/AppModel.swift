@@ -50,6 +50,10 @@ final class AppModel {
         data.records.removeAll { $0.childID == childID }
         data.ledger.removeAll { $0.childID == childID }
         data.generatedStories.removeAll { $0.childID == childID }
+        data.starSpends.removeAll { $0.childID == childID }
+        data.wallets.removeAll { $0.childID == childID }
+        data.practice.removeAll { $0.childID == childID }
+        data.trophyUnlocks.removeAll { $0.childID == childID }
         save()
     }
 
@@ -105,15 +109,83 @@ final class AppModel {
     }
 
     func stats(for child: ChildProfile) -> ReaderStats {
-        Progression.stats(for: child, records: data.records)
+        Progression.stats(for: child, in: data)
     }
 
     func bestStars(storyID: String, childID: UUID) -> Int? {
         data.records.filter { $0.childID == childID && $0.storyID == storyID }.map(\.stars).max()
     }
 
-    func levelProgress(for child: ChildProfile) -> (done: Int, needed: Int) {
-        Progression.levelProgress(child: child, records: data.records, needed: data.settings.storiesToLevelUp)
+    func levelProgress(for child: ChildProfile) -> LevelProgress {
+        Progression.levelProgress(child: child, data: data)
+    }
+
+    /// Trophy ids the child has, including ones kept after spending stars.
+    func trophies(for child: ChildProfile) -> Set<String> {
+        Progression.trophies(for: child, in: data)
+    }
+
+    // MARK: Skips and practice
+
+    func skipBudget(childID: UUID, freeUsed: Int) -> SkipBudget {
+        guard let c = child(childID) else { return SkipBudget(freeLeft: 0, banked: 0) }
+        return Skips.budget(settings: c.rewards, freeUsedThisStory: freeUsed, banked: data.wallet(for: childID).bankedSkips)
+    }
+
+    /// Uses a free skip for this story, else a banked one. False when none are left.
+    func useSkip(childID: UUID, freeUsed: inout Int) -> Bool {
+        let ok = Skips.use(childID: childID, freeUsed: &freeUsed, data: &data)
+        if ok { save() }
+        return ok
+    }
+
+    func canBuySkips(childID: UUID) -> Skips.BuyResult { Skips.canBuy(childID: childID, data: data) }
+
+    @discardableResult
+    func buySkips(childID: UUID) -> Skips.BuyResult {
+        let r = Skips.buy(childID: childID, data: &data)
+        save()
+        return r
+    }
+
+    func wallet(for childID: UUID) -> SkipWallet { data.wallet(for: childID) }
+
+    func starSpends(for childID: UUID) -> [StarSpend] { data.starSpends.filter { $0.childID == childID }.sorted { $0.date > $1.date } }
+
+    func recordSkips(_ words: [SkippedWord], story: Story, childID: UUID) {
+        guard !words.isEmpty else { return }
+        Practice.record(words, story: story, childID: childID, data: &data)
+        save()
+    }
+
+    func practiceList(for childID: UUID) -> [PracticeWord] { Practice.list(for: childID, data: data) }
+
+    @discardableResult
+    func practiceSuccess(wordID: UUID, session: UUID) -> Practice.Outcome {
+        let r = Practice.success(wordID: wordID, session: session, data: &data)
+        save()
+        return r
+    }
+
+    @discardableResult
+    func addPracticeWord(_ text: String, childID: UUID) -> Bool {
+        let ok = Practice.add(text, childID: childID, data: &data)
+        if ok { save() }
+        return ok
+    }
+
+    func deletePracticeWord(_ id: UUID) {
+        data.practice.removeAll { $0.id == id }
+        save()
+    }
+
+    func clearPractice(childID: UUID) {
+        data.practice.removeAll { $0.childID == childID }
+        save()
+    }
+
+    func updateRewards(_ rewards: RewardSettings, for childID: UUID) {
+        edit(childID) { $0.rewards = rewards }
     }
 
     func finish(story: Story, childID: UUID, questionCount: Int, firstTryCorrect: Int, hearWordCount: Int, durationSeconds: Int) -> CompletionResult? {

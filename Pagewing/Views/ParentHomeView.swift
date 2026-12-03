@@ -174,10 +174,15 @@ struct ChildParentDetailView: View {
                     LabeledContent("Level", value: Level.number(child.level).title + (child.levelLocked ? " (locked)" : ""))
                     LabeledContent("Stories finished", value: "\(stats.storiesFinished)")
                     LabeledContent("Words read aloud", value: "\(stats.wordsRead)")
-                    LabeledContent("Stars", value: "\(stats.totalStars)")
+                    LabeledContent("Stars", value: "\(stats.totalStars) (earned \(stats.starsEarned), spent \(stats.starsSpent))")
                     LabeledContent("XP", value: "\(stats.xp)")
                     LabeledContent("Best streak", value: "\(stats.bestStreak) days")
-                    LabeledContent("Trophies", value: "\(Progression.earnedTrophies(stats).count) of \(Trophy.all.count)")
+                    LabeledContent("Trophies", value: "\(model.trophies(for: child).count) of \(Trophy.all.count)")
+                    NavigationLink {
+                        SkipPracticeParentView(childID: childID)
+                    } label: {
+                        LabeledContent("Skips & practice words", value: "\(model.practiceList(for: childID).filter { !$0.isMastered }.count) to practise")
+                    }
                 }
 
                 Section("Reward history") {

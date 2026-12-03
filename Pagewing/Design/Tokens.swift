@@ -30,6 +30,9 @@ struct PWTheme: Equatable {
     /// Words already read.
     let readFill: Color
     let readInk: Color
+    /// Words the reader skipped: coral tint, dashed outline and a skip icon, so it never relies on colour alone.
+    let skipFill: Color
+    let skipInk: Color
     let success: Color
     let danger: Color
 
@@ -51,6 +54,7 @@ struct PWTheme: Equatable {
                 primary: Color(hex: primary), onPrimary: .white, tint: Color(hex: tint), tintInk: Color(hex: primary),
                 accent: Color(hex: "#F2B33D"), accentSoft: Color(hex: "#FFF4DA"), accentInk: Color(hex: "#875500"),
                 readFill: Color(hex: readFill), readInk: Color(hex: readInk),
+                skipFill: Color(hex: "#FDE3DC"), skipInk: Color(hex: "#9E3418"),
                 success: Color(hex: "#2E9E6B"), danger: Color(hex: "#C94A45"))
     }
 
@@ -66,6 +70,7 @@ struct PWTheme: Equatable {
         ink: Color(hex: "#ECE6D6"), inkSoft: Color(hex: "#A3ABBA"), primary: Color(hex: "#7FB3CF"), onPrimary: Color(hex: "#0E1420"),
         tint: Color(hex: "#223049"), tintInk: Color(hex: "#9CC6DD"), accent: Color(hex: "#D9A743"), accentSoft: Color(hex: "#2C2919"),
         accentInk: Color(hex: "#E8C06A"), readFill: Color(hex: "#1D3A31"), readInk: Color(hex: "#A6DBC2"),
+        skipFill: Color(hex: "#3B2326"), skipInk: Color(hex: "#F4AE9F"),
         success: Color(hex: "#6CC79B"), danger: Color(hex: "#E58A84"))
 }
 

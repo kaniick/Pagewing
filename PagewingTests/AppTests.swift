@@ -85,6 +85,8 @@ final class AppTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(contrast(t.onPrimary, t.primary), 4.5, "\(id) button")
             XCTAssertGreaterThanOrEqual(contrast(t.tintInk, t.tint), 4.5, "\(id) chip")
             XCTAssertGreaterThanOrEqual(contrast(t.readInk, t.readFill), 4.5, "\(id) read words")
+            XCTAssertGreaterThanOrEqual(contrast(t.skipInk, t.skipFill), 4.5, "\(id) skipped words")
+            XCTAssertGreaterThanOrEqual(contrast(t.skipInk, t.surface), 4.5, "\(id) skipped outline and icon on the page")
             XCTAssertGreaterThanOrEqual(contrast(t.accentInk, t.accentSoft), 4.5, "\(id) badge")
             XCTAssertGreaterThanOrEqual(contrast(t.inkSoft, t.surface), 4.5, "\(id) secondary text")
         }
@@ -100,6 +102,38 @@ final class AppTests: XCTestCase {
         XCTAssertGreaterThan(model.stats(for: ava).xp, 0)
         XCTAssertNotNil(DemoMode.readerStory(in: model))
         XCTAssertNotNil(model.nextStory(after: try XCTUnwrap(DemoMode.readerStory(in: model)), for: ava))
+    }
+
+    @MainActor
+    func testModelSkipsAndPracticePersist() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("family.json")
+        let model = AppModel(store: FamilyStore(url: url))
+        let child = ChildProfile(firstName: "Ada", age: 7)
+        model.upsert(child)
+        let stories = model.shelf(for: child).prefix(6)
+        for s in stories {
+            _ = model.finish(story: s, childID: child.id, questionCount: s.questions.count, firstTryCorrect: s.questions.count,
+                             hearWordCount: 0, durationSeconds: 60)
+        }
+        let c = try XCTUnwrap(model.child(child.id))
+        let before = model.stats(for: c).totalStars
+        XCTAssertGreaterThanOrEqual(before, 15)
+        var free = 0
+        XCTAssertTrue(model.useSkip(childID: child.id, freeUsed: &free))
+        XCTAssertTrue(model.useSkip(childID: child.id, freeUsed: &free))
+        XCTAssertFalse(model.useSkip(childID: child.id, freeUsed: &free))
+        XCTAssertEqual(model.skipBudget(childID: child.id, freeUsed: free).total, 0)
+        XCTAssertEqual(model.buySkips(childID: child.id), .bought(skips: 3))
+        XCTAssertEqual(model.skipBudget(childID: child.id, freeUsed: free).total, 3)
+        XCTAssertEqual(model.stats(for: c).totalStars, before - 15)
+        let story = try XCTUnwrap(stories.first)
+        let tokens = Tokenizer.tokens(in: story.pages[0])
+        model.recordSkips([SkippedWord(tokens: tokens, index: 0)], story: story, childID: child.id)
+        let reloaded = AppModel(store: FamilyStore(url: url))
+        XCTAssertEqual(reloaded.wallet(for: child.id).bankedSkips, 3)
+        XCTAssertEqual(reloaded.practiceList(for: child.id).count, 1)
+        XCTAssertEqual(reloaded.practiceList(for: child.id).first?.storyID, story.id)
+        XCTAssertEqual(reloaded.stats(for: try XCTUnwrap(reloaded.child(child.id))).totalStars, before - 15)
     }
 
     private func contrast(_ a: Color, _ b: Color) -> Double {

@@ -135,14 +135,31 @@ public struct RewardSettings: Codable, Sendable, Hashable {
     /// When false, reading a story again earns stars and XP but no minutes or money.
     public var rewardRereads: Bool
     public var currencyCode: String
+    /// Skip word uses allowed free in each story (0 turns free skips off).
+    public var freeSkipsPerStory: Int
+    /// Lets the reader trade stars for extra skips that carry over between stories.
+    public var allowBuyingSkips: Bool
+    /// Price of one skip pack in stars, and how many skips a pack holds.
+    public var skipPackStars: Int
+    public var skipPackSize: Int
+
+    public static let defaultFreeSkips = 2
+    public static let defaultSkipPackStars = 15
+    public static let defaultSkipPackSize = 3
 
     public init(
         screenTimeEnabled: Bool = true, moneyEnabled: Bool = false,
         minutesPerLevel: [Int] = RewardSettings.defaultMinutes,
         centsPerLevel: [Int] = RewardSettings.defaultCents,
         firstTryBonusPercent: Int = 50, dailyMaxMinutes: Int = 60, dailyMaxCents: Int = 300,
-        rewardRereads: Bool = false, currencyCode: String = "USD"
+        rewardRereads: Bool = false, currencyCode: String = "USD",
+        freeSkipsPerStory: Int = RewardSettings.defaultFreeSkips, allowBuyingSkips: Bool = true,
+        skipPackStars: Int = RewardSettings.defaultSkipPackStars, skipPackSize: Int = RewardSettings.defaultSkipPackSize
     ) {
+        self.freeSkipsPerStory = freeSkipsPerStory
+        self.allowBuyingSkips = allowBuyingSkips
+        self.skipPackStars = skipPackStars
+        self.skipPackSize = skipPackSize
         self.screenTimeEnabled = screenTimeEnabled
         self.moneyEnabled = moneyEnabled
         self.minutesPerLevel = minutesPerLevel
@@ -152,6 +169,29 @@ public struct RewardSettings: Codable, Sendable, Hashable {
         self.dailyMaxCents = dailyMaxCents
         self.rewardRereads = rewardRereads
         self.currencyCode = currencyCode
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case screenTimeEnabled, moneyEnabled, minutesPerLevel, centsPerLevel, firstTryBonusPercent, dailyMaxMinutes,
+             dailyMaxCents, rewardRereads, currencyCode, freeSkipsPerStory, allowBuyingSkips, skipPackStars, skipPackSize
+    }
+
+    // Skip settings arrived in build 105; older files decode with the defaults.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        screenTimeEnabled = try c.decodeIfPresent(Bool.self, forKey: .screenTimeEnabled) ?? true
+        moneyEnabled = try c.decodeIfPresent(Bool.self, forKey: .moneyEnabled) ?? false
+        minutesPerLevel = try c.decodeIfPresent([Int].self, forKey: .minutesPerLevel) ?? Self.defaultMinutes
+        centsPerLevel = try c.decodeIfPresent([Int].self, forKey: .centsPerLevel) ?? Self.defaultCents
+        firstTryBonusPercent = try c.decodeIfPresent(Int.self, forKey: .firstTryBonusPercent) ?? 50
+        dailyMaxMinutes = try c.decodeIfPresent(Int.self, forKey: .dailyMaxMinutes) ?? 60
+        dailyMaxCents = try c.decodeIfPresent(Int.self, forKey: .dailyMaxCents) ?? 300
+        rewardRereads = try c.decodeIfPresent(Bool.self, forKey: .rewardRereads) ?? false
+        currencyCode = try c.decodeIfPresent(String.self, forKey: .currencyCode) ?? "USD"
+        freeSkipsPerStory = try c.decodeIfPresent(Int.self, forKey: .freeSkipsPerStory) ?? Self.defaultFreeSkips
+        allowBuyingSkips = try c.decodeIfPresent(Bool.self, forKey: .allowBuyingSkips) ?? true
+        skipPackStars = try c.decodeIfPresent(Int.self, forKey: .skipPackStars) ?? Self.defaultSkipPackStars
+        skipPackSize = try c.decodeIfPresent(Int.self, forKey: .skipPackSize) ?? Self.defaultSkipPackSize
     }
 
     public static let defaultMinutes = (1...Level.count).map { 4 + $0 }        // 5 … 16
@@ -363,7 +403,7 @@ public struct AppSettings: Codable, Sendable, Hashable {
 }
 
 public struct FamilyData: Codable, Sendable, Hashable {
-    public static let currentSchema = 1
+    public static let currentSchema = 2
 
     public var schemaVersion: Int
     public var children: [ChildProfile]
@@ -371,17 +411,53 @@ public struct FamilyData: Codable, Sendable, Hashable {
     public var ledger: [LedgerEntry]
     public var generatedStories: [Story]
     public var settings: AppSettings
+    /// Stars traded for skips, oldest first.
+    public var starSpends: [StarSpend]
+    /// Banked skips and practice bonuses per child.
+    public var wallets: [SkipWallet]
+    /// Words each child skipped (or a parent added) to practise.
+    public var practice: [PracticeWord]
+    /// Trophies once unlocked stay unlocked, even if spending stars drops below the target later.
+    public var trophyUnlocks: [TrophyUnlock]
 
     public init(
         children: [ChildProfile] = [], records: [ReadingRecord] = [], ledger: [LedgerEntry] = [],
-        generatedStories: [Story] = [], settings: AppSettings = AppSettings()
+        generatedStories: [Story] = [], settings: AppSettings = AppSettings(),
+        starSpends: [StarSpend] = [], wallets: [SkipWallet] = [], practice: [PracticeWord] = [], trophyUnlocks: [TrophyUnlock] = []
     ) {
+        self.starSpends = starSpends
+        self.wallets = wallets
+        self.practice = practice
+        self.trophyUnlocks = trophyUnlocks
         schemaVersion = Self.currentSchema
         self.children = children
         self.records = records
         self.ledger = ledger
         self.generatedStories = generatedStories
         self.settings = settings
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion, children, records, ledger, generatedStories, settings, starSpends, wallets, practice, trophyUnlocks
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1
+        children = try c.decodeIfPresent([ChildProfile].self, forKey: .children) ?? []
+        records = try c.decodeIfPresent([ReadingRecord].self, forKey: .records) ?? []
+        ledger = try c.decodeIfPresent([LedgerEntry].self, forKey: .ledger) ?? []
+        generatedStories = try c.decodeIfPresent([Story].self, forKey: .generatedStories) ?? []
+        settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
+        starSpends = try c.decodeIfPresent([StarSpend].self, forKey: .starSpends) ?? []
+        wallets = try c.decodeIfPresent([SkipWallet].self, forKey: .wallets) ?? []
+        practice = try c.decodeIfPresent([PracticeWord].self, forKey: .practice) ?? []
+        trophyUnlocks = try c.decodeIfPresent([TrophyUnlock].self, forKey: .trophyUnlocks) ?? []
+        if schemaVersion < Self.currentSchema {
+            // Version 1 files: keep every trophy the reader already has before stars become spendable.
+            for child in children { Progression.syncTrophies(childID: child.id, data: &self) }
+            schemaVersion = Self.currentSchema
+        }
     }
 
     public func records(for childID: UUID) -> [ReadingRecord] {

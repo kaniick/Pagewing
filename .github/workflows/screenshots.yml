@@ -4,6 +4,13 @@ name: Screenshots
 # built-in demo mode (-PWScreen <name>), which uses a throwaway demo family.
 on:
   workflow_dispatch:
+    inputs:
+      iphone_screens:
+        description: iPhone screens (space separated)
+        default: profiles library reading quiz complete trophies avatar parent night skip trade practice skipsettings
+      ipad_screens:
+        description: iPad screens (space separated)
+        default: library reading skip
 
 jobs:
   screenshots:
@@ -76,8 +83,8 @@ jobs:
             done
             xcrun simctl shutdown "$sim" || true
           }
-          capture "${{ steps.sims.outputs.iphone }}" iphone profiles library reading quiz complete trophies avatar parent night
-          capture "${{ steps.sims.outputs.ipad }}" ipad library reading
+          capture "${{ steps.sims.outputs.iphone }}" iphone ${{ inputs.iphone_screens }}
+          capture "${{ steps.sims.outputs.ipad }}" ipad ${{ inputs.ipad_screens }}
           ls -la shots
 
       - uses: actions/upload-artifact@v4

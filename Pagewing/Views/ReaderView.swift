@@ -16,6 +16,12 @@ final class ReaderSession {
     var tapMode = false
     var paused = false
     var message: String?
+    /// Free skips used in this story (banked skips live in the family data).
+    var freeSkipsUsed = 0
+    /// Token indexes skipped on the current page, for the skipped-word highlight.
+    private(set) var skippedOnPage: Set<Int> = []
+    /// Every word skipped in this story, in order, for the practice list.
+    private(set) var skippedWords: [SkippedWord] = []
     /// Words the child skipped or asked to hear. Shown as "helps" at the end.
     var helps: Int { hearCount }
 
@@ -121,9 +127,13 @@ final class ReaderSession {
         }
     }
 
-    /// Moves past a word the child is stuck on. Counts as a help.
+    /// Moves past a word the child is stuck on (the caller has already spent a skip).
+    /// The word is highlighted as skipped and goes on the practice list. Counts as a help.
     func skipWord() {
         guard tracker.current != nil else { return }
+        let idx = tracker.cursor
+        skippedOnPage.insert(idx)
+        skippedWords.append(SkippedWord(tokens: tracker.tokens, index: idx))
         hearCount += 1
         tracker.advanceByTap()
         if tracker.isComplete { pageDone() }
@@ -160,6 +170,7 @@ final class ReaderSession {
             guard self.active else { return }
             if self.pageIndex + 1 < self.story.pages.count {
                 self.pageIndex += 1
+                self.skippedOnPage = []
                 self.tracker = WordTracker(page: self.story.pages[self.pageIndex], names: self.story.names)
                 if !self.tapMode && !self.permissionDenied { self.listen() }
             } else {
@@ -171,7 +182,7 @@ final class ReaderSession {
 }
 
 struct ReaderView: View {
-    enum Demo { case reading, quiz, complete }
+    enum Demo { case reading, quiz, complete, skip, trade }
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -182,6 +193,8 @@ struct ReaderView: View {
     @State private var story: Story
     @State private var session: ReaderSession
     @State private var showLook = false
+    @State private var showSkips = false
+    @State private var practiceWords: PracticeRequest?
 
     /// Read straight from the model so a theme picked in the Aa sheet applies at once.
     private var pw: PWTheme { model.theme(for: childID) }
@@ -208,6 +221,8 @@ struct ReaderView: View {
                 }
             case .done(let result):
                 CompletionView(result: result, child: child, helps: session.helps, durationSeconds: session.durationSeconds,
+                               skipped: session.skippedWords,
+                               onPractice: { practiceWords = PracticeRequest(words: Set(session.skippedWords.map(\.word))) },
                                next: child.flatMap { model.nextStory(after: story, for: $0) },
                                onReadAgain: { restart(with: story) },
                                onNext: { restart(with: $0) },
@@ -223,11 +238,30 @@ struct ReaderView: View {
                 .pwTheme(model.theme(for: childID))
                 .presentationDetents([.medium, .large])
         }
+        .sheet(isPresented: $showSkips) {
+            SkipsSheet(childID: childID, freeUsed: session.freeSkipsUsed)
+                .pwTheme(model.theme(for: childID))
+                .presentationDetents([.medium, .large])
+        }
+        .fullScreenCover(item: $practiceWords) { req in
+            PracticeSessionView(childID: childID, only: req.words, demo: false).pwTheme(model.theme(for: childID))
+        }
     }
 
     private func start() async {
         switch demo {
         case .reading?: session.beginDemo(wordsRead: 9)
+        case .skip?:
+            session.beginDemo(wordsRead: 2)
+            if model.useSkip(childID: childID, freeUsed: &session.freeSkipsUsed) { session.skipWord() }
+            for _ in 0..<4 { session.tapNextWord() }
+        case .trade?:
+            session.beginDemo(wordsRead: 5)
+            for _ in 0..<2 where model.useSkip(childID: childID, freeUsed: &session.freeSkipsUsed) {
+                session.skipWord()
+                session.tapNextWord()
+            }
+            showSkips = true
         case .quiz?: break
         case .complete?:
             session.beginDemo(wordsRead: 0)
@@ -236,7 +270,16 @@ struct ReaderView: View {
         }
     }
 
+    private func skipTapped() {
+        if model.useSkip(childID: childID, freeUsed: &session.freeSkipsUsed) {
+            session.skipWord()
+        } else {
+            showSkips = true
+        }
+    }
+
     private func finish(firstTry: Int) {
+        model.recordSkips(session.skippedWords, story: story, childID: childID)
         let duration = demo == nil ? session.durationSeconds : max(story.wordCount * 60 / 52, 30)
         if let result = model.finish(story: story, childID: childID, questionCount: story.questions.count,
                                      firstTryCorrect: firstTry, hearWordCount: session.hearCount,
@@ -339,24 +382,43 @@ struct ReaderView: View {
         let indexed = tokens.enumerated().filter { $0.element.paragraph == p }
         return FlowLayout(spacing: size * 0.12, lineSpacing: PWFont.lineGap(font, size: size) * 0.6) {
             ForEach(indexed, id: \.offset) { i, token in
-                let isRead = i < cursor
+                let isSkipped = session.skippedOnPage.contains(i)
+                let isRead = i < cursor && !isSkipped
                 let isCurrent = i == cursor
+                let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
                 Text(token.display)
                     .font(PWFont.reading(font, size: size))
-                    .foregroundStyle(isRead ? pw.readInk : pw.ink)
+                    .foregroundStyle(isSkipped ? pw.skipInk : (isRead ? pw.readInk : pw.ink))
                     .padding(.horizontal, size * 0.13)
                     .padding(.vertical, size * 0.06)
-                    .background(isRead ? pw.readFill : (isCurrent ? pw.accentSoft : .clear),
-                                in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                        .strokeBorder(isCurrent ? pw.accent : .clear, lineWidth: max(2, size * 0.08)))
+                    .background(isSkipped ? pw.skipFill : (isRead ? pw.readFill : (isCurrent ? pw.accentSoft : .clear)), in: shape)
+                    .overlay {
+                        if isSkipped {
+                            shape.strokeBorder(pw.skipInk, style: StrokeStyle(lineWidth: max(1.5, size * 0.06), dash: [size * 0.16, size * 0.12]))
+                        } else {
+                            shape.strokeBorder(isCurrent ? pw.accent : .clear, lineWidth: max(2, size * 0.08))
+                        }
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if isSkipped {
+                            Image(systemName: "forward.fill")
+                                .font(.system(size: max(8, size * 0.3), weight: .bold))
+                                .foregroundStyle(pw.skipFill)
+                                .padding(3)
+                                .background(pw.skipInk, in: Circle())
+                                .offset(x: size * 0.18, y: -size * 0.22)
+                        }
+                    }
                     .animation(.easeOut(duration: 0.15), value: isRead)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(indexed.map { $0.element.display }.joined(separator: " "))
+        .accessibilityLabel(indexed.map { session.skippedOnPage.contains($0.offset) ? "\($0.element.display) (skipped)" : $0.element.display }
+            .joined(separator: " "))
     }
+
+    private var skipBudget: SkipBudget { model.skipBudget(childID: childID, freeUsed: session.freeSkipsUsed) }
 
     private var controls: some View {
         VStack(spacing: 10) {
@@ -368,6 +430,9 @@ struct ReaderView: View {
                     .padding(.horizontal)
             } else if demo == nil && session.paused {
                 Text("Paused. Tap Listen when you’re ready.").font(PWFont.callout).foregroundStyle(pw.inkSoft)
+            } else if !session.tapMode && !session.permissionDenied && skipBudget.total == 0 {
+                Label("Out of skips. Hear word can help, or sound it out!", systemImage: "lightbulb.fill")
+                    .font(PWFont.callout).foregroundStyle(pw.inkSoft)
             }
             HStack(spacing: 8) {
                 if session.tapMode || session.permissionDenied {
@@ -380,8 +445,10 @@ struct ReaderView: View {
                 PWBarButton(icon: "speaker.wave.2.fill", title: "Hear word") { session.hearWord() }
                     .disabled(session.tracker.current == nil)
                 if !session.tapMode && !session.permissionDenied {
-                    PWBarButton(icon: "forward.fill", title: "Skip word") { session.skipWord() }
+                    let budget = skipBudget
+                    PWBarButton(icon: "forward.fill", title: "Skip word", badge: "\(budget.total)", dimmed: budget.total == 0) { skipTapped() }
                         .disabled(session.tracker.current == nil)
+                        .accessibilityLabel(budget.total == 0 ? "Skip word, none left" : "Skip word, \(budget.total) left")
                 }
             }
             .padding(6)
@@ -442,5 +509,97 @@ struct ReaderLookSheet: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.font(PWFont.headline) } }
             }
         }
+    }
+}
+
+struct PracticeRequest: Identifiable {
+    let id = UUID()
+    /// nil practises every word that isn't mastered yet.
+    let words: Set<String>?
+}
+
+/// Shown when the reader taps Skip with none left: trade stars for skips if allowed, or a friendly hint.
+struct SkipsSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.pw) private var pw
+    @Environment(\.dismiss) private var dismiss
+    let childID: UUID
+    let freeUsed: Int
+
+    var body: some View {
+        if let child = model.child(childID) {
+            let r = child.rewards
+            let stats = model.stats(for: child)
+            let budget = model.skipBudget(childID: childID, freeUsed: freeUsed)
+            let progress = model.levelProgress(for: child)
+            ScrollView {
+                VStack(spacing: PWSpace.l) {
+                    Capsule().fill(pw.border).frame(width: 40, height: 5).padding(.top, 8)
+                    Image(systemName: "forward.fill")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundStyle(pw.skipInk)
+                        .frame(width: 64, height: 64)
+                        .background(pw.skipFill, in: Circle())
+                    Text(budget.total == 0 ? "No skips left" : "\(budget.total) skips left")
+                        .font(PWFont.title).foregroundStyle(pw.ink)
+                    HStack(spacing: PWSpace.s) {
+                        PWStatTile(value: "\(budget.freeLeft)", label: "free this story")
+                        PWStatTile(value: "\(budget.banked)", label: "saved skips")
+                        PWStatTile(value: "\(stats.totalStars) ⭐", label: "your stars")
+                    }
+                    switch model.canBuySkips(childID: childID) {
+                    case .bought(let n):
+                        tradeCard(price: r.skipPackStars, skips: n, stars: stats.totalStars, progress: progress, level: child.level)
+                    case .notEnoughStars(let need, let have):
+                        hint("You need \(need) ⭐ to trade for \(r.skipPackSize) skips. You have \(have). Finish more stories to earn stars!")
+                    case .notAllowed:
+                        hint("Skips are used up for this story. Tap Hear word, or try sounding the word out slowly. You’ve got this!")
+                    }
+                    Button("Keep reading") { dismiss() }.buttonStyle(PWButtonStyle(kind: .secondary))
+                }
+                .padding()
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+            }
+            .background(PWBackground())
+        }
+    }
+
+    private func tradeCard(price: Int, skips: Int, stars: Int, progress: LevelProgress, level: Int) -> some View {
+        let after = max(0, progress.stars - price)
+        return VStack(alignment: .leading, spacing: PWSpace.m) {
+            PWEyebrow(text: "Trade stars for skips", color: pw.accentInk)
+            HStack {
+                Text("\(price) ⭐").font(PWFont.title2).foregroundStyle(pw.ink)
+                Image(systemName: "arrow.right").foregroundStyle(pw.inkSoft)
+                Text("\(skips) skips").font(PWFont.title2).foregroundStyle(pw.ink)
+            }
+            Label {
+                Text("Spending \(price) ⭐ will set your level progress back: Level \(level) stars go from \(progress.stars) to \(after) of \(progress.starsNeeded). Your star total drops to \(stars - price).")
+                    .font(PWFont.subhead).foregroundStyle(pw.ink)
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(pw.accentInk)
+            }
+            Label("Trophies you’ve already won stay yours. Saved skips carry over to other stories.", systemImage: "trophy.fill")
+                .font(PWFont.caption).foregroundStyle(pw.inkSoft)
+            Button {
+                model.buySkips(childID: childID)
+                dismiss()
+            } label: {
+                Text("Trade \(price) ⭐ for \(skips) skips")
+            }
+            .buttonStyle(PWButtonStyle(kind: .accent))
+        }
+        .padding(PWSpace.l)
+        .background(pw.accentSoft, in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous).strokeBorder(pw.accent.opacity(0.5)))
+    }
+
+    private func hint(_ text: String) -> some View {
+        Label(text, systemImage: "lightbulb.fill")
+            .font(PWFont.callout).foregroundStyle(pw.ink)
+            .padding(PWSpace.l)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(pw.tint, in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
     }
 }
