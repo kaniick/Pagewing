@@ -81,17 +81,16 @@ jobs:
 
       - name: Archive
         if: steps.secrets.outputs.ready == 'true'
+        # Archived unsigned: the team has no registered devices, so Xcode can't make the
+        # development profile an automatically signed archive needs. The export step below
+        # signs with Apple's cloud-managed distribution certificate instead.
         run: |
           xcodebuild archive \
             -project Pagewing.xcodeproj -scheme Pagewing -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Pagewing.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION="${{ steps.version.outputs.marketing }}" \
             CURRENT_PROJECT_VERSION="${{ steps.version.outputs.build }}" \
             -quiet
