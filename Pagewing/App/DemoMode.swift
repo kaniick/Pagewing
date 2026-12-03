@@ -61,6 +61,7 @@ enum DemoMode {
     }
 
     /// The level 3 story Ava reads in the reading, quiz and completion screenshots.
+    @MainActor
     static func readerStory(in model: AppModel) -> Story? {
         let read = Set(model.data.records.map(\.storyID))
         return model.bundled.filter { $0.level == readerStoryLevel && !read.contains($0.id) }.sorted { $0.title < $1.title }.first
