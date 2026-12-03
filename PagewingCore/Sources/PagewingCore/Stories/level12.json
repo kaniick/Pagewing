@@ -59,7 +59,49 @@
   "names": [
    "Fibonacci"
   ],
-  "level": 12
+  "level": 12,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l12-how-machines-learn",
@@ -119,7 +161,49 @@
    "thinking"
   ],
   "names": [],
-  "level": 12
+  "level": 12,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l12-long-night-watch",
@@ -182,7 +266,49 @@
    "Sasha",
    "Petrova"
   ],
-  "level": 12
+  "level": 12,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "steam"
+   }
+  ]
  },
  {
   "id": "l12-black-holes",
@@ -245,7 +371,49 @@
    "Einstein",
    "Sagittarius"
   ],
-  "level": 12
+  "level": 12,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "pan": "out",
+    "effect": "stars"
+   }
+  ]
  },
  {
   "id": "l12-art-of-persuasion",
@@ -307,6 +475,48 @@
   "names": [
    "Aristotle"
   ],
-  "level": 12
+  "level": 12,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  }
 ]

@@ -13,7 +13,7 @@ let package = Package(
     targets: [
         .target(
             name: "PagewingCore",
-            resources: [.copy("Stories")]
+            resources: [.copy("Stories"), .copy("StoryArt")]
         ),
         .testTarget(
             name: "PagewingCoreTests",

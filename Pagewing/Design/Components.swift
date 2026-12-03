@@ -339,8 +339,8 @@ struct StarsView: View {
     }
 }
 
-/// Placeholder cover art: the story's colour and emoji on a soft painted gradient.
-/// Real illustrations replace this later (docs/illustrations.md).
+/// Library cover: the story's first-page illustration when it has one (docs/illustrations.md),
+/// otherwise the story's colour and emoji on a soft painted gradient (personalised stories).
 struct CoverArt: View {
     let story: Story
     var height: CGFloat = 120
@@ -348,8 +348,22 @@ struct CoverArt: View {
     var corner: CGFloat = 14
 
     var body: some View {
+        if let img = StoryArtImages.image(storyID: story.id, pageIndex: 0) {
+            Image(uiImage: img)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: width, height: height)
+                .frame(maxWidth: width == nil ? .infinity : nil)
+                .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+                .accessibilityHidden(true)
+        } else {
+            emojiCover
+        }
+    }
+
+    private var emojiCover: some View {
         let base = Color(hex: story.color)
-        ZStack {
+        return ZStack {
             LinearGradient(colors: [base.opacity(0.35), base.opacity(0.75)], startPoint: .top, endPoint: .bottom)
             Ellipse().fill(.white.opacity(0.35)).frame(width: (width ?? height) * 0.9, height: height * 0.35).offset(y: height * 0.38)
             Circle().fill(.white.opacity(0.45)).frame(width: height * 0.32).offset(x: -(width ?? height) * 0.28, y: -height * 0.28)

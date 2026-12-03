@@ -52,7 +52,49 @@
    "Layla",
    "Yusuf"
   ],
-  "level": 7
+  "level": 7,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  },
  {
   "id": "l07-amazing-octopus",
@@ -103,7 +145,49 @@
    "science"
   ],
   "names": [],
-  "level": 7
+  "level": 7,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.6,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   }
+  ]
  },
  {
   "id": "l07-night-market",
@@ -157,7 +241,49 @@
    "Nadia",
    "Mei"
   ],
-  "level": 7
+  "level": 7,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "fireflies"
+   }
+  ]
  },
  {
   "id": "l07-science-of-rainbows",
@@ -208,7 +334,49 @@
    "light"
   ],
   "names": [],
-  "level": 7
+  "level": 7,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "water"
+   }
+  ]
  },
  {
   "id": "l07-captain-kit",
@@ -263,6 +431,48 @@
    "Pebble",
    "Periwinkle"
   ],
-  "level": 7
+  "level": 7,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  }
 ]

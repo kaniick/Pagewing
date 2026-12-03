@@ -52,7 +52,49 @@
    "Amara",
    "Bello"
   ],
-  "level": 8
+  "level": 8,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l08-how-airplanes-fly",
@@ -103,7 +145,49 @@
    "travel"
   ],
   "names": [],
-  "level": 8
+  "level": 8,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l08-maple-school-bake-off",
@@ -157,7 +241,49 @@
    "Jamal",
    "Sofia"
   ],
-  "level": 8
+  "level": 8,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l08-migrating-monarchs",
@@ -208,7 +334,49 @@
    "nature"
   ],
   "names": [],
-  "level": 8
+  "level": 8,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.6,
+     0.35
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  },
  {
   "id": "l08-lighthouse-keepers-daughter",
@@ -261,6 +429,48 @@
   "names": [
    "Elsie"
   ],
-  "level": 8
+  "level": 8,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.6,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  }
 ]

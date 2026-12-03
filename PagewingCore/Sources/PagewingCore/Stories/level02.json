@@ -40,7 +40,49 @@
   "names": [
    "Dot"
   ],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.35,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.6,
+     0.6
+    ],
+    "pan": "left",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.65
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  },
  {
   "id": "l02-lost-mitten",
@@ -82,7 +124,49 @@
   "names": [
    "Nell"
   ],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "left",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.55,
+     0.65
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "out",
+    "effect": "snow"
+   }
+  ]
  },
  {
   "id": "l02-ben-bakes-bread",
@@ -125,7 +209,49 @@
   "names": [
    "Ben"
   ],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "steam"
+   }
+  ]
  },
  {
   "id": "l02-frogs-can-jump",
@@ -166,7 +292,49 @@
    "science"
   ],
   "names": [],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "water"
+   }
+  ]
  },
  {
   "id": "l02-mia-and-the-kite",
@@ -208,7 +376,49 @@
   "names": [
    "Mia"
   ],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.6,
+     0.35
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.3
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l02-night-sky",
@@ -249,6 +459,48 @@
    "space"
   ],
   "names": [],
-  "level": 2
+  "level": 2,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "down",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.6,
+     0.3
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "stars"
+   }
+  ]
  }
 ]

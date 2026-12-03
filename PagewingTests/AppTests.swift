@@ -144,4 +144,32 @@ final class AppTests: XCTestCase {
         let x = lum(a), y = lum(b)
         return (max(x, y) + 0.05) / (min(x, y) + 0.05)
     }
+
+    // MARK: Story illustrations
+
+    func testEveryBundledPageImageDecodes() throws {
+        for story in StoryLibrary.bundled {
+            for i in story.pages.indices {
+                XCTAssertNotNil(StoryArtImages.image(storyID: story.id, pageIndex: i), "\(story.id) page \(i + 1)")
+            }
+        }
+    }
+
+    @MainActor
+    func testReduceMotionRendersStillPicture() throws {
+        let story = try XCTUnwrap(StoryLibrary.bundled.first)
+        let still = StoryArtView(storyID: story.id, pageIndex: 0, forceReduceMotion: true)
+        XCTAssertTrue(still.reduceMotion)
+        let renderer = ImageRenderer(content: still.frame(width: 400, height: 300))
+        renderer.scale = 1
+        let image = try XCTUnwrap(renderer.uiImage, "still picture renders without a timeline")
+        XCTAssertEqual(image.size.width, 400, accuracy: 1)
+        let art = StoryArt.art(storyID: story.id, pageIndex: 0)
+        XCTAssertEqual(KenBurns.camera(for: art, at: 5, reduceMotion: true), .identity)
+    }
+
+    func testCoverFallsBackToEmojiWithoutArt() {
+        XCTAssertFalse(StoryArtImages.hasArt(storyID: "made-for-you-123"))
+        XCTAssertNil(StoryArtImages.image(storyID: "made-for-you-123", pageIndex: 0))
+    }
 }

@@ -40,7 +40,49 @@
   "names": [
    "Sid"
   ],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.6,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l03-grandmas-garden",
@@ -84,7 +126,49 @@
   "names": [
    "Leo"
   ],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.65
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "steam"
+   }
+  ]
  },
  {
   "id": "l03-max-builds-a-fort",
@@ -128,7 +212,49 @@
    "Max",
    "Jo"
   ],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.4,
+     0.55
+    ],
+    "pan": "left",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "fireflies"
+   }
+  ]
  },
  {
   "id": "l03-how-bees-make-honey",
@@ -170,7 +296,49 @@
    "bugs"
   ],
   "names": [],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.6,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "snow"
+   }
+  ]
  },
  {
   "id": "l03-rainy-day-puddles",
@@ -213,7 +381,49 @@
   "names": [
    "Ruby"
   ],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.65
+    ],
+    "pan": "in",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "steam"
+   }
+  ]
  },
  {
   "id": "l03-brave-little-boat",
@@ -256,6 +466,48 @@
   "names": [
    "Tug"
   ],
-  "level": 3
+  "level": 3,
+  "art": [
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "fog"
+   },
+   {
+    "focus": [
+     0.6,
+     0.5
+    ],
+    "pan": "left",
+    "effect": "fog"
+   },
+   {
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "fog"
+   },
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  }
 ]

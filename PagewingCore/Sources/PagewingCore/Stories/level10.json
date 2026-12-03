@@ -60,7 +60,49 @@
    "Junie",
    "Hollis"
   ],
-  "level": 10
+  "level": 10,
+  "art": [
+   {
+    "focus": [
+     0.6,
+     0.35
+    ],
+    "pan": "up",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.55,
+     0.45
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "stars"
+   }
+  ]
  },
  {
   "id": "l10-how-the-internet-works",
@@ -119,7 +161,49 @@
    "science"
   ],
   "names": [],
-  "level": 10
+  "level": 10,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l10-debate-club",
@@ -182,7 +266,49 @@
    "Varga",
    "Felix"
   ],
-  "level": 10
+  "level": 10,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l10-ada-lovelace",
@@ -247,7 +373,49 @@
    "Babbage",
    "Bernoulli"
   ],
-  "level": 10
+  "level": 10,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "up",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l10-tides-and-the-moon",
@@ -307,6 +475,48 @@
    "science"
   ],
   "names": [],
-  "level": 10
+  "level": 10,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  }
 ]

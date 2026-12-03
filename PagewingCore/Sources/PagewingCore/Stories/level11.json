@@ -57,7 +57,49 @@
    "physics"
   ],
   "names": [],
-  "level": 11
+  "level": 11,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l11-echoes-in-the-canyon",
@@ -120,7 +162,49 @@
    "Dev",
    "Nico"
   ],
-  "level": 11
+  "level": 11,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.45
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "stars"
+   }
+  ]
  },
  {
   "id": "l11-immune-system",
@@ -180,7 +264,49 @@
    "biology"
   ],
   "names": [],
-  "level": 11
+  "level": 11,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l11-startup-in-the-garage",
@@ -245,7 +371,49 @@
    "Grace",
    "SunStation"
   ],
-  "level": 11
+  "level": 11,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l11-glaciers",
@@ -305,6 +473,48 @@
    "climate"
   ],
   "names": [],
-  "level": 11
+  "level": 11,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  }
 ]

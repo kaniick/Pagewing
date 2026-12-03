@@ -358,7 +358,12 @@ struct ReaderView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: size * 0.7) {
-                    if session.pageIndex == 0 && story.level <= 6 {
+                    if StoryArtImages.hasArt(storyID: story.id) {
+                        // A picture for every page, gently animated; crossfades as the page turns.
+                        StoryArtView(storyID: story.id, pageIndex: session.pageIndex)
+                            .frame(maxWidth: wide ? 620 : .infinity)
+                            .frame(maxWidth: .infinity)
+                    } else if session.pageIndex == 0 && story.level <= 6 {
                         CoverArt(story: story, height: wide ? 200 : 150, corner: 18)
                     }
                     ForEach(paragraphs, id: \.self) { p in

@@ -51,7 +51,49 @@
    "Bolt",
    "Kiki"
   ],
-  "level": 5
+  "level": 5,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.4,
+     0.45
+    ],
+    "pan": "left",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "fireflies"
+   }
+  ]
  },
  {
   "id": "l05-ocean-helpers",
@@ -102,7 +144,49 @@
    "science"
   ],
   "names": [],
-  "level": 5
+  "level": 5,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "left",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  },
  {
   "id": "l05-zaras-lemonade",
@@ -156,7 +240,49 @@
    "Zara",
    "Patel"
   ],
-  "level": 5
+  "level": 5,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l05-dragon-afraid-of-the-dark",
@@ -209,7 +335,49 @@
   "names": [
    "Ember"
   ],
-  "level": 5
+  "level": 5,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.45,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "fireflies"
+   },
+   {
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "stars"
+   }
+  ]
  },
  {
   "id": "l05-seeds-on-the-move",
@@ -260,6 +428,48 @@
    "nature"
   ],
   "names": [],
-  "level": 5
+  "level": 5,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  }
 ]

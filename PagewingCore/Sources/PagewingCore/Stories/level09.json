@@ -60,7 +60,49 @@
    "Riya",
    "Delgado"
   ],
-  "level": 9
+  "level": 9,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l09-water-cycle",
@@ -120,7 +162,49 @@
    "weather"
   ],
   "names": [],
-  "level": 9
+  "level": 9,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "up",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "rain"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "water"
+   }
+  ]
  },
  {
   "id": "l09-rosas-robot-garden",
@@ -183,7 +267,49 @@
    "Rosa",
    "Sprout"
   ],
-  "level": 9
+  "level": 9,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  },
  {
   "id": "l09-library-of-lost-songs",
@@ -248,7 +374,49 @@
    "Abuelo",
    "Laurent"
   ],
-  "level": 9
+  "level": 9,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "fireflies"
+   }
+  ]
  },
  {
   "id": "l09-coral-reefs",
@@ -308,6 +476,48 @@
    "science"
   ],
   "names": [],
-  "level": 9
+  "level": 9,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.45,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "bubbles"
+   }
+  ]
  }
 ]

@@ -50,7 +50,49 @@
    "Lulu",
    "Gus"
   ],
-  "level": 4
+  "level": 4,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.4,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "pan": "left",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "stars"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  },
  {
   "id": "l04-missing-muffins",
@@ -102,7 +144,49 @@
   "names": [
    "Priya"
   ],
-  "level": 4
+  "level": 4,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.55,
+     0.35
+    ],
+    "pan": "up",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l04-penguins-on-ice",
@@ -153,7 +237,49 @@
    "ocean"
   ],
   "names": [],
-  "level": 4
+  "level": 4,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "bubbles"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.65
+    ],
+    "pan": "in",
+    "effect": "snow"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "snow"
+   }
+  ]
  },
  {
   "id": "l04-sams-first-day",
@@ -206,7 +332,49 @@
    "Sam",
    "Ava"
   ],
-  "level": 4
+  "level": 4,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.45,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l04-picnic-in-the-park",
@@ -260,6 +428,48 @@
    "Ortiz",
    "Rosa"
   ],
-  "level": 4
+  "level": 4,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.55,
+     0.4
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.6,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  }
 ]

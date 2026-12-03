@@ -50,7 +50,49 @@
    "Theo",
    "Okafor"
   ],
-  "level": 6
+  "level": 6,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "pan": "left",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l06-volcanoes",
@@ -100,7 +142,49 @@
    "earth"
   ],
   "names": [],
-  "level": 6
+  "level": 6,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "up",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "pan": "in",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.6,
+     0.35
+    ],
+    "pan": "left",
+    "effect": "steam"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "water"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "out",
+    "effect": "clouds"
+   }
+  ]
  },
  {
   "id": "l06-team-comet",
@@ -155,7 +239,49 @@
    "Leo",
    "Mira"
   ],
-  "level": 6
+  "level": 6,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.65,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "out",
+    "effect": "sparkle"
+   }
+  ]
  },
  {
   "id": "l06-clockmakers-cat",
@@ -210,7 +336,49 @@
    "Finch",
    "Whiskers"
   ],
-  "level": 6
+  "level": 6,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "pan": "right",
+    "effect": "clouds"
+   },
+   {
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  },
  {
   "id": "l06-why-leaves-change-color",
@@ -261,6 +429,48 @@
    "seasons"
   ],
   "names": [],
-  "level": 6
+  "level": 6,
+  "art": [
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "up",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pan": "in",
+    "effect": "sparkle"
+   },
+   {
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "pan": "right",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "pan": "in",
+    "effect": "leaves"
+   },
+   {
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "pan": "out",
+    "effect": "leaves"
+   }
+  ]
  }
 ]
