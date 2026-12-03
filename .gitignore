@@ -1,0 +1,27 @@
+# Xcode (the project is generated from project.yml with XcodeGen)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserstate
+*.xcresult
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+build/
+.DS_Store
+*.swp
+*~
+
+# Secrets never belong in the repo
+*.p8
+*.p12
+*.mobileprovision
+.env

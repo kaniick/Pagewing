@@ -1,0 +1,261 @@
+[
+ {
+  "id": "l03-snail-race",
+  "title": "The Snail Race",
+  "emoji": "🐌",
+  "color": "#7BC47F",
+  "genre": "fiction",
+  "summary": "Slow Sid enters a race and learns that finishing matters most.",
+  "pages": [
+   "Sid was a snail. All the bugs were having a race, and Sid wanted to race too.",
+   "“You are too slow,” said Ant. But Sid did not give up. He lined up with the rest.",
+   "Ant ran fast. Beetle ran fast. Sid went slow and steady, one inch at a time.",
+   "Ant and Beetle stopped to nap in the sun. Sid kept going.",
+   "When Ant woke up, Sid was at the end of the race. “I did it!” said Sid, and all the bugs cheered."
+  ],
+  "questions": [
+   {
+    "prompt": "Who said Sid was too slow?",
+    "choices": [
+     "Bee",
+     "Ant",
+     "Beetle"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why did Sid win?",
+    "choices": [
+     "He kept going while the others napped",
+     "He took a short cut",
+     "He could fly"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "animals",
+   "never give up"
+  ],
+  "names": [
+   "Sid"
+  ],
+  "level": 3
+ },
+ {
+  "id": "l03-grandmas-garden",
+  "title": "Grandma’s Garden",
+  "emoji": "🥕",
+  "color": "#F28C6B",
+  "genre": "fiction",
+  "summary": "Leo helps Grandma plant seeds and waits for carrots to grow.",
+  "pages": [
+   "Leo went to see Grandma. She had a garden with a lot of dirt and no plants.",
+   "“We will plant seeds,” said Grandma. Leo put the little seeds in the dirt.",
+   "Every day, Leo gave the seeds some water. He waited and waited.",
+   "One day he saw small green tops. “Pull one up,” said Grandma.",
+   "Leo pulled. Up came a big orange carrot! They made carrot soup for lunch."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Leo plant?",
+    "choices": [
+     "Trees",
+     "Rocks",
+     "Seeds"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What did they make for lunch?",
+    "choices": [
+     "Pizza",
+     "Pancakes",
+     "Carrot soup"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "family",
+   "garden",
+   "food"
+  ],
+  "names": [
+   "Leo"
+  ],
+  "level": 3
+ },
+ {
+  "id": "l03-max-builds-a-fort",
+  "title": "Max Builds a Fort",
+  "emoji": "🏰",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Max builds a blanket fort with his little sister.",
+  "pages": [
+   "It was raining, so Max could not play outside. He felt bored.",
+   "Then he had an idea. He got two chairs and a big blanket.",
+   "He put the blanket over the chairs. Now he had a fort!",
+   "His little sister Jo wanted to come in. “It is my fort,” said Max. Jo looked sad.",
+   "Max thought for a second. “OK, it is our fort,” he said. They read books inside all day."
+  ],
+  "questions": [
+   {
+    "prompt": "Why could Max not play outside?",
+    "choices": [
+     "It was raining",
+     "He was sick",
+     "It was dark"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What did Max decide at the end?",
+    "choices": [
+     "To share the fort with Jo",
+     "To take the fort down",
+     "To go outside"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "family",
+   "sharing"
+  ],
+  "names": [
+   "Max",
+   "Jo"
+  ],
+  "level": 3
+ },
+ {
+  "id": "l03-how-bees-make-honey",
+  "title": "How Bees Make Honey",
+  "emoji": "🐝",
+  "color": "#F6B73C",
+  "genre": "nonfiction",
+  "summary": "Honey bees visit flowers and turn nectar into honey.",
+  "pages": [
+   "Honey bees live together in a hive. A hive can have thousands of bees!",
+   "Bees fly from flower to flower. They drink a sweet juice called nectar.",
+   "The bees carry the nectar back to the hive in a special part of their tummy.",
+   "In the hive, they put the nectar in little wax cells. They fan it with their wings until it gets thick.",
+   "The thick, sweet nectar is now honey. Bees eat it in the winter."
+  ],
+  "questions": [
+   {
+    "prompt": "What sweet juice do bees drink from flowers?",
+    "choices": [
+     "Water",
+     "Nectar",
+     "Milk"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "How do bees make the nectar thick?",
+    "choices": [
+     "They fan it with their wings",
+     "They put it in the sun",
+     "They mix it with mud"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "animals",
+   "science",
+   "bugs"
+  ],
+  "names": [],
+  "level": 3
+ },
+ {
+  "id": "l03-rainy-day-puddles",
+  "title": "Rainy Day Puddles",
+  "emoji": "☔",
+  "color": "#5B8DEF",
+  "genre": "fiction",
+  "summary": "Ruby puts on her boots and finds the best puddles.",
+  "pages": [
+   "Drip, drop. It was raining. Ruby put on her yellow boots and her yellow coat.",
+   "She went outside and found a small puddle. She jumped in. Splash!",
+   "Then she found a big puddle. SPLASH! Water went all over her coat.",
+   "She saw a worm on the path. She put it back on the grass so it would be safe.",
+   "Ruby went home all wet and happy. Mom made her warm cocoa."
+  ],
+  "questions": [
+   {
+    "prompt": "What color were Ruby’s boots?",
+    "choices": [
+     "Yellow",
+     "Red",
+     "Blue"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What did Ruby do with the worm?",
+    "choices": [
+     "Put it back on the grass",
+     "Gave it to Mom",
+     "Put it in her pocket"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "weather",
+   "kindness"
+  ],
+  "names": [
+   "Ruby"
+  ],
+  "level": 3
+ },
+ {
+  "id": "l03-brave-little-boat",
+  "title": "The Brave Little Boat",
+  "emoji": "⛵",
+  "color": "#4CC3C7",
+  "genre": "fiction",
+  "summary": "A little boat helps a big ship find its way in the fog.",
+  "pages": [
+   "Tug was a little boat in a big harbor. The big ships said he was too small to help.",
+   "One day a thick fog came. Nobody could see a thing.",
+   "A big ship was lost in the fog. “Toot, toot!” it called. “Where is the dock?”",
+   "Tug knew the way. He went out and called, “Follow me!”",
+   "The big ship followed Tug all the way home. “Thank you, little Tug,” it said."
+  ],
+  "questions": [
+   {
+    "prompt": "Why was the big ship lost?",
+    "choices": [
+     "It was night",
+     "There was thick fog",
+     "It was out of gas"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What lesson does the story show?",
+    "choices": [
+     "Big ships are always right",
+     "Never go out in a boat",
+     "Small helpers can do big things"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "helping",
+   "brave"
+  ],
+  "names": [
+   "Tug"
+  ],
+  "level": 3
+ }
+]

@@ -1,0 +1,156 @@
+import Foundation
+import Observation
+import PagewingCore
+
+/// The family's data and everything the screens do with it. Saved to one file on this device.
+@MainActor
+@Observable
+final class AppModel {
+    private(set) var data: FamilyData
+    let bundled: [Story]
+    var lastSaveError: String?
+
+    @ObservationIgnored private let store: FamilyStore
+
+    init(store: FamilyStore = FamilyStore(url: FamilyStore.defaultURL()), bundled: [Story] = StoryLibrary.bundled) {
+        self.store = store
+        self.bundled = bundled
+        self.data = store.load()
+    }
+
+    private func save() {
+        do {
+            try store.save(data)
+            lastSaveError = nil
+        } catch {
+            lastSaveError = error.localizedDescription
+        }
+    }
+
+    // MARK: Children
+
+    var children: [ChildProfile] { data.children }
+
+    func child(_ id: UUID) -> ChildProfile? { data.children.first { $0.id == id } }
+
+    func upsert(_ child: ChildProfile) {
+        var c = child
+        c.firstName = c.firstName.trimmingCharacters(in: .whitespacesAndNewlines)
+        c.level = min(max(c.level, 1), Level.count)
+        if let i = data.children.firstIndex(where: { $0.id == c.id }) {
+            data.children[i] = c
+        } else {
+            data.children.append(c)
+        }
+        save()
+    }
+
+    func remove(childID: UUID) {
+        data.children.removeAll { $0.id == childID }
+        data.records.removeAll { $0.childID == childID }
+        data.ledger.removeAll { $0.childID == childID }
+        data.generatedStories.removeAll { $0.childID == childID }
+        save()
+    }
+
+    func setAvatar(_ emoji: String, for childID: UUID) {
+        guard let i = data.children.firstIndex(where: { $0.id == childID }) else { return }
+        data.children[i].avatar = emoji
+        save()
+    }
+
+    // MARK: Reading
+
+    func shelf(for child: ChildProfile) -> [Story] {
+        StoryLibrary.shelf(for: child, bundled: bundled, generated: data.generatedStories)
+    }
+
+    func stats(for child: ChildProfile) -> ReaderStats {
+        Progression.stats(for: child, records: data.records)
+    }
+
+    func bestStars(storyID: String, childID: UUID) -> Int? {
+        data.records.filter { $0.childID == childID && $0.storyID == storyID }.map(\.stars).max()
+    }
+
+    func levelProgress(for child: ChildProfile) -> (done: Int, needed: Int) {
+        Progression.levelProgress(child: child, records: data.records, needed: data.settings.storiesToLevelUp)
+    }
+
+    func finish(story: Story, childID: UUID, questionCount: Int, firstTryCorrect: Int, hearWordCount: Int, durationSeconds: Int) -> CompletionResult? {
+        let result = Completion.finish(story: story, childID: childID, data: &data, questionCount: questionCount,
+                                       firstTryCorrect: firstTryCorrect, hearWordCount: hearWordCount,
+                                       durationSeconds: durationSeconds)
+        save()
+        return result
+    }
+
+    func records(for childID: UUID) -> [ReadingRecord] {
+        data.records(for: childID).sorted { $0.date > $1.date }
+    }
+
+    // MARK: Rewards
+
+    func balance(for childID: UUID) -> Balance {
+        RewardEngine.balance(ledger: data.ledger, childID: childID)
+    }
+
+    func ledger(for childID: UUID) -> [LedgerEntry] {
+        data.ledger(for: childID).sorted { $0.date > $1.date }
+    }
+
+    /// A parent hands over screen time (minutes > 0 reduces what's owed).
+    func grant(minutes: Int, to childID: UUID, note: String = "") {
+        guard minutes > 0 else { return }
+        data.ledger.append(LedgerEntry(childID: childID, kind: .granted, minutes: -minutes, note: note.isEmpty ? "Screen time used" : note))
+        save()
+    }
+
+    /// A parent pays out pocket money.
+    func pay(cents: Int, to childID: UUID, note: String = "") {
+        guard cents > 0 else { return }
+        data.ledger.append(LedgerEntry(childID: childID, kind: .paid, cents: -cents, note: note.isEmpty ? "Paid out" : note))
+        save()
+    }
+
+    func adjust(minutes: Int, cents: Int, for childID: UUID, note: String) {
+        guard minutes != 0 || cents != 0 else { return }
+        data.ledger.append(LedgerEntry(childID: childID, kind: .adjustment, minutes: minutes, cents: cents, note: note.isEmpty ? "Adjustment" : note))
+        save()
+    }
+
+    func deleteLedgerEntry(_ id: UUID) {
+        data.ledger.removeAll { $0.id == id }
+        save()
+    }
+
+    // MARK: Personalised stories
+
+    var pendingStories: [Story] { data.generatedStories.filter { $0.approved != true }.sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) } }
+    var approvedStories: [Story] { data.generatedStories.filter { $0.approved == true }.sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) } }
+
+    func addGenerated(_ story: Story) {
+        data.generatedStories.append(story)
+        save()
+    }
+
+    func approve(storyID: String) {
+        guard let i = data.generatedStories.firstIndex(where: { $0.id == storyID }) else { return }
+        data.generatedStories[i].approved = true
+        save()
+    }
+
+    func deleteGenerated(storyID: String) {
+        data.generatedStories.removeAll { $0.id == storyID }
+        save()
+    }
+
+    // MARK: Settings
+
+    var settings: AppSettings { data.settings }
+
+    func update(settings: AppSettings) {
+        data.settings = settings
+        save()
+    }
+}

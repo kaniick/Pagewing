@@ -1,0 +1,265 @@
+[
+ {
+  "id": "l05-robot-who-wanted-to-dance",
+  "title": "The Robot Who Wanted to Dance",
+  "emoji": "🤖",
+  "color": "#8D9DF5",
+  "genre": "fiction",
+  "summary": "Bolt the factory robot dreams of dancing, and a girl named Kiki helps him learn.",
+  "pages": [
+   "Bolt was a robot who worked in a toy factory. All day long he screwed wheels onto toy cars. Click, whirr, click. But every night, when the music from the town square floated through the window, Bolt’s metal feet tapped along.",
+   "“Robots don’t dance,” beeped the other machines. Bolt’s lights dimmed. Still, he wished he could move to the music like the people in the square.",
+   "One evening a girl named Kiki peeked through the factory window. She saw Bolt tapping his feet. “Do you want to learn to dance?” she asked. Bolt’s lights blinked bright green.",
+   "Kiki taught him one step at a time. Step left, step right, spin around. Bolt wobbled and bumped into a shelf, but Kiki just laughed and said, “Try again!”",
+   "After a week of practice, Bolt danced in the town square. His lights flashed in every color. The crowd clapped, and even the other machines beeped along to the beat."
+  ],
+  "questions": [
+   {
+    "prompt": "What was Bolt’s job at the factory?",
+    "choices": [
+     "Packing boxes",
+     "Painting toys",
+     "Putting wheels on toy cars"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Who taught Bolt to dance?",
+    "choices": [
+     "A girl named Kiki",
+     "The factory boss",
+     "The other robots"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What did Kiki say when Bolt wobbled?",
+    "choices": [
+     "“Try again!”",
+     "“Go home”",
+     "“Give up”"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "robots",
+   "music",
+   "never give up"
+  ],
+  "names": [
+   "Bolt",
+   "Kiki"
+  ],
+  "level": 5
+ },
+ {
+  "id": "l05-ocean-helpers",
+  "title": "Sea Turtle Journey",
+  "emoji": "🐢",
+  "color": "#4CC3C7",
+  "genre": "nonfiction",
+  "summary": "Sea turtles travel across oceans and return to the beach where they hatched.",
+  "pages": [
+   "Sea turtles have lived in the oceans for millions of years. They have smooth shells and strong flippers that help them glide through the water.",
+   "A mother sea turtle crawls onto a sandy beach at night. She digs a hole with her back flippers and lays about one hundred eggs. Then she covers them with sand and returns to the sea.",
+   "After about two months, the baby turtles hatch. They dig their way up and scurry toward the bright, moonlit water. Each one is small enough to fit in your hand.",
+   "Young sea turtles swim far across the ocean. Some travel thousands of miles. Years later, many come back to the very same beach where they hatched to lay their own eggs.",
+   "People help sea turtles by keeping beaches clean and dark at night. Picking up plastic is a great way to help, because turtles can mistake it for food."
+  ],
+  "questions": [
+   {
+    "prompt": "How many eggs does a mother sea turtle lay?",
+    "choices": [
+     "About ten",
+     "About one thousand",
+     "About one hundred"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Where do many turtles return to lay eggs?",
+    "choices": [
+     "The beach where they hatched",
+     "A river",
+     "An island in a lake"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why should people pick up plastic?",
+    "choices": [
+     "It scares the fish",
+     "It makes the sand too hot",
+     "Turtles might eat it by mistake"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "animals",
+   "ocean",
+   "science"
+  ],
+  "names": [],
+  "level": 5
+ },
+ {
+  "id": "l05-zaras-lemonade",
+  "title": "Zara’s Lemonade Stand",
+  "emoji": "🍋",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Zara’s lemonade is too sour, so she experiments until it’s just right.",
+  "pages": [
+   "Zara wanted to save money for a new book about space. “I’ll open a lemonade stand,” she decided. She squeezed lemons until her hands were sticky.",
+   "Her first customer was Mr. Patel from next door. He took one sip and his whole face scrunched up. “That is very sour,” he said politely.",
+   "Zara didn’t give up. She added a little honey and a lot of cold water. She tasted it. Still too sour! She added a bit more honey and some ice.",
+   "This time it was just right, sweet and tangy and cold. Mr. Patel came back and bought two cups. Soon there was a line of neighbors on the sidewalk.",
+   "By the end of the weekend, Zara had saved enough money for her space book. She gave Mr. Patel a free cup to say thank you for being honest."
+  ],
+  "questions": [
+   {
+    "prompt": "Why did Zara open a lemonade stand?",
+    "choices": [
+     "To help a friend",
+     "To buy a book about space",
+     "To buy a bike"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What was wrong with the first lemonade?",
+    "choices": [
+     "It was too warm",
+     "It was too sweet",
+     "It was too sour"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why did Zara give Mr. Patel a free cup?",
+    "choices": [
+     "To thank him for being honest",
+     "He was her uncle",
+     "He was thirsty"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "money",
+   "never give up",
+   "food"
+  ],
+  "names": [
+   "Zara",
+   "Patel"
+  ],
+  "level": 5
+ },
+ {
+  "id": "l05-dragon-afraid-of-the-dark",
+  "title": "The Dragon Who Was Afraid of the Dark",
+  "emoji": "🐲",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Ember the young dragon discovers the dark is full of wonderful things.",
+  "pages": [
+   "Ember was a young dragon with green scales and a tiny puff of smoke for a sneeze. She was brave about almost everything, but she was afraid of the dark.",
+   "Every night she breathed a little flame to light her cave. But one night she had a cold, and only a cloud of smoke came out. The cave went completely dark.",
+   "Ember shivered. Then she heard a soft voice. “Come outside and look,” said Owl. Ember tiptoed to the mouth of the cave.",
+   "The sky was full of stars, sparkling like jewels. Fireflies blinked in the grass. Frogs sang in the pond, and the moon glowed silver over the hills.",
+   "“The dark isn’t empty,” said Owl. “It’s full of things you can only see at night.” From then on, Ember sat outside every evening and counted stars until she fell asleep."
+  ],
+  "questions": [
+   {
+    "prompt": "What was Ember afraid of?",
+    "choices": [
+     "The dark",
+     "Water",
+     "Birds"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why couldn’t Ember make a flame?",
+    "choices": [
+     "She had a cold",
+     "It was raining",
+     "She was too tired"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What did Ember learn?",
+    "choices": [
+     "Owls are scary",
+     "The dark is full of wonderful things",
+     "Caves are too cold"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "bedtime",
+   "brave",
+   "dragons"
+  ],
+  "names": [
+   "Ember"
+  ],
+  "level": 5
+ },
+ {
+  "id": "l05-seeds-on-the-move",
+  "title": "Seeds on the Move",
+  "emoji": "🌱",
+  "color": "#7BC47F",
+  "genre": "nonfiction",
+  "summary": "Plants can’t walk, so their seeds travel by wind, water, animals and even explosions.",
+  "pages": [
+   "Plants cannot walk, but their seeds still travel to new places. If every seed landed right under its parent plant, the seeds would be too crowded to grow.",
+   "Some seeds ride the wind. A dandelion seed has a tiny fluffy parachute. When you blow on a dandelion, the seeds float away and land far from home.",
+   "Some seeds hitch a ride on animals. Burrs have little hooks that stick to fur, socks and shoelaces. The animal carries the seed until it falls off somewhere new.",
+   "Coconuts can float! A coconut can drift across the ocean for weeks and grow into a palm tree on a faraway beach.",
+   "Some seed pods even pop open with a snap and fling their seeds through the air. Next time you’re outside, look for seeds on the move."
+  ],
+  "questions": [
+   {
+    "prompt": "Why do seeds need to travel?",
+    "choices": [
+     "To find water bottles",
+     "Because they like to fly",
+     "So they are not too crowded to grow"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How do dandelion seeds travel?",
+    "choices": [
+     "They float in the ocean",
+     "They ride the wind on fluffy parachutes",
+     "They stick to fur"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Which seed can float across the ocean?",
+    "choices": [
+     "A coconut",
+     "A dandelion",
+     "A burr"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "plants",
+   "science",
+   "nature"
+  ],
+  "names": [],
+  "level": 5
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "l08-inventors-apprentice",
+  "title": "The Inventor’s Apprentice",
+  "emoji": "⚙️",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Felix learns that failed inventions are just steps toward one that works.",
+  "pages": [
+   "Felix spent every afternoon in Dr. Amara Bello’s workshop, a cluttered garage full of springs, circuit boards and half-finished machines. Dr. Bello was the most famous inventor in town, and Felix was her twelve-year-old apprentice. His job was sorting screws, but he dreamed of building something of his own.",
+   "When the town announced a contest to design a machine that could water community gardens automatically, Felix decided to enter. He sketched a contraption with a rain barrel, a timer and a long hose with tiny holes. The first time he tested it, the hose burst and soaked him from head to toe.",
+   "Felix trudged into the workshop dripping wet. “I failed,” he said. Dr. Bello pointed to a wall covered in crumpled blueprints. “Those are my failures,” she said. “Two hundred and twelve of them. Every one taught me something. What did yours teach you?”",
+   "Felix thought about it. The water pressure had been too strong for the thin hose. He added a valve to control the flow and replaced the timer with a soil sensor, so the garden would only be watered when the ground felt dry. On the third try, gentle drops trickled out right where the plants needed them.",
+   "Felix didn’t win first prize, but the judges were so impressed that the town installed his design in the school garden. That evening he pinned his burst-hose sketch to Dr. Bello’s wall of failures. It was the proudest he had ever felt."
+  ],
+  "questions": [
+   {
+    "prompt": "What was Felix’s job at the workshop?",
+    "choices": [
+     "Sorting screws",
+     "Sweeping floors",
+     "Painting machines"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What did Dr. Bello’s wall of blueprints show?",
+    "choices": [
+     "Plans for a new house",
+     "Her prizes",
+     "Her failures, which taught her things"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How did Felix improve his invention?",
+    "choices": [
+     "He made the hose longer",
+     "He used two rain barrels",
+     "He added a valve and a soil sensor"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "inventing",
+   "never give up",
+   "science"
+  ],
+  "names": [
+   "Felix",
+   "Amara",
+   "Bello"
+  ],
+  "level": 8
+ },
+ {
+  "id": "l08-how-airplanes-fly",
+  "title": "How Airplanes Fly",
+  "emoji": "✈️",
+  "color": "#5B8DEF",
+  "genre": "nonfiction",
+  "summary": "Four forces, lift, weight, thrust and drag, explain how a giant metal plane stays in the air.",
+  "pages": [
+   "A large passenger jet can weigh more than four hundred thousand kilograms, yet it soars through the sky. How is that possible? The answer comes down to four forces that act on every airplane: lift, weight, thrust and drag.",
+   "Weight is the force of gravity pulling the plane toward the ground. To fly, the plane needs an upward force called lift that is at least as strong. Lift comes mostly from the wings. A wing is shaped and tilted so that air flowing over and under it is pushed downward. As the wing pushes air down, the air pushes the wing up.",
+   "Lift only works when air is moving quickly past the wings, and that requires thrust. Jet engines suck in air, squeeze it, mix it with fuel and blast it out the back at high speed. That powerful push drives the plane forward down the runway until the wings make enough lift to take off.",
+   "Drag is the fourth force. It is the resistance of air pushing against the plane, like the force you feel when you stick your hand out of a moving car window. Engineers give planes smooth, pointed shapes to reduce drag and save fuel.",
+   "Pilots balance all four forces throughout a flight. More thrust and a steeper wing angle help the plane climb. Less thrust lets it descend gently. Flaps on the wings change their shape for slow, safe landings. Next time you fly, look out the window and watch the flaps move!"
+  ],
+  "questions": [
+   {
+    "prompt": "Which force pulls the plane toward the ground?",
+    "choices": [
+     "Lift",
+     "Thrust",
+     "Weight"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Where does most of a plane’s lift come from?",
+    "choices": [
+     "The tail",
+     "The engines",
+     "The wings"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why do engineers give planes smooth, pointed shapes?",
+    "choices": [
+     "To make them heavier",
+     "To look nice",
+     "To reduce drag and save fuel"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "science",
+   "machines",
+   "travel"
+  ],
+  "names": [],
+  "level": 8
+ },
+ {
+  "id": "l08-maple-school-bake-off",
+  "title": "The Great Bake-Off at Maple School",
+  "emoji": "🎂",
+  "color": "#F06C9B",
+  "genre": "fiction",
+  "summary": "When Jamal’s cake collapses, he turns the disaster into a creative new dessert.",
+  "pages": [
+   "Maple School’s annual bake-off was the most exciting event of the year, and this time Jamal had a plan. He would bake a three-layer lemon cake with blueberry filling, just like the one his grandmother made for every family celebration. He practiced it twice at home, and both times it came out perfectly.",
+   "On the day of the contest, everything went wrong. The school oven ran hotter than his oven at home, and his cake layers came out lopsided. When he tried to stack them, the top layer cracked and slid sideways onto the counter in crumbly chunks.",
+   "Jamal stared at the wreckage. Judging was in thirty minutes, and there was no time to bake another cake. His friend Sofia peeked over. “It still smells amazing,” she said. “Can you make it into something else?”",
+   "Jamal thought fast. He crumbled the cake into small pieces and layered them in clear cups with whipped cream, blueberry filling and lemon zest. He called them Lemon Cloud Trifles and arranged them in a row so the colorful layers showed through.",
+   "The judges tasted every entry. When they announced the winner of the Most Creative award, it was Jamal. “A great baker solves problems,” said the head judge, “and you solved a big one.” Jamal laughed and decided to call his grandmother first thing to tell her the story."
+  ],
+  "questions": [
+   {
+    "prompt": "What kind of cake did Jamal plan to bake?",
+    "choices": [
+     "Chocolate",
+     "Carrot",
+     "Lemon with blueberry filling"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why did the cake go wrong?",
+    "choices": [
+     "He forgot the sugar",
+     "Someone bumped into him",
+     "The school oven ran hotter"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Which award did Jamal win?",
+    "choices": [
+     "Best Tasting",
+     "Most Creative",
+     "Fastest Baker"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "food",
+   "school",
+   "problem solving"
+  ],
+  "names": [
+   "Jamal",
+   "Sofia"
+  ],
+  "level": 8
+ },
+ {
+  "id": "l08-migrating-monarchs",
+  "title": "The Great Monarch Migration",
+  "emoji": "🦋",
+  "color": "#F28C6B",
+  "genre": "nonfiction",
+  "summary": "Every fall, millions of monarch butterflies fly thousands of kilometers to the same forests in Mexico.",
+  "pages": [
+   "Each autumn, something extraordinary happens across North America. Millions of orange-and-black monarch butterflies begin a journey of up to four thousand kilometers. They travel from Canada and the northern United States all the way to a few mountain forests in central Mexico.",
+   "What makes this journey so astonishing is that no butterfly has ever made it before. Monarchs born in summer only live for a few weeks, but the generation born at the end of summer is special. These butterflies can live for up to eight months, long enough to fly south, spend the winter and start the trip north again.",
+   "Scientists believe monarchs navigate using the sun like a compass. Inside their antennae is a kind of internal clock that helps them adjust for the sun’s movement across the sky. On cloudy days, they may also sense Earth’s magnetic field.",
+   "In the Mexican forests, the monarchs cluster on fir trees by the millions. The branches can turn completely orange and even droop under their weight. The cool mountain air lets the butterflies rest and save energy until spring.",
+   "Monarchs need milkweed, the only plant their caterpillars can eat. Many families now plant milkweed in gardens and schoolyards to create stepping stones along the migration route. You could plant some too and maybe spot a monarch on its incredible journey."
+  ],
+  "questions": [
+   {
+    "prompt": "Where do the monarchs spend the winter?",
+    "choices": [
+     "Canadian lakes",
+     "Florida beaches",
+     "Forests in central Mexico"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How do scientists think monarchs navigate?",
+    "choices": [
+     "They use the sun like a compass",
+     "They follow rivers",
+     "They follow other birds"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why do people plant milkweed?",
+    "choices": [
+     "It keeps bees away",
+     "It is the only plant monarch caterpillars eat",
+     "It smells nice"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "animals",
+   "science",
+   "nature"
+  ],
+  "names": [],
+  "level": 8
+ },
+ {
+  "id": "l08-lighthouse-keepers-daughter",
+  "title": "The Lighthouse Keeper’s Daughter",
+  "emoji": "🗼",
+  "color": "#8D9DF5",
+  "genre": "fiction",
+  "summary": "During a storm, Elsie must use what her father taught her to guide a fishing boat home.",
+  "pages": [
+   "Elsie lived with her father in a white lighthouse on a rocky island. Every evening she helped him polish the giant glass lens and wind the clockwork that made the light turn. She knew every rock and current around the island because her father had taught her to read the sea like a book.",
+   "One October evening her father rowed to the mainland for supplies. While he was gone, dark clouds rolled in faster than anyone expected. Rain lashed the windows, and the wind howled around the tower. Then the electricity flickered and went out. The great lamp went dark.",
+   "Through the rain, Elsie saw the lights of a small fishing boat heading toward the jagged rocks at the north point. Without the lighthouse beam, the crew couldn’t tell where the safe channel was. Elsie’s heart pounded, but she remembered her father’s words: “When the power fails, the old way still works.”",
+   "She raced up the spiral stairs to the emergency oil lamp, lit it with steady hands and set it inside the lens. Then she turned the crank as fast as she could. Slowly the beam swept across the water again. The fishing boat swung away from the rocks and followed the light into the harbor.",
+   "The next morning the fishing crew climbed the hill with a basket of fresh fish and bread to thank her. When her father returned and heard the story, he handed Elsie the lighthouse keys. “The light is in good hands,” he said proudly."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Elsie do every evening?",
+    "choices": [
+     "Helped polish the lens and wind the clockwork",
+     "Rowed to the mainland",
+     "Fished from the rocks"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why was the fishing boat in danger?",
+    "choices": [
+     "It was out of fuel",
+     "It had a broken sail",
+     "The lighthouse light had gone out"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How did Elsie get the light working again?",
+    "choices": [
+     "She used a flashlight",
+     "She lit the emergency oil lamp and turned the crank",
+     "She fixed the power lines"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "brave",
+   "ocean",
+   "helping"
+  ],
+  "names": [
+   "Elsie"
+  ],
+  "level": 8
+ }
+]

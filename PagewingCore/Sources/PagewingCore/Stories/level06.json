@@ -1,0 +1,266 @@
+[
+ {
+  "id": "l06-willow-lane-library",
+  "title": "The Secret of Willow Lane Library",
+  "emoji": "📚",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Theo finds a book that keeps leaving him notes, and discovers who has been writing them.",
+  "pages": [
+   "Theo visited the Willow Lane Library every Saturday. It was an old building with creaky floors, tall windows and a reading nook shaped like a ship. One Saturday he picked up a book about pirates, and a folded note fluttered out.",
+   "The note said, “If you like pirates, try the shelf by the window, third book from the left.” Theo was curious. He walked to the window and pulled out the third book. Inside was another note!",
+   "This note recommended a book about a girl who sailed around the world. Every week Theo followed the notes, and every week he discovered a brilliant new book. He started reading faster than ever before.",
+   "Finally Theo decided to solve the mystery. He wrote his own note: “Thank you. Who are you?” He tucked it inside the last book and hid behind a bookshelf to watch.",
+   "After a while, Ms. Okafor, the librarian, picked up the book and read the note. She smiled and wrote a reply. When Theo opened it, it said, “A fellow adventurer. Keep reading!” Theo grinned. He had found the best treasure of all."
+  ],
+  "questions": [
+   {
+    "prompt": "Where did Theo find the first note?",
+    "choices": [
+     "On the library steps",
+     "Under his door",
+     "Inside a book about pirates"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What happened because of the notes?",
+    "choices": [
+     "Theo started reading faster than ever",
+     "Theo stopped reading",
+     "Theo moved to a new town"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Who was writing the notes?",
+    "choices": [
+     "Ms. Okafor, the librarian",
+     "Theo’s mom",
+     "A pirate"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "books",
+   "mystery"
+  ],
+  "names": [
+   "Theo",
+   "Okafor"
+  ],
+  "level": 6
+ },
+ {
+  "id": "l06-volcanoes",
+  "title": "Volcanoes: Mountains of Fire",
+  "emoji": "🌋",
+  "color": "#F28C6B",
+  "genre": "nonfiction",
+  "summary": "Learn how volcanoes form, why they erupt, and how they build new land.",
+  "pages": [
+   "Deep under our feet, Earth is incredibly hot. In some places it is so hot that rock melts into a thick, glowing liquid called magma. Magma is lighter than the solid rock around it, so it slowly rises toward the surface.",
+   "A volcano forms where magma finds a way out. When magma bursts through the ground, we call it lava. Lava can be hotter than one thousand degrees Celsius, hot enough to melt metal.",
+   "Some volcanoes explode with clouds of ash and gas. Others ooze rivers of lava that flow slowly downhill. Scientists called volcanologists study volcanoes and watch for signs that one might erupt soon.",
+   "When lava cools, it hardens into new rock. Over thousands of years, this can build whole islands! The Hawaiian Islands were made by volcanoes rising from the bottom of the Pacific Ocean.",
+   "Volcanoes can be dangerous, but they also help. Volcanic soil is full of minerals, which makes it great for growing fruit and vegetables. That is why many farms grow near old volcanoes."
+  ],
+  "questions": [
+   {
+    "prompt": "What is magma called when it comes out of the ground?",
+    "choices": [
+     "Ash",
+     "Steam",
+     "Lava"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Which islands were made by volcanoes?",
+    "choices": [
+     "The British Isles",
+     "The Hawaiian Islands",
+     "Greenland"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why do farmers like volcanic soil?",
+    "choices": [
+     "It is full of minerals",
+     "It stays wet",
+     "It is soft to walk on"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "science",
+   "earth"
+  ],
+  "names": [],
+  "level": 6
+ },
+ {
+  "id": "l06-team-comet",
+  "title": "Team Comet",
+  "emoji": "⚽",
+  "color": "#5B8DEF",
+  "genre": "fiction",
+  "summary": "Hana’s soccer team keeps losing, until they start playing together instead of alone.",
+  "pages": [
+   "Hana played on a soccer team called the Comets. The Comets had fast runners and strong kickers, but they had not won a single game all season. Every player wanted to score the goal by themselves.",
+   "After another loss, Coach Dee gathered the team. “You are all great players,” she said, “but you are not a team yet. A comet is made of many pieces flying together.”",
+   "At practice that week, Coach Dee had a new rule. Nobody could shoot until the ball had been passed three times. At first it felt slow and strange. Then the passes got quicker and smoother.",
+   "In the next game, Hana dribbled down the field. A defender blocked her. Instead of shooting, she passed to Leo, who passed to Mira, who kicked the ball into the corner of the net. Goal!",
+   "The Comets won three to one. Nobody cared who had scored. They lifted Coach Dee onto their shoulders and cheered, “Go, Comets!” Hana had learned that winning together felt much better than winning alone."
+  ],
+  "questions": [
+   {
+    "prompt": "What was the Comets’ problem at the start?",
+    "choices": [
+     "They had no coach",
+     "Every player wanted to score alone",
+     "They were too slow"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What was Coach Dee’s new rule?",
+    "choices": [
+     "Run ten laps",
+     "Pass three times before shooting",
+     "Only Hana can shoot"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What did Hana learn?",
+    "choices": [
+     "Soccer is too hard",
+     "Coaches are always strict",
+     "Winning together feels better than winning alone"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "sports",
+   "teamwork"
+  ],
+  "names": [
+   "Hana",
+   "Dee",
+   "Leo",
+   "Mira"
+  ],
+  "level": 6
+ },
+ {
+  "id": "l06-clockmakers-cat",
+  "title": "The Clockmaker’s Cat",
+  "emoji": "🐈",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Whiskers the cat saves the town’s big clock just in time for the festival.",
+  "pages": [
+   "In the town of Bellbrook lived an old clockmaker named Mr. Finch and his clever gray cat, Whiskers. Mr. Finch looked after the great clock in the town tower, and every hour it rang a cheerful song.",
+   "The day before the spring festival, the great clock stopped. Mr. Finch climbed the tower stairs and checked every gear and spring, but he could not find the problem. The festival was supposed to begin when the clock struck noon.",
+   "Whiskers squeezed between two enormous gears where Mr. Finch could not reach. Deep inside, she found a bird’s nest made of twigs, stuck between the teeth of a small wheel.",
+   "Whiskers meowed loudly until Mr. Finch shone his lantern on the spot. Carefully, he lifted out the nest. It was empty, so he placed it safely on a ledge outside the window for the birds to use again.",
+   "At noon the next day, the great clock rang its song across Bellbrook, and the festival began. Mr. Finch gave Whiskers a tiny medal shaped like a gear. She wore it proudly for the rest of her days."
+  ],
+  "questions": [
+   {
+    "prompt": "Why was the festival in trouble?",
+    "choices": [
+     "The great clock had stopped",
+     "Mr. Finch was sick",
+     "It was raining"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What was stuck in the gears?",
+    "choices": [
+     "A bird’s nest",
+     "A shoe",
+     "A ball of yarn"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did Mr. Finch thank Whiskers?",
+    "choices": [
+     "With a fish",
+     "With a tiny medal shaped like a gear",
+     "With a new bed"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "cats",
+   "mystery",
+   "helping"
+  ],
+  "names": [
+   "Bellbrook",
+   "Finch",
+   "Whiskers"
+  ],
+  "level": 6
+ },
+ {
+  "id": "l06-why-leaves-change-color",
+  "title": "Why Leaves Change Color",
+  "emoji": "🍂",
+  "color": "#F28C6B",
+  "genre": "nonfiction",
+  "summary": "Discover the hidden colors inside leaves and why they appear in autumn.",
+  "pages": [
+   "In spring and summer, most leaves are bright green. They get their color from chlorophyll, a special chemical that helps plants turn sunlight, water and air into food. This amazing process is called photosynthesis.",
+   "Leaves also contain yellow and orange colors, but in summer there is so much green chlorophyll that it hides them. The yellow and orange are there all along, waiting for their turn.",
+   "In autumn, the days get shorter and cooler. Trees get ready for winter by slowly stopping their food making. The chlorophyll breaks down, the green fades away, and the hidden yellow and orange appear.",
+   "Some trees, like maples, also make bright red and purple colors in the fall. These colors come from sugars trapped inside the leaves. Sunny days and cool nights make the reds even brighter.",
+   "Finally, the leaves fall to the ground. They break down and feed the soil, helping new plants grow in the spring. So the next time you jump in a pile of leaves, remember they are part of nature’s recycling!"
+  ],
+  "questions": [
+   {
+    "prompt": "What makes leaves green?",
+    "choices": [
+     "Sugar",
+     "Chlorophyll",
+     "Rainwater"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why do yellow and orange appear in autumn?",
+    "choices": [
+     "Trees drink orange juice",
+     "Leaves get painted by the wind",
+     "The green chlorophyll fades away"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What happens to fallen leaves?",
+    "choices": [
+     "They break down and feed the soil",
+     "They turn into rocks",
+     "They float into the sky"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "plants",
+   "science",
+   "seasons"
+  ],
+  "names": [],
+  "level": 6
+ }
+]

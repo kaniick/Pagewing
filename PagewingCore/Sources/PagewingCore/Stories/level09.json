@@ -1,0 +1,313 @@
+[
+ {
+  "id": "l09-signals-from-space",
+  "title": "Signals from Space",
+  "emoji": "🛰️",
+  "color": "#8D9DF5",
+  "genre": "fiction",
+  "summary": "Riya’s homemade radio picks up a mysterious pattern, and the explanation is just as exciting as aliens.",
+  "pages": [
+   "Riya built her first radio telescope from an old satellite dish, a secondhand receiver and a laptop she had repaired herself. She set it up on the roof of her apartment building and pointed it at the night sky. For weeks it picked up nothing but a soft hiss of static.",
+   "Then one night, a pattern appeared on her screen: a sharp pulse every one point three seconds, steady as a heartbeat. Riya’s hands trembled. Was someone out there trying to communicate? She recorded the signal for three nights in a row, and it never changed.",
+   "Her science teacher, Mr. Delgado, studied the data with her after school. He pulled up a star chart and checked the direction her dish had been pointing. “I don’t think this is aliens,” he said with a grin, “but it might be something almost as cool. Have you heard of a pulsar?”",
+   "He explained that a pulsar is the collapsed core of a giant star, so dense that a teaspoon of it would weigh as much as a mountain. It spins rapidly and sends out beams of radio waves, like a lighthouse. Each time a beam sweeps past Earth, a radio telescope detects a pulse.",
+   "Riya compared her recording to an astronomy database and found a match: a known pulsar thousands of light-years away. She wrote a report for the regional science fair and won first place. On her poster she wrote, “The universe is always talking. We just have to learn how to listen.”"
+  ],
+  "questions": [
+   {
+    "prompt": "What did Riya build her telescope from?",
+    "choices": [
+     "An old satellite dish, a receiver and a laptop",
+     "A borrowed telescope",
+     "A kit from a store"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What was the pattern Riya detected?",
+    "choices": [
+     "A voice speaking",
+     "A flashing light",
+     "A pulse every one point three seconds"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What is a pulsar?",
+    "choices": [
+     "A type of comet",
+     "A planet with rings",
+     "The spinning collapsed core of a giant star"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What does Riya’s poster message suggest?",
+    "choices": [
+     "Aliens are real",
+     "We can learn a lot by listening carefully",
+     "Space is silent"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "space",
+   "science",
+   "inventing"
+  ],
+  "names": [
+   "Riya",
+   "Delgado"
+  ],
+  "level": 9
+ },
+ {
+  "id": "l09-water-cycle",
+  "title": "The Never-Ending Journey of Water",
+  "emoji": "💧",
+  "color": "#4CC3C7",
+  "genre": "nonfiction",
+  "summary": "Follow a single drop of water as it travels through the water cycle.",
+  "pages": [
+   "The water in your glass may be billions of years old. Earth has roughly the same amount of water today as it did when the dinosaurs roamed. That’s because water is constantly recycled through a process called the water cycle, which moves water between the oceans, the air and the land.",
+   "The journey often begins at the ocean’s surface. When the sun warms the water, some of it turns into an invisible gas called water vapor and rises into the air. This is evaporation. Plants add to it too: they release water vapor through tiny pores in their leaves in a process called transpiration.",
+   "As water vapor rises, the air around it gets cooler. Cool air can’t hold as much vapor, so the vapor condenses into tiny droplets that cling to specks of dust. Billions of these droplets together form clouds. When the droplets bump into each other and grow heavy enough, they fall as precipitation: rain, snow, sleet or hail.",
+   "Precipitation that lands on the ground can take many paths. Some flows over the land into streams and rivers, which carry it back to the ocean. Some soaks into the soil and becomes groundwater, which can stay underground for thousands of years. Some is frozen in glaciers and ice caps.",
+   "Because the water cycle connects everything, what we do in one place affects water everywhere. Pollution washed into a river can travel to the sea, while protecting forests and wetlands helps keep water clean. Every drop you drink has traveled through clouds, rivers and oceans many times before reaching you."
+  ],
+  "questions": [
+   {
+    "prompt": "What is evaporation?",
+    "choices": [
+     "Water soaking into soil",
+     "Rain falling from clouds",
+     "Water turning into vapor and rising into the air"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How are clouds formed?",
+    "choices": [
+     "Water vapor cools and condenses into droplets",
+     "Wind blows sand into the sky",
+     "Smoke rises from fires"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is transpiration?",
+    "choices": [
+     "Plants releasing water vapor through their leaves",
+     "Rivers flowing into oceans",
+     "Ice melting in spring"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why does the author say what we do in one place affects water everywhere?",
+    "choices": [
+     "Because oceans are very large",
+     "Because water is connected through the cycle",
+     "Because rain only falls in one place"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "science",
+   "earth",
+   "weather"
+  ],
+  "names": [],
+  "level": 9
+ },
+ {
+  "id": "l09-rosas-robot-garden",
+  "title": "Rosa’s Robot Garden",
+  "emoji": "🌻",
+  "color": "#7BC47F",
+  "genre": "fiction",
+  "summary": "Rosa programs a small robot to care for her family’s rooftop garden, then discovers what the garden really needs.",
+  "pages": [
+   "Rosa’s family grew vegetables on the roof of their city apartment: tomatoes, peppers, beans and a row of cheerful sunflowers. But when her parents started working longer hours, the garden began to wilt. Rosa, who had just joined her school’s robotics club, had an idea.",
+   "She spent three weekends building a small wheeled robot she named Sprout. It had a moisture sensor to test the soil, a tiny pump connected to a water tank and a camera to check the leaves. She programmed it to roll along the rows each morning and water any plant whose soil was dry.",
+   "At first Sprout worked beautifully, and the tomatoes perked up. But after two weeks, the bean plants started turning yellow even though the soil was perfectly moist. Rosa checked her code again and again. The robot was doing exactly what she had told it to do.",
+   "Her grandmother came up to the roof and looked at the beans. “They’re getting too much water,” she said. “Beans like their soil to dry out a little between drinks. Every plant has its own personality.” Rosa realized her program treated every plant the same.",
+   "Rosa rewrote Sprout’s code so it stored different moisture targets for each type of plant, using her grandmother’s advice as the data. Within weeks the beans were green and climbing again. At the club showcase, Rosa explained that the smartest part of her robot wasn’t the code at all. It was listening to someone with years of experience."
+  ],
+  "questions": [
+   {
+    "prompt": "Why did Rosa build Sprout?",
+    "choices": [
+     "Her parents were working longer hours and the garden was wilting",
+     "For a school assignment",
+     "To sell vegetables"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What was wrong with the bean plants?",
+    "choices": [
+     "Too much water",
+     "Too little sun",
+     "Bugs were eating them"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did Rosa fix the problem?",
+    "choices": [
+     "She bought a new robot",
+     "She gave each plant type its own moisture target",
+     "She stopped watering the beans"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What did Rosa say was the smartest part of her robot?",
+    "choices": [
+     "The camera",
+     "The water pump",
+     "Listening to someone with experience"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "robots",
+   "garden",
+   "family"
+  ],
+  "names": [
+   "Rosa",
+   "Sprout"
+  ],
+  "level": 9
+ },
+ {
+  "id": "l09-library-of-lost-songs",
+  "title": "The Library of Lost Songs",
+  "emoji": "🎻",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Mateo searches for a forgotten lullaby his grandfather can only half remember.",
+  "pages": [
+   "Mateo’s grandfather, Abuelo Ramón, often hummed a gentle tune while he worked in the garden. When Mateo asked him what it was, Abuelo smiled sadly. “A lullaby my mother sang in our village,” he said. “I only remember the first few lines. The rest is lost.”",
+   "Mateo decided to find the rest of the song. He searched online but found nothing. Then his music teacher told him about the city’s sound archive, a quiet room in the main library where thousands of old recordings were stored on records, tapes and reels.",
+   "The archivist, Ms. Laurent, showed Mateo how to search the catalog by region and year. They listened to dozens of crackly recordings of folk songs from Abuelo’s home region. Many were beautiful, but none matched the melody Mateo had memorized.",
+   "On his fifth visit, Ms. Laurent found a reel recorded by a researcher who had traveled through small villages sixty years earlier. When she pressed play, a woman’s voice filled the room, singing the exact tune Abuelo hummed, with every verse intact.",
+   "Mateo copied the words into a notebook and learned the melody on his violin. At Abuelo’s birthday dinner, Mateo played and sang the complete lullaby. His grandfather closed his eyes and sang along, remembering words he hadn’t heard in seventy years. Later, Mateo donated a recording of his performance to the archive, so the song would never be lost again."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Abuelo Ramón only remember part of?",
+    "choices": [
+     "A poem",
+     "A lullaby",
+     "A recipe"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Where did Mateo find the complete song?",
+    "choices": [
+     "In his grandfather’s attic",
+     "In the city’s sound archive",
+     "On a music website"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "How did Mateo share the lullaby?",
+    "choices": [
+     "He posted it online",
+     "He mailed a letter",
+     "He played and sang it at Abuelo’s birthday"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why did Mateo donate his recording?",
+    "choices": [
+     "So the song would never be lost again",
+     "To win a prize",
+     "Because the library asked him to"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "music",
+   "family",
+   "history"
+  ],
+  "names": [
+   "Mateo",
+   "Ramón",
+   "Abuelo",
+   "Laurent"
+  ],
+  "level": 9
+ },
+ {
+  "id": "l09-coral-reefs",
+  "title": "Coral Reefs: Cities Under the Sea",
+  "emoji": "🐠",
+  "color": "#F06C9B",
+  "genre": "nonfiction",
+  "summary": "Tiny animals called coral polyps build reefs that shelter a quarter of all ocean species.",
+  "pages": [
+   "From above, a coral reef looks like a garden of colorful rocks and plants. In fact, reefs are built by animals. Corals are colonies of tiny creatures called polyps, each no bigger than a pencil eraser. Every polyp builds a hard skeleton of limestone around its soft body, and over centuries these skeletons pile up into enormous structures.",
+   "Most reef-building corals have a remarkable partnership. Microscopic algae live inside the polyps’ tissues. The algae use sunlight to make food through photosynthesis and share it with the coral. In return, the coral gives the algae a safe home. The algae also give corals much of their brilliant color.",
+   "Although reefs cover less than one percent of the ocean floor, they are home to about a quarter of all known ocean species. Clownfish shelter among sea anemones, parrotfish crunch on algae, and sea turtles visit reefs to feed and rest. Reefs also protect coastlines by breaking up powerful waves before they reach the shore.",
+   "Coral reefs are sensitive to change. When ocean water gets too warm, corals become stressed and push out their algae partners. Without the algae, the corals turn white, an event called coral bleaching. If the water cools again quickly, the corals can recover, but long heat waves can seriously harm a reef.",
+   "Scientists and volunteers are working to protect reefs. Some grow baby corals in underwater nurseries and replant them on damaged reefs. Choosing reef-safe sunscreen, reducing plastic waste and learning about the ocean are ways that anyone can help these underwater cities thrive."
+  ],
+  "questions": [
+   {
+    "prompt": "What are coral reefs built by?",
+    "choices": [
+     "Seaweed",
+     "Rocks rolling in the waves",
+     "Tiny animals called polyps"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What do the algae give the coral?",
+    "choices": [
+     "Food made from sunlight",
+     "Protection from fish",
+     "Cold water"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is coral bleaching?",
+    "choices": [
+     "When corals grow too fast",
+     "When people clean reefs",
+     "When corals turn white after losing their algae"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Which of these is a way people help reefs?",
+    "choices": [
+     "Growing baby corals in nurseries",
+     "Using more plastic bags",
+     "Collecting coral as souvenirs"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "ocean",
+   "animals",
+   "science"
+  ],
+  "names": [],
+  "level": 9
+ }
+]

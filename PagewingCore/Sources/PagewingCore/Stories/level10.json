@@ -1,0 +1,312 @@
+[
+ {
+  "id": "l10-glass-observatory",
+  "title": "The Glass Observatory, Chapter One",
+  "emoji": "🔭",
+  "color": "#8D9DF5",
+  "genre": "fiction",
+  "summary": "On her first night as a volunteer at a mountain observatory, Junie spots something that isn’t in any star catalog.",
+  "pages": [
+   "The road to the Glass Observatory wound up the mountain in tight switchbacks, and by the time the van reached the top, the sky had turned the deep violet of early evening. Junie pressed her forehead to the window. She had applied for the junior volunteer program three years in a row, and this summer, at thirteen, she had finally been accepted.",
+   "Dr. Hollis, the observatory director, was a tall woman with silver braids and a habit of speaking in questions. “What do you think astronomers do most?” she asked as she led Junie through the dome. Junie guessed looking through telescopes. Dr. Hollis laughed. “Mostly, we check. We compare tonight’s sky with last night’s and ask what changed.”",
+   "Junie’s job was to compare new images of a patch of sky against reference images taken a month earlier. Software flagged differences automatically, but Dr. Hollis wanted human eyes on every flag. Most were satellites, cosmic rays or smudges on the sensor. By midnight Junie had checked two hundred images and found nothing interesting.",
+   "Then, in image two hundred and four, she noticed a faint smudge of light near a distant galaxy. The software hadn’t flagged it because it was barely brighter than the background. Junie checked the next image, taken an hour later. The smudge was slightly brighter. Her pulse quickened as she wrote down its exact coordinates and the time.",
+   "She hesitated, worried it was another sensor smudge and she would look foolish. Then she remembered Dr. Hollis’s question. Checking was the whole job. Junie walked to the control room and knocked on the door. “I think something changed,” she said. Dr. Hollis looked at the screen for a long moment, then smiled slowly. “Well,” she said, “shall we find out what?”"
+  ],
+  "questions": [
+   {
+    "prompt": "What did Dr. Hollis say astronomers do most?",
+    "choices": [
+     "Write books",
+     "Check what changed in the sky",
+     "Build telescopes"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why hadn’t the software flagged the smudge?",
+    "choices": [
+     "The software was turned off",
+     "It was barely brighter than the background",
+     "It was a satellite"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why did Junie hesitate before telling Dr. Hollis?",
+    "choices": [
+     "She wanted to keep the discovery secret",
+     "She was tired",
+     "She worried it was a sensor smudge and she’d look foolish"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What does the ending suggest?",
+    "choices": [
+     "Junie may have made a real discovery",
+     "Junie will be sent home",
+     "The telescope is broken"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "space",
+   "science",
+   "chapters"
+  ],
+  "names": [
+   "Junie",
+   "Hollis"
+  ],
+  "level": 10
+ },
+ {
+  "id": "l10-how-the-internet-works",
+  "title": "How the Internet Works",
+  "emoji": "🌐",
+  "color": "#5B8DEF",
+  "genre": "nonfiction",
+  "summary": "Packets, routers and protocols carry a message across the world in a fraction of a second.",
+  "pages": [
+   "When you send a message to a friend across the world, it arrives almost instantly. It feels like magic, but the internet is really a vast network of connected computers that agree on a shared set of rules, called protocols, for passing information along.",
+   "Your message doesn’t travel in one piece. It is broken into small chunks called packets. Each packet carries a slice of the data plus a label with the destination address, much like an envelope. This address is called an IP address, a unique number that identifies each device on the network.",
+   "Packets hop from one router to the next. A router is a specialized computer that reads each packet’s address and sends it in the right direction, like a sorting office for mail. Packets from the same message might take completely different routes and arrive out of order. The receiving computer puts them back together using numbers on each packet.",
+   "Much of this journey happens through cables you never see. Fiber-optic cables carry data as pulses of light through glass strands thinner than a human hair. Hundreds of these cables lie on the ocean floor, connecting continents. Wi-Fi and mobile networks only handle the last short hop between the cable network and your device.",
+   "Because packets pass through many computers, encryption matters. When a website address begins with https, the data is scrambled so that only your device and the website can read it. Understanding how the internet works helps you make smart choices about what you share and which sites you trust."
+  ],
+  "questions": [
+   {
+    "prompt": "What is a packet?",
+    "choices": [
+     "A computer virus",
+     "A small chunk of a message with an address label",
+     "A type of cable"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What does a router do?",
+    "choices": [
+     "Stores photos",
+     "Reads packet addresses and sends them in the right direction",
+     "Makes Wi-Fi faster"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "How do continents connect to the internet?",
+    "choices": [
+     "Through radio towers",
+     "Through fiber-optic cables on the ocean floor",
+     "Through satellites only"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why does the author mention https?",
+    "choices": [
+     "To advertise a website",
+     "To show how to type faster",
+     "To explain that data can be scrambled to keep it private"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "technology",
+   "science"
+  ],
+  "names": [],
+  "level": 10
+ },
+ {
+  "id": "l10-debate-club",
+  "title": "The Debate Club",
+  "emoji": "🎤",
+  "color": "#F28C6B",
+  "genre": "fiction",
+  "summary": "Assigned to argue the side she disagrees with, Imani learns what it means to truly listen.",
+  "pages": [
+   "Imani joined the debate club because she loved to argue, and she was good at it. At family dinners she could defend almost anything, from why cereal counts as soup to why her bedtime should be later. So when Mr. Varga announced the regional tournament topic, she was thrilled: should schools replace printed textbooks with tablets?",
+   "Imani strongly believed printed books were better. She loved the feel of paper and thought screens were distracting. Then Mr. Varga read the assignments. Imani would argue for tablets. “That’s the side I disagree with,” she protested. Mr. Varga nodded. “Exactly. You can’t defeat an argument you don’t understand.”",
+   "For two weeks Imani researched the other side. She learned that tablets can hold hundreds of books in one light device, that digital texts can be updated when facts change and that features like adjustable text size help students with dyslexia or low vision. Some of her own arguments started to feel less certain.",
+   "At the tournament her opponent, a confident boy named Felix, used every argument she had planned to use herself. Because she had studied them, Imani was ready. She acknowledged the real benefits of paper, then explained why flexibility and accessibility mattered for students who struggled with printed pages. The judges awarded her team the round.",
+   "On the bus home, Imani realized something surprising. She still preferred paper books for herself, but she now understood why other people might choose differently. Winning the debate felt good, but understanding the other side felt even better. She decided that from now on she would always ask what the strongest version of the opposing argument was."
+  ],
+  "questions": [
+   {
+    "prompt": "Which side was Imani assigned to argue?",
+    "choices": [
+     "For printed textbooks",
+     "For tablets",
+     "Against homework"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why did Mr. Varga give Imani that side?",
+    "choices": [
+     "To punish her",
+     "Because nobody else wanted it",
+     "Because you can’t defeat an argument you don’t understand"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Which benefit of tablets did Imani learn about?",
+    "choices": [
+     "Tablets never break",
+     "Adjustable text size helps some students",
+     "Tablets make students taller"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What is the main theme of the story?",
+    "choices": [
+     "Winning is everything",
+     "Paper books are always better",
+     "Understanding other viewpoints is valuable"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "school",
+   "thinking"
+  ],
+  "names": [
+   "Imani",
+   "Varga",
+   "Felix"
+  ],
+  "level": 10
+ },
+ {
+  "id": "l10-ada-lovelace",
+  "title": "Ada Lovelace and the First Program",
+  "emoji": "💡",
+  "color": "#B57EDC",
+  "genre": "nonfiction",
+  "summary": "In the 1840s, Ada Lovelace imagined what computers could do a century before one existed.",
+  "pages": [
+   "In the 1830s, long before electricity lit homes, a mathematician named Charles Babbage designed a machine of brass gears and levers that could calculate numbers automatically. He called his later design the Analytical Engine. It was never fully built in his lifetime, but its plans contained ideas found in every modern computer.",
+   "Ada Lovelace was a gifted young mathematician who became fascinated by Babbage’s machine. In 1843 she translated an article about the Analytical Engine from French into English. Then she added her own notes, which ended up three times longer than the original article.",
+   "In one note, Lovelace wrote step-by-step instructions for the engine to calculate a sequence of numbers called the Bernoulli numbers. Many historians consider this the first published computer program, written for a machine that did not yet exist. She carefully described how the machine would repeat certain steps, an idea programmers today call a loop.",
+   "Lovelace’s most remarkable insight went beyond math. She suggested that if symbols like musical notes could be represented as numbers, the engine might compose music. In other words, she imagined that computers could work with any kind of information, not just arithmetic. This idea would not become reality for over a hundred years.",
+   "Today Ada Lovelace is celebrated as a pioneer of computing. A programming language is named Ada in her honor, and Ada Lovelace Day, held each October, celebrates women in science, technology, engineering and math. Her story reminds us that imagination is just as important as calculation."
+  ],
+  "questions": [
+   {
+    "prompt": "Who designed the Analytical Engine?",
+    "choices": [
+     "Ada Lovelace",
+     "Charles Babbage",
+     "A French scientist"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What do many historians consider the first published computer program?",
+    "choices": [
+     "Lovelace’s instructions for calculating Bernoulli numbers",
+     "A French article",
+     "A song Babbage wrote"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What was Lovelace’s most remarkable insight?",
+    "choices": [
+     "Computers could work with any kind of information, like music",
+     "Math is easy",
+     "Machines should be made of brass"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is the author’s purpose in the last paragraph?",
+    "choices": [
+     "To show how Lovelace is honored today and why she matters",
+     "To explain how to build an engine",
+     "To argue that computers are dangerous"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "history",
+   "technology",
+   "math"
+  ],
+  "names": [
+   "Ada",
+   "Lovelace",
+   "Babbage",
+   "Bernoulli"
+  ],
+  "level": 10
+ },
+ {
+  "id": "l10-tides-and-the-moon",
+  "title": "Tides and the Moon",
+  "emoji": "🌕",
+  "color": "#4CC3C7",
+  "genre": "nonfiction",
+  "summary": "The Moon’s gravity tugs on Earth’s oceans, making the sea rise and fall twice a day.",
+  "pages": [
+   "If you spend a day at the beach, you might notice that the water creeps up the sand and then slowly retreats. These regular rises and falls in sea level are called tides. Most coastlines experience two high tides and two low tides roughly every twenty-four hours and fifty minutes.",
+   "Tides are caused mainly by the Moon’s gravity. Gravity is a pulling force between objects, and it gets weaker with distance. The side of Earth facing the Moon is pulled slightly more strongly than Earth’s center, so the ocean there bulges toward the Moon. That bulge is a high tide.",
+   "Surprisingly, there is a second bulge on the opposite side of Earth. There, the ocean is pulled less strongly than Earth’s center, so it is effectively left behind, forming another bulge facing away from the Moon. As Earth spins, each coastline passes through both bulges, which is why most places get two high tides a day.",
+   "The Sun affects tides too, though less than the Moon because it is so much farther away. When the Sun, Moon and Earth line up during a new or full moon, their pulls combine to create extra-high and extra-low tides called spring tides. When the Sun and Moon pull at right angles, the smaller tides are called neap tides.",
+   "Tides shape life along the coast. Tide pools left behind at low tide shelter sea stars, crabs and anemones. Some power stations even use the flow of tides to generate electricity. Understanding tides helps sailors, fishers and beachgoers stay safe, since an incoming tide can quickly cover sandbars and rocky paths."
+  ],
+  "questions": [
+   {
+    "prompt": "What mainly causes tides?",
+    "choices": [
+     "Earthquakes",
+     "Wind",
+     "The Moon’s gravity"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why is there a bulge on the side of Earth facing away from the Moon?",
+    "choices": [
+     "The Sun pushes it",
+     "Rivers flow into it",
+     "The ocean there is pulled less strongly and gets left behind"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "When do spring tides happen?",
+    "choices": [
+     "When the Sun, Moon and Earth line up",
+     "When it rains",
+     "Only in spring"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why does understanding tides help keep people safe?",
+    "choices": [
+     "Tides make the water colder",
+     "An incoming tide can quickly cover sandbars and paths",
+     "Tides cause storms"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "space",
+   "ocean",
+   "science"
+  ],
+  "names": [],
+  "level": 10
+ }
+]

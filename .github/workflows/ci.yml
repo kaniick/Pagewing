@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The core logic and the story library, on Linux: fast feedback, no Mac minutes.
+  core-linux:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests (word tracking, rewards, levels, library rules, AI parser)
+        working-directory: PagewingCore
+        run: swift test
+
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plists, project.yml and story files parse
+        run: |
+          python3 - <<'PY'
+          import glob, json, plistlib, yaml
+          for p in glob.glob('**/*.plist', recursive=True):
+              with open(p, 'rb') as f:
+                  plistlib.load(f)
+              print('ok', p)
+          yaml.safe_load(open('project.yml'))
+          print('ok project.yml')
+          n = 0
+          for p in sorted(glob.glob('PagewingCore/Sources/PagewingCore/Stories/*.json')):
+              n += len(json.load(open(p)))
+          print('stories', n)
+          assert n >= 60
+          PY
+
+  # Builds the iOS app unsigned and runs the core and app unit tests on a simulator.
+  # Intel runners: GitHub's arm64 macOS pool has had capacity limits.
+  ios:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          XC=/Applications/Xcode_26.3.app
+          [ -d "$XC" ] || XC=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC" && xcodebuild -version
+
+      - run: brew install xcodegen && xcodegen generate
+
+      - name: Build
+        run: >
+          xcodebuild build
+          -project Pagewing.xcodeproj
+          -scheme Pagewing
+          -destination 'generic/platform=iOS'
+          CODE_SIGNING_ALLOWED=NO
+          -quiet
+
+      - name: Core tests on macOS
+        working-directory: PagewingCore
+        run: swift test
+
+      - name: App unit tests
+        run: |
+          SIM=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ids = [d["udid"] for runtime, group in sorted(devices.items(), reverse=True)
+                 if ".iOS-" in runtime and int(runtime.split(".iOS-")[1].split("-")[0]) >= 26
+                 for d in group if d["name"].startswith("iPhone")]
+          if not ids: sys.exit("No iOS 26+ iPhone simulator installed")
+          print(ids[0])')
+          echo "Simulator $SIM"
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcodebuild test -project Pagewing.xcodeproj -scheme Pagewing \
+            -destination "platform=iOS Simulator,id=$SIM" \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO -quiet
+
+      - name: Test summary
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult --compact || true
+          xcrun xcresulttool get test-results tests --path TestResults.xcresult --compact | python3 -c '
+          import json, sys
+          def walk(n, path=""):
+              name = path + "/" + n.get("name", "")
+              if n.get("result") == "Failed" and not n.get("children"):
+                  print("FAILED", name)
+              for c in n.get("children", []):
+                  if c.get("nodeType") == "Failure Message": print("   ", c.get("name"))
+                  else: walk(c, name)
+          for t in json.load(sys.stdin).get("testNodes", []): walk(t)' || true

@@ -1,0 +1,246 @@
+[
+ {
+  "id": "l01-big-red-ball",
+  "title": "The Big Red Ball",
+  "emoji": "🔴",
+  "color": "#F28C6B",
+  "genre": "fiction",
+  "summary": "A big red ball rolls away, and a little dog helps.",
+  "pages": [
+   "I have a big red ball.",
+   "The ball can roll.",
+   "It rolls and rolls to the dog.",
+   "The dog gets the ball.",
+   "Good dog! We can play."
+  ],
+  "questions": [
+   {
+    "prompt": "What color is the ball?",
+    "choices": [
+     "Red",
+     "Green",
+     "Blue"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Who gets the ball?",
+    "choices": [
+     "Mom",
+     "The cat",
+     "The dog"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "play",
+   "dogs"
+  ],
+  "names": [],
+  "level": 1
+ },
+ {
+  "id": "l01-pip-the-pup",
+  "title": "Pip the Pup",
+  "emoji": "🐶",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Pip the pup likes to run, dig and nap.",
+  "pages": [
+   "Pip is a pup.",
+   "Pip can run.",
+   "Pip can dig in the mud.",
+   "Pip is wet and sad.",
+   "Now Pip is in the tub. Pip is glad!"
+  ],
+  "questions": [
+   {
+    "prompt": "What can Pip dig in?",
+    "choices": [
+     "Sand",
+     "Mud",
+     "Snow"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Where is Pip at the end?",
+    "choices": [
+     "In the tub",
+     "In the bed",
+     "In the car"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "dogs"
+  ],
+  "names": [
+   "Pip"
+  ],
+  "level": 1
+ },
+ {
+  "id": "l01-my-hen",
+  "title": "My Hen",
+  "emoji": "🐔",
+  "color": "#7BC47F",
+  "genre": "fiction",
+  "summary": "A little hen sits, pecks and lays an egg.",
+  "pages": [
+   "This is my hen.",
+   "My hen can peck.",
+   "My hen can sit.",
+   "Look! My hen has an egg.",
+   "I get the egg for Mom."
+  ],
+  "questions": [
+   {
+    "prompt": "What does the hen have?",
+    "choices": [
+     "A hat",
+     "A bug",
+     "An egg"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Who gets the egg?",
+    "choices": [
+     "The dog",
+     "Mom",
+     "Dad"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "farm"
+  ],
+  "names": [],
+  "level": 1
+ },
+ {
+  "id": "l01-bug-on-the-rug",
+  "title": "The Bug on the Rug",
+  "emoji": "🐞",
+  "color": "#F06C9B",
+  "genre": "fiction",
+  "summary": "A red bug hops on a rug and finds a friend.",
+  "pages": [
+   "A bug is on the rug.",
+   "The bug is red.",
+   "The bug can hop.",
+   "Hop, hop, hop!",
+   "Now two bugs are on the rug."
+  ],
+  "questions": [
+   {
+    "prompt": "Where is the bug?",
+    "choices": [
+     "On a cup",
+     "On the bed",
+     "On the rug"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How many bugs are there at the end?",
+    "choices": [
+     "Two",
+     "One",
+     "Three"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "bugs"
+  ],
+  "names": [],
+  "level": 1
+ },
+ {
+  "id": "l01-sun-and-fun",
+  "title": "Sun and Fun",
+  "emoji": "☀️",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "A sunny day is a fun day to play.",
+  "pages": [
+   "The sun is up.",
+   "We go out to play.",
+   "I dig. You dig.",
+   "We make a big hill of sand.",
+   "Sun and fun!"
+  ],
+  "questions": [
+   {
+    "prompt": "What is up?",
+    "choices": [
+     "The sun",
+     "The moon",
+     "A kite"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What do they make?",
+    "choices": [
+     "A cake",
+     "A hill of sand",
+     "A hat"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "outdoors"
+  ],
+  "names": [],
+  "level": 1
+ },
+ {
+  "id": "l01-look-at-the-fish",
+  "title": "Look at the Fish",
+  "emoji": "🐟",
+  "color": "#4CC3C7",
+  "genre": "nonfiction",
+  "summary": "Fish live in water and swim with fins.",
+  "pages": [
+   "Look at the fish.",
+   "A fish can swim.",
+   "A fish has fins.",
+   "Fish live in the water.",
+   "Some fish are big. Some fish are small."
+  ],
+  "questions": [
+   {
+    "prompt": "Where do fish live?",
+    "choices": [
+     "In the water",
+     "In a tree",
+     "In a box"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What does a fish have?",
+    "choices": [
+     "A hat",
+     "Fins",
+     "Wings"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "animals",
+   "ocean"
+  ],
+  "names": [],
+  "level": 1
+ }
+]

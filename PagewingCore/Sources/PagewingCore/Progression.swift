@@ -1,0 +1,199 @@
+import Foundation
+
+public struct Trophy: Sendable, Hashable, Identifiable {
+    public let id: String
+    public let name: String
+    public let emoji: String
+    public let detail: String
+    let earned: @Sendable (ReaderStats) -> Bool
+
+    public static func == (a: Trophy, b: Trophy) -> Bool { a.id == b.id }
+    public func hash(into h: inout Hasher) { h.combine(id) }
+
+    public func isEarned(_ stats: ReaderStats) -> Bool { earned(stats) }
+
+    public static let all: [Trophy] = [
+        Trophy(id: "first-story", name: "First Flight", emoji: "🎈", detail: "Finish your first story") { $0.storiesFinished >= 1 },
+        Trophy(id: "five-stories", name: "Bookworm", emoji: "🐛", detail: "Finish 5 stories") { $0.storiesFinished >= 5 },
+        Trophy(id: "twenty-stories", name: "Story Collector", emoji: "📚", detail: "Finish 20 stories") { $0.storiesFinished >= 20 },
+        Trophy(id: "fifty-stories", name: "Library Legend", emoji: "🏛️", detail: "Finish 50 stories") { $0.storiesFinished >= 50 },
+        Trophy(id: "perfect-quiz", name: "Sharp Eyes", emoji: "🎯", detail: "Get every question right the first time") { $0.perfectQuizzes >= 1 },
+        Trophy(id: "perfect-ten", name: "Quiz Whiz", emoji: "🧠", detail: "10 perfect quizzes") { $0.perfectQuizzes >= 10 },
+        Trophy(id: "solo-flight", name: "Solo Flight", emoji: "🛫", detail: "Read a whole story without Hear word") { $0.soloStories >= 1 },
+        Trophy(id: "streak-3", name: "On a Roll", emoji: "🔥", detail: "Read 3 days in a row") { $0.bestStreak >= 3 },
+        Trophy(id: "streak-7", name: "Week Warrior", emoji: "🗓️", detail: "Read 7 days in a row") { $0.bestStreak >= 7 },
+        Trophy(id: "words-1k", name: "Thousand Words", emoji: "🔤", detail: "Read 1,000 words aloud") { $0.wordsRead >= 1_000 },
+        Trophy(id: "words-10k", name: "Word Mountain", emoji: "⛰️", detail: "Read 10,000 words aloud") { $0.wordsRead >= 10_000 },
+        Trophy(id: "words-50k", name: "Word Galaxy", emoji: "🌌", detail: "Read 50,000 words aloud") { $0.wordsRead >= 50_000 },
+        Trophy(id: "facts-5", name: "Fact Finder", emoji: "🔬", detail: "Finish 5 true-facts stories") { $0.nonfictionFinished >= 5 },
+        Trophy(id: "made-for-me", name: "Starring Me", emoji: "⭐️", detail: "Read a story written just for you") { $0.generatedFinished >= 1 },
+        Trophy(id: "level-4", name: "Taking Off", emoji: "🛩️", detail: "Reach level 4") { $0.level >= 4 },
+        Trophy(id: "level-8", name: "High Flyer", emoji: "☁️", detail: "Reach level 8") { $0.level >= 8 },
+        Trophy(id: "level-12", name: "Eagle Eye", emoji: "🦅", detail: "Reach level 12") { $0.level >= 12 }
+    ]
+}
+
+public struct Avatar: Sendable, Hashable, Identifiable {
+    public let emoji: String
+    public let name: String
+    public let xpNeeded: Int
+    public var id: String { emoji }
+
+    public static let all: [Avatar] = [
+        Avatar(emoji: "🐣", name: "Chick", xpNeeded: 0),
+        Avatar(emoji: "🦉", name: "Owl", xpNeeded: 0),
+        Avatar(emoji: "🐱", name: "Cat", xpNeeded: 0),
+        Avatar(emoji: "🦊", name: "Fox", xpNeeded: 150),
+        Avatar(emoji: "🐢", name: "Turtle", xpNeeded: 400),
+        Avatar(emoji: "🐙", name: "Octopus", xpNeeded: 800),
+        Avatar(emoji: "🦄", name: "Unicorn", xpNeeded: 1_400),
+        Avatar(emoji: "🐉", name: "Dragon", xpNeeded: 2_200),
+        Avatar(emoji: "🚀", name: "Rocket", xpNeeded: 3_200),
+        Avatar(emoji: "🦁", name: "Lion", xpNeeded: 4_500),
+        Avatar(emoji: "🐋", name: "Whale", xpNeeded: 6_000),
+        Avatar(emoji: "🤖", name: "Robot", xpNeeded: 8_000),
+        Avatar(emoji: "🦅", name: "Eagle", xpNeeded: 11_000),
+        Avatar(emoji: "👑", name: "Crown", xpNeeded: 15_000)
+    ]
+
+    public static func unlocked(xp: Int) -> [Avatar] { all.filter { $0.xpNeeded <= xp } }
+}
+
+public struct ReaderStats: Sendable, Hashable {
+    public var storiesFinished = 0
+    public var distinctStories = 0
+    public var perfectQuizzes = 0
+    public var soloStories = 0
+    public var wordsRead = 0
+    public var nonfictionFinished = 0
+    public var generatedFinished = 0
+    public var totalStars = 0
+    public var xp = 0
+    public var currentStreak = 0
+    public var bestStreak = 0
+    public var level = 1
+
+    public init() {}
+}
+
+public enum Progression {
+    /// 3 stars: every question right first time. 2: at least half. 1: finished.
+    public static func stars(firstTryCorrect: Int, questionCount: Int) -> Int {
+        guard questionCount > 0 else { return 3 }
+        if firstTryCorrect >= questionCount { return 3 }
+        if firstTryCorrect * 2 >= questionCount { return 2 }
+        return 1
+    }
+
+    /// XP: a point per word read, 20 per star, 25 for finishing.
+    public static func xp(wordsRead: Int, stars: Int) -> Int {
+        wordsRead + 20 * stars + 25
+    }
+
+    public static func stats(for child: ChildProfile, records: [ReadingRecord], now: Date = Date(), calendar: Calendar = .current) -> ReaderStats {
+        let mine = records.filter { $0.childID == child.id }
+        var s = ReaderStats()
+        s.level = child.level
+        s.storiesFinished = mine.count
+        s.distinctStories = Set(mine.map(\.storyID)).count
+        s.perfectQuizzes = mine.filter(\.perfectQuiz).count
+        s.soloStories = mine.filter { $0.hearWordCount == 0 }.count
+        s.wordsRead = mine.reduce(0) { $0 + $1.wordsRead }
+        s.nonfictionFinished = mine.filter { $0.genre == .nonfiction }.count
+        s.generatedFinished = mine.filter(\.generated).count
+        s.totalStars = mine.reduce(0) { $0 + $1.stars }
+        s.xp = mine.reduce(0) { $0 + $1.xp }
+        let streaks = streaks(dates: mine.map(\.date), now: now, calendar: calendar)
+        s.currentStreak = streaks.current
+        s.bestStreak = streaks.best
+        return s
+    }
+
+    /// Days in a row with at least one story. The current streak survives until a full day is missed.
+    public static func streaks(dates: [Date], now: Date = Date(), calendar: Calendar = .current) -> (current: Int, best: Int) {
+        let days = Set(dates.map { calendar.startOfDay(for: $0) }).sorted()
+        guard !days.isEmpty else { return (0, 0) }
+        var best = 1, run = 1
+        for i in 1..<days.count {
+            let gap = calendar.dateComponents([.day], from: days[i - 1], to: days[i]).day ?? 0
+            run = gap == 1 ? run + 1 : 1
+            best = max(best, run)
+        }
+        let today = calendar.startOfDay(for: now)
+        let sinceLast = calendar.dateComponents([.day], from: days.last!, to: today).day ?? 0
+        return (sinceLast <= 1 ? run : 0, best)
+    }
+
+    public static func earnedTrophies(_ stats: ReaderStats) -> [Trophy] {
+        Trophy.all.filter { $0.isEarned(stats) }
+    }
+
+    /// The child moves up once they've finished `needed` different stories at their level
+    /// with at least two stars, unless a parent locked their level.
+    public static func shouldLevelUp(child: ChildProfile, records: [ReadingRecord], needed: Int) -> Bool {
+        guard !child.levelLocked, child.level < Level.count else { return false }
+        let good = Set(records.filter { $0.childID == child.id && $0.level == child.level && $0.stars >= 2 }.map(\.storyID))
+        return good.count >= max(1, needed)
+    }
+
+    /// Stories at the current level with 2+ stars, for the progress bar to the next level.
+    public static func levelProgress(child: ChildProfile, records: [ReadingRecord], needed: Int) -> (done: Int, needed: Int) {
+        let good = Set(records.filter { $0.childID == child.id && $0.level == child.level && $0.stars >= 2 }.map(\.storyID))
+        return (min(good.count, needed), needed)
+    }
+}
+
+/// Everything that changed when a story was finished, for the celebration screen.
+public struct CompletionResult: Sendable {
+    public var record: ReadingRecord
+    public var reward: Reward
+    public var newTrophies: [Trophy]
+    public var newAvatars: [Avatar]
+    public var leveledUpTo: Int?
+}
+
+public enum Completion {
+    /// Records a finished story: works out stars, XP and rewards, adds the reading record
+    /// and ledger entry, levels the child up if due, and reports what's new.
+    public static func finish(
+        story: Story, childID: UUID, data: inout FamilyData, questionCount: Int, firstTryCorrect: Int,
+        hearWordCount: Int, durationSeconds: Int, now: Date = Date(), calendar: Calendar = .current
+    ) -> CompletionResult? {
+        guard let idx = data.children.firstIndex(where: { $0.id == childID }) else { return nil }
+        let child = data.children[idx]
+        let before = Progression.stats(for: child, records: data.records, now: now, calendar: calendar)
+        let trophiesBefore = Set(Progression.earnedTrophies(before).map(\.id))
+        let avatarsBefore = Set(Avatar.unlocked(xp: before.xp).map(\.id))
+
+        let stars = Progression.stars(firstTryCorrect: firstTryCorrect, questionCount: questionCount)
+        let words = story.wordCount
+        let xp = Progression.xp(wordsRead: words, stars: stars)
+        let isReread = data.records.contains { $0.childID == childID && $0.storyID == story.id }
+        let reward = RewardEngine.reward(
+            settings: child.rewards, level: story.level,
+            perfectQuiz: questionCount > 0 && firstTryCorrect == questionCount, isReread: isReread,
+            earnedToday: RewardEngine.earnedToday(ledger: data.ledger, childID: childID, now: now, calendar: calendar))
+
+        let record = ReadingRecord(
+            childID: childID, storyID: story.id, storyTitle: story.title, level: story.level, genre: story.genre,
+            generated: story.isGenerated, date: now, wordsRead: words, questionCount: questionCount,
+            firstTryCorrect: firstTryCorrect, hearWordCount: hearWordCount, durationSeconds: durationSeconds,
+            stars: stars, xp: xp, minutesEarned: reward.minutes, centsEarned: reward.cents)
+        data.records.append(record)
+        if !reward.isEmpty {
+            data.ledger.append(LedgerEntry(childID: childID, date: now, kind: .earned, minutes: reward.minutes,
+                                           cents: reward.cents, note: story.title, recordID: record.id))
+        }
+
+        var leveledUp: Int?
+        if Progression.shouldLevelUp(child: data.children[idx], records: data.records, needed: data.settings.storiesToLevelUp) {
+            data.children[idx].level += 1
+            leveledUp = data.children[idx].level
+        }
+
+        let after = Progression.stats(for: data.children[idx], records: data.records, now: now, calendar: calendar)
+        let newTrophies = Progression.earnedTrophies(after).filter { !trophiesBefore.contains($0.id) }
+        let newAvatars = Avatar.unlocked(xp: after.xp).filter { !avatarsBefore.contains($0.id) }
+        return CompletionResult(record: record, reward: reward, newTrophies: newTrophies, newAvatars: newAvatars, leveledUpTo: leveledUp)
+    }
+}

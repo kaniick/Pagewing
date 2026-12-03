@@ -1,0 +1,312 @@
+[
+ {
+  "id": "l12-fibonacci",
+  "title": "The Mathematics of Patterns: Fibonacci",
+  "emoji": "🌻",
+  "color": "#F6B73C",
+  "genre": "nonfiction",
+  "summary": "A simple number sequence turns up in sunflowers, pinecones and art, and connects to the golden ratio.",
+  "pages": [
+   "In 1202, an Italian mathematician known as Fibonacci published a book introducing Hindu-Arabic numerals to European merchants. Tucked inside was a puzzle about rabbits multiplying month after month. The answer produced a sequence that would fascinate mathematicians for centuries: one, one, two, three, five, eight, thirteen, twenty-one, and onward. Each number is the sum of the two before it.",
+   "Fibonacci did not invent the sequence; Indian mathematicians had described it centuries earlier while studying patterns in poetry. But his name stuck. What makes the sequence intriguing is how often it appears in nature. Count the spirals on a sunflower head and you will usually find two neighboring Fibonacci numbers, such as thirty-four spirals curving one way and fifty-five the other. Pinecones and pineapples show the same pattern.",
+   "Why would plants follow this rule? The answer is efficiency. Seeds that grow from a central point and turn by a particular angle, about one hundred thirty-seven point five degrees, pack together with almost no wasted space. That angle is closely related to the golden ratio, approximately one point six one eight, and packing at that angle produces spirals in Fibonacci numbers.",
+   "The golden ratio emerges directly from the sequence. Divide any Fibonacci number by the one before it, and as the numbers grow, the result gets closer and closer to one point six one eight. Thirty-four divided by twenty-one is about one point six one nine; fifty-five divided by thirty-four is about one point six one eight. Mathematicians call this convergence, and it is one of the sequence’s most elegant properties.",
+   "Be cautious with some popular claims, though. You may read that the golden ratio is hidden in famous paintings, ancient buildings and the perfect human face. Many of these claims are exaggerated, based on measurements chosen to fit the number. Genuine mathematical thinking means checking evidence carefully, even when a pattern is beautiful. Real examples, like sunflower spirals, are remarkable enough without embellishment."
+  ],
+  "questions": [
+   {
+    "prompt": "How is each Fibonacci number made?",
+    "choices": [
+     "Adding the two numbers before it",
+     "Doubling the previous number",
+     "Multiplying by three"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why do sunflower seeds follow Fibonacci spirals?",
+    "choices": [
+     "Bees arrange them",
+     "It looks pretty to birds",
+     "It packs seeds efficiently with little wasted space"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What happens when you divide a Fibonacci number by the one before it?",
+    "choices": [
+     "The result gets smaller and smaller",
+     "The result is always two",
+     "The result approaches about one point six one eight"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What is the author’s attitude toward claims about the golden ratio in art?",
+    "choices": [
+     "They are more important than nature examples",
+     "They should be checked carefully because many are exaggerated",
+     "They are all proven true"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "math",
+   "nature",
+   "history"
+  ],
+  "names": [
+   "Fibonacci"
+  ],
+  "level": 12
+ },
+ {
+  "id": "l12-how-machines-learn",
+  "title": "Artificial Intelligence: How Machines Learn",
+  "emoji": "🧠",
+  "color": "#8D9DF5",
+  "genre": "nonfiction",
+  "summary": "Machine learning finds patterns in data, which makes it powerful, and also means it can inherit our mistakes.",
+  "pages": [
+   "Traditional computer programs follow instructions written by people: if this happens, do that. But some problems are too complicated for step-by-step rules. Try writing exact instructions for recognizing a cat in any photo, from any angle, in any lighting. Machine learning takes a different approach. Instead of writing the rules, programmers give a computer many examples and let it discover the patterns itself.",
+   "A common machine learning tool is the neural network, loosely inspired by the brain. It consists of layers of simple mathematical units connected by adjustable numbers called weights. During training, the network makes a guess, compares it to the correct answer and nudges its weights slightly to reduce the error. Repeated millions of times across many examples, these small adjustments add up to impressive skill.",
+   "Large language models, the systems behind many modern chatbots, are trained on enormous collections of text. They learn to predict which word is likely to come next in a sentence. That simple goal, pursued at massive scale, lets them produce fluent writing, summarize articles and answer questions. But predicting likely words is not the same as knowing what is true, so these systems can state wrong information with total confidence.",
+   "Because machine learning systems learn from data, they can absorb the flaws in that data. If a system is trained mostly on photos of one group of people, it may perform poorly for others. If historical records contain unfair decisions, a model can repeat them. Researchers work to test systems for these biases, explain how they reach decisions and keep people involved in important choices.",
+   "Artificial intelligence is a tool, and like any tool, its value depends on how people use it. It can help doctors spot patterns in medical scans, help scientists predict the shapes of proteins and translate between languages. Using it wisely means asking good questions: Where did the data come from? How was it tested? Who checks the results? Curiosity and critical thinking remain human skills that no algorithm replaces."
+  ],
+  "questions": [
+   {
+    "prompt": "How does machine learning differ from traditional programming?",
+    "choices": [
+     "The computer discovers patterns from examples instead of following written rules",
+     "It uses no data",
+     "It only works on cats"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What happens to a neural network’s weights during training?",
+    "choices": [
+     "They are nudged to reduce errors",
+     "They are deleted",
+     "They stay the same"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why can a language model state wrong information confidently?",
+    "choices": [
+     "Predicting likely words is not the same as knowing what is true",
+     "It is designed to lie",
+     "It has no training data"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Which question does the author suggest asking about AI?",
+    "choices": [
+     "Where did the data come from?",
+     "How fast can it type?",
+     "What color is the computer?"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "technology",
+   "science",
+   "thinking"
+  ],
+  "names": [],
+  "level": 12
+ },
+ {
+  "id": "l12-long-night-watch",
+  "title": "The Long Night Watch",
+  "emoji": "🌌",
+  "color": "#5B8DEF",
+  "genre": "fiction",
+  "summary": "Wintering at a polar research station, sixteen-year-old Sasha keeps a critical experiment running through a blizzard.",
+  "pages": [
+   "The sun had set over the research station in early May, and it would not rise again until August. Sasha had come to the Antarctic plateau with her father, an atmospheric physicist, as part of a special program for students interested in polar science. Outside, the temperature hovered around minus sixty degrees Celsius. Inside the station’s narrow corridors, the dozen crew members kept time by the clock rather than the sky.",
+   "Sasha’s assigned task sounded simple: every four hours she checked the instruments that measured ozone high in the atmosphere and logged the readings. The station had collected data without interruption for twenty-three years, and that unbroken record was precious. A single gap could make it harder for scientists to detect slow changes in the ozone layer.",
+   "On the night of the storm, the wind rose to a roar, and fine snow drove sideways across the plateau. Around two in the morning, an alarm flashed on Sasha’s screen. The sensor housing on the roof had iced over, and the readings were drifting into nonsense. Her father was asleep after a twenty-hour shift, and the station manager was dealing with a generator problem.",
+   "Sasha remembered the procedure she had practiced during training. She logged the fault, suited up with the night technician, clipped onto the safety line and climbed the short ladder to the roof platform. Working by headlamp, with fingers numb inside three layers of gloves, she cleared the ice from the housing with a plastic scraper and switched on the backup heater. The whole operation took eleven minutes, the longest of her life.",
+   "Back inside, she watched the readings settle into their familiar range and typed a note explaining the twenty-minute gap and its cause. In the morning, her father read the log over breakfast. He didn’t say anything for a while. Then he added a line beneath her note in the station record: “Data recovered by S. Petrova, student observer.” It was the first time her name had appeared in a scientific record. It would not be the last."
+  ],
+  "questions": [
+   {
+    "prompt": "Why was the unbroken data record precious?",
+    "choices": [
+     "It was required for the station’s heating",
+     "It was worth a lot of money",
+     "A gap could make slow changes harder to detect"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What caused the instrument problem?",
+    "choices": [
+     "The sensor housing iced over",
+     "Someone unplugged it",
+     "A power cut"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why did Sasha act instead of waking her father?",
+    "choices": [
+     "She wanted to prove him wrong",
+     "The alarm told her to",
+     "He was asleep after a long shift and the manager was busy"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What does the final line suggest about Sasha’s future?",
+    "choices": [
+     "She will become a station manager",
+     "She will continue to contribute to science",
+     "She will leave Antarctica forever"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "science",
+   "adventure",
+   "chapters"
+  ],
+  "names": [
+   "Sasha",
+   "Petrova"
+  ],
+  "level": 12
+ },
+ {
+  "id": "l12-black-holes",
+  "title": "Black Holes: Where Gravity Wins",
+  "emoji": "🕳️",
+  "color": "#B57EDC",
+  "genre": "nonfiction",
+  "summary": "Black holes bend space and time so strongly that nothing, not even light, can escape.",
+  "pages": [
+   "Gravity is the weakest of nature’s fundamental forces, yet it shapes the entire universe. In 1915, Albert Einstein described gravity not as a pull but as a curve in space and time created by mass. A heavy object bends the space around it, much like a bowling ball resting on a trampoline. Smaller objects roll toward it along the curve. The more mass packed into a small space, the deeper the curve.",
+   "A black hole forms when an enormous amount of mass is squeezed into an incredibly small region. Many black holes form when a very massive star runs out of fuel. Without the energy pushing outward from its core, the star collapses inward under its own gravity. If enough mass remains, nothing can stop the collapse, and the space around it curves so steeply that escape becomes impossible.",
+   "The boundary around a black hole is called the event horizon. Anything that crosses it, including light, can never return. That is why black holes appear black. Outside the event horizon, though, black holes can be surrounded by brilliant light. Gas and dust spiraling inward form a swirling accretion disk, heated by friction to millions of degrees and glowing intensely in X-rays.",
+   "Because they emit no light themselves, black holes must be studied indirectly. Astronomers watch stars orbiting an invisible center and calculate its mass. In 2015, detectors on Earth sensed gravitational waves, tiny ripples in space and time produced when two black holes merged over a billion light-years away. In 2019, the Event Horizon Telescope, a network of radio dishes around the planet, captured the first image of a black hole’s shadow.",
+   "At the center of our own Milky Way galaxy sits a supermassive black hole called Sagittarius A star, about four million times the mass of the Sun. It is roughly twenty-six thousand light-years away, so it poses no danger to Earth. Black holes remain one of the most active areas of research, testing the limits of our best theories and reminding us how much of the universe remains to be explored."
+  ],
+  "questions": [
+   {
+    "prompt": "How did Einstein describe gravity?",
+    "choices": [
+     "As a magnetic force",
+     "As a curve in space and time created by mass",
+     "As a type of light"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What is the event horizon?",
+    "choices": [
+     "The boundary beyond which nothing can escape",
+     "A type of telescope",
+     "The brightest part of a star"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did scientists detect black holes merging in 2015?",
+    "choices": [
+     "By measuring sound",
+     "By sensing gravitational waves",
+     "By seeing them through a backyard telescope"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why does the author mention that Sagittarius A star is twenty-six thousand light-years away?",
+    "choices": [
+     "To show it poses no danger to Earth",
+     "To explain why it is bright",
+     "To prove it is small"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "space",
+   "science",
+   "physics"
+  ],
+  "names": [
+   "Einstein",
+   "Sagittarius"
+  ],
+  "level": 12
+ },
+ {
+  "id": "l12-art-of-persuasion",
+  "title": "The Art of Persuasion",
+  "emoji": "🗣️",
+  "color": "#F28C6B",
+  "genre": "nonfiction",
+  "summary": "Aristotle’s ethos, pathos and logos still explain how ads, speeches and arguments try to change our minds.",
+  "pages": [
+   "Every day, people try to change your mind. Advertisements urge you to buy, friends lobby for a movie choice, and articles argue for a point of view. More than two thousand years ago, the Greek philosopher Aristotle studied how persuasion works. He identified three main appeals that speakers use, and his framework is still taught in classrooms around the world.",
+   "The first appeal is ethos, an appeal to credibility or character. We are more likely to believe someone we trust. A dentist recommending a toothpaste or a scientist explaining climate data relies on ethos. But credibility can be borrowed misleadingly: a famous athlete endorsing a smartphone has no special expertise about phones. Asking whether a speaker is genuinely qualified is a key critical-thinking skill.",
+   "The second appeal is pathos, an appeal to emotion. Stories, vivid images and music can make an audience feel hope, pride, sympathy or worry. Pathos is powerful because emotions motivate action. A charity video showing a rescued puppy may inspire more donations than a chart of statistics. Emotion is not wrong in itself, but persuaders sometimes use strong feelings to distract from weak evidence.",
+   "The third appeal is logos, an appeal to logic and evidence. Facts, statistics, examples and reasoning all fall under logos. A strong logical argument moves step by step from evidence to conclusion. Weak arguments contain logical fallacies, such as claiming that because many people believe something, it must be true, or attacking the person making an argument instead of the argument itself.",
+   "The most persuasive arguments usually combine all three appeals honestly. Recognizing ethos, pathos and logos helps you analyze what you read and watch, and it makes you a more effective communicator. The next time an advertisement catches your attention, ask yourself which appeals it uses and whether the evidence truly supports the claim. Thinking this way is not cynicism; it is the foundation of a free and thoughtful mind."
+  ],
+  "questions": [
+   {
+    "prompt": "What is ethos?",
+    "choices": [
+     "An appeal to logic",
+     "An appeal to credibility or character",
+     "An appeal to emotion"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why can pathos be misused?",
+    "choices": [
+     "Emotions are always wrong",
+     "It uses too many numbers",
+     "Strong feelings can distract from weak evidence"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Which is an example of a logical fallacy?",
+    "choices": [
+     "Quoting a qualified expert",
+     "Using statistics from a reliable study",
+     "Claiming something is true because many people believe it"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What does the author encourage readers to do?",
+    "choices": [
+     "Only trust famous people",
+     "Analyze which appeals an argument uses and check the evidence",
+     "Ignore all advertisements"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "thinking",
+   "history",
+   "communication"
+  ],
+  "names": [
+   "Aristotle"
+  ],
+  "level": 12
+ }
+]

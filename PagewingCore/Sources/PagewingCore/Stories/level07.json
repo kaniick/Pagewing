@@ -1,0 +1,268 @@
+[
+ {
+  "id": "l07-map-in-the-attic",
+  "title": "The Map in the Attic",
+  "emoji": "🗺️",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Twins Omar and Layla follow their great-grandfather’s hand-drawn map to a surprising treasure.",
+  "pages": [
+   "On a rainy afternoon, twins Omar and Layla explored their grandmother’s dusty attic. Behind a stack of old suitcases they found a wooden box. Inside, wrapped in a faded scarf, was a hand-drawn map labeled “For whoever is curious.” An X was marked beside a crooked tree at the edge of the family farm.",
+   "“Great-grandpa Yusuf drew maps of everything,” Grandma said, peering over her glasses. “He loved puzzles.” The map had clues written in tiny, careful letters: Walk forty steps from the red gate toward the rising sun. Look for the tree that bows to the creek.",
+   "The next morning the twins counted forty steps east from the red gate. Layla spotted an old willow leaning so far over the creek that its branches touched the water. At its roots, half hidden by moss, was a flat stone with a carved star.",
+   "Together they lifted the stone. Underneath sat a metal tin. Inside were seed packets, labeled in the same careful handwriting: sunflowers, pumpkins, sweet peas. A note said, “Treasure that grows is the best treasure of all.”",
+   "That spring, Omar and Layla planted every seed. By summer, the edge of the farm glowed with towering sunflowers and fat orange pumpkins. They drew their own map of the new garden and hid it in the attic box for the next curious explorer."
+  ],
+  "questions": [
+   {
+    "prompt": "Where did the twins find the map?",
+    "choices": [
+     "In the barn",
+     "Under the willow tree",
+     "In their grandmother’s attic"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What was inside the metal tin?",
+    "choices": [
+     "A key",
+     "Seed packets",
+     "Gold coins"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why did the twins hide a new map in the attic?",
+    "choices": [
+     "Because they lost the old one",
+     "To trick Grandma",
+     "For the next curious explorer"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "adventure",
+   "family",
+   "garden"
+  ],
+  "names": [
+   "Omar",
+   "Layla",
+   "Yusuf"
+  ],
+  "level": 7
+ },
+ {
+  "id": "l07-amazing-octopus",
+  "title": "The Amazing Octopus",
+  "emoji": "🐙",
+  "color": "#F06C9B",
+  "genre": "nonfiction",
+  "summary": "Octopuses have three hearts, can change color in a blink and are clever puzzle-solvers.",
+  "pages": [
+   "The octopus might be one of the strangest animals on the planet. It has eight flexible arms covered in suckers, and each sucker can taste and feel. An octopus has no bones at all, so it can squeeze through any gap larger than its beak.",
+   "Octopuses are masters of disguise. Special cells in their skin let them change color and pattern in less than a second. An octopus can turn bumpy and brown to look like a rock, or pale and spotted to match the sandy sea floor.",
+   "Scientists think octopuses are among the smartest invertebrates, which are animals without a backbone. In aquariums, octopuses have learned to unscrew jar lids to reach a snack, and some have even figured out how to open their tanks.",
+   "Here’s another surprising fact: an octopus has three hearts! Two hearts push fluid through the gills to collect oxygen, and the third pumps it around the rest of the body.",
+   "When an octopus needs to make a quick escape, it shoots a cloud of dark ink and jets away. The ink confuses whoever is chasing it, giving the octopus time to hide in a crack in the reef."
+  ],
+  "questions": [
+   {
+    "prompt": "Why can an octopus squeeze through tiny gaps?",
+    "choices": [
+     "It is very small",
+     "It can shrink",
+     "It has no bones"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "How does an octopus hide?",
+    "choices": [
+     "It changes color and pattern",
+     "It digs a deep hole",
+     "It swims to the surface"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How many hearts does an octopus have?",
+    "choices": [
+     "One",
+     "Three",
+     "Two"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "animals",
+   "ocean",
+   "science"
+  ],
+  "names": [],
+  "level": 7
+ },
+ {
+  "id": "l07-night-market",
+  "title": "Nadia and the Night Market",
+  "emoji": "🏮",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Nadia helps her aunt run a dumpling stall and saves the night when the lanterns go out.",
+  "pages": [
+   "Every Friday, Aunt Mei set up her dumpling stall at the night market. Paper lanterns swayed above the crowded street, and the air smelled of grilled corn, sweet mango and fresh spring onions. This week, for the first time, Nadia was allowed to help.",
+   "Nadia folded chicken and vegetable dumplings, pinching the edges into neat little pleats the way Aunt Mei showed her. Her first few looked lumpy, but by the tenth one they were almost perfect. Customers lined up to buy them steaming hot.",
+   "Suddenly, every lantern along the street flickered and went dark. A fuse had blown. People stopped, unsure where to go, and the stall keepers called out to each other in the shadows.",
+   "Nadia remembered the glow sticks in her backpack, left over from a birthday party. She cracked them one by one and hung them along the stall like a string of tiny green moons. Other stall keepers laughed and asked if they could borrow some too.",
+   "When the lanterns flickered back on twenty minutes later, the whole street cheered. Aunt Mei hugged Nadia. “You kept the market glowing,” she said, and handed her the very last dumpling, the one with the most perfect pleats."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Aunt Mei sell at the night market?",
+    "choices": [
+     "Ice cream",
+     "Dumplings",
+     "Pizza"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why did the street go dark?",
+    "choices": [
+     "A fuse blew",
+     "The market closed",
+     "A storm came"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did Nadia help when the lights went out?",
+    "choices": [
+     "She went home",
+     "She hung glow sticks along the stall",
+     "She called the police"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "food",
+   "family",
+   "helping"
+  ],
+  "names": [
+   "Nadia",
+   "Mei"
+  ],
+  "level": 7
+ },
+ {
+  "id": "l07-science-of-rainbows",
+  "title": "The Science of Rainbows",
+  "emoji": "🌈",
+  "color": "#5B8DEF",
+  "genre": "nonfiction",
+  "summary": "Sunlight, raindrops and a little bending make a rainbow.",
+  "pages": [
+   "Sunlight looks white, but it is actually a mix of many colors traveling together. You can’t see them separately until something splits the light apart. A raindrop is perfect for the job.",
+   "When sunlight enters a raindrop, it slows down and bends. This bending is called refraction. Each color bends by a slightly different amount, so the colors spread out like a fan. The light bounces off the back of the drop and bends again on the way out.",
+   "The colors always appear in the same order: red, orange, yellow, green, blue, indigo and violet. Some people remember the order with the name ROY G. BIV. Red is on the outside of the arc and violet is on the inside.",
+   "To see a rainbow, the sun must be behind you and the rain in front of you. That’s why rainbows often appear in the late afternoon after a shower. Sometimes you might spot a double rainbow, where the second, fainter arc has its colors in reverse order.",
+   "You can make your own rainbow on a sunny day. Stand with your back to the sun and spray a fine mist from a garden hose. Look into the mist and you should see a tiny rainbow appear."
+  ],
+  "questions": [
+   {
+    "prompt": "What is the bending of light called?",
+    "choices": [
+     "Reflection",
+     "Rotation",
+     "Refraction"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Where must the sun be for you to see a rainbow?",
+    "choices": [
+     "Behind you",
+     "In front of you",
+     "Directly overhead"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is special about the second arc of a double rainbow?",
+    "choices": [
+     "Its colors are in reverse order",
+     "It is brighter",
+     "It has no red"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "science",
+   "weather",
+   "light"
+  ],
+  "names": [],
+  "level": 7
+ },
+ {
+  "id": "l07-captain-kit",
+  "title": "Captain Kit and the Kelp Forest",
+  "emoji": "🌊",
+  "color": "#4CC3C7",
+  "genre": "fiction",
+  "summary": "Kit pilots a tiny submarine into a kelp forest to find a missing sea otter pup.",
+  "pages": [
+   "Kit lived at the Coral Cove research station, where her mom studied sea otters. Kit’s favorite thing in the world was the station’s yellow mini-submarine, the Periwinkle, which she was finally allowed to drive with her mom beside her.",
+   "One morning the station’s alarm beeped. A sea otter pup named Pebble had drifted away from its mother during a storm. The otters lived in a kelp forest, where tall seaweed grows from the sea floor up toward the sunlight like an underwater jungle.",
+   "Kit steered the Periwinkle slowly between the swaying stalks. Bright orange fish darted past the window, and a curious seal pressed its nose to the glass. Then Kit noticed a tangle of kelp at the surface, wiggling strangely.",
+   "It was Pebble, wrapped in kelp like a burrito. Otters do this on purpose so they don’t float away while they sleep, but Pebble had wrapped himself too tightly. Mom guided the sub upward, and Kit gently tugged the kelp loose with the sub’s soft robot arm.",
+   "Pebble squeaked and paddled straight toward a familiar shape. His mother scooped him onto her tummy and floated on her back. Kit cheered so loudly that her mom laughed. “Captain Kit,” she said, “I think you’ve found your job.”"
+  ],
+  "questions": [
+   {
+    "prompt": "What is a kelp forest?",
+    "choices": [
+     "A coral reef",
+     "Tall seaweed growing from the sea floor",
+     "A forest of trees by the beach"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why do otters wrap themselves in kelp?",
+    "choices": [
+     "So they don’t float away while sleeping",
+     "To stay warm",
+     "To hide from Kit"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did Kit free Pebble?",
+    "choices": [
+     "She called a diver",
+     "She swam out to him",
+     "She used the sub’s soft robot arm"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "ocean",
+   "animals",
+   "adventure"
+  ],
+  "names": [
+   "Kit",
+   "Pebble",
+   "Periwinkle"
+  ],
+  "level": 7
+ }
+]

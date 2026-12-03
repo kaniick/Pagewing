@@ -1,0 +1,310 @@
+[
+ {
+  "id": "l11-skateboard-ollie",
+  "title": "The Physics of an Ollie",
+  "emoji": "🛹",
+  "color": "#F06C9B",
+  "genre": "nonfiction",
+  "summary": "Torque, friction and timing explain how a skateboarder makes a board leap into the air without touching it.",
+  "pages": [
+   "To someone watching for the first time, an ollie looks impossible. A skateboarder crouches, springs upward, and the board rises with them, seemingly glued to their feet. No hands are involved. The trick was popularized in the late 1970s, and it is the foundation of nearly every modern street skating trick. Behind the magic is a neat sequence of physics.",
+   "The ollie begins with a snap. The rider stomps hard on the tail, the back end of the board that curves upward. Because the back wheels act as a pivot point, pushing the tail down creates torque, a rotational force that makes the board spin around an axis. The tail strikes the ground, and the nose of the board shoots upward like the opposite end of a seesaw.",
+   "At the same moment, the rider jumps. Now the board is rising nose-first, tilted at a steep angle. If nothing else happened, it would keep rotating and flip away. This is where the front foot does its crucial work. The rider slides the side of their front shoe up toward the nose. Grip tape, a sandpaper-like surface on top of the board, creates friction between the shoe and the deck.",
+   "That friction drags the board upward and levels it out, turning the rotation into lift. The rider then raises their knees toward their chest, giving the board room to rise to its highest point. For an instant, rider and board travel together through the air, each following its own upward path that happens to line up.",
+   "Landing safely requires absorbing energy. The rider pushes the board back down with both feet over the bolts, where the trucks connect to the deck, and bends their knees to cushion the impact. Every part of the trick depends on timing measured in fractions of a second, which is why most skaters practice the ollie hundreds of times before it feels natural. Physics explains it, but only practice makes it work."
+  ],
+  "questions": [
+   {
+    "prompt": "What creates torque at the start of an ollie?",
+    "choices": [
+     "Rolling downhill",
+     "Pushing the tail down with the back wheels as a pivot",
+     "Kicking the nose"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What role does grip tape play?",
+    "choices": [
+     "It creates friction so the front foot can drag the board up",
+     "It protects the wheels",
+     "It makes the board lighter"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why does the rider bend their knees on landing?",
+    "choices": [
+     "To absorb the impact",
+     "To slow the wheels",
+     "To look stylish"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is the author’s main point in the final sentence?",
+    "choices": [
+     "Understanding the science helps, but practice is essential",
+     "Physics makes skating easy",
+     "Only scientists can skate"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "sports",
+   "science",
+   "physics"
+  ],
+  "names": [],
+  "level": 11
+ },
+ {
+  "id": "l11-echoes-in-the-canyon",
+  "title": "Echoes in the Canyon",
+  "emoji": "🏞️",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "On a guided hike, Dev must decide whether to keep pace with the group or stay behind with a struggling stranger.",
+  "pages": [
+   "The guide had warned them that the final climb out of the canyon was the hardest part of the trip. By mid-afternoon, Dev understood why. The trail zigzagged up a red rock wall in a series of steep switchbacks, and the sun reflected off the stone so brightly that he had to squint. Ahead of him, the rest of his youth hiking group pulled steadily away.",
+   "Dev was fast, and he knew it. He had trained for months, and he wanted to be first to the rim, where the guide had promised a view of the entire canyon glowing in the late light. He had just caught up to the leaders when he noticed a younger boy sitting on a rock beside the trail, pale and breathing hard. It was Nico, the quiet twelve-year-old who had joined the group that week.",
+   "“I’m fine,” Nico said, though his water bottle was empty and his hands were shaking. Dev looked up the trail. The group was rounding a bend, their voices fading. If he stayed, he would arrive last. Nobody would blame him for walking on; the guide was hiking at the back and would reach Nico eventually.",
+   "Dev sat down. He handed Nico his spare bottle and a handful of dried apricots, and they rested in the narrow strip of shade beneath an overhang. When Nico felt steadier, they climbed together, one switchback at a time, counting steps aloud to keep a rhythm. Their voices bounced off the canyon walls and came back to them, a dozen echoes counting along.",
+   "They reached the rim twenty minutes after everyone else. The light had faded from gold to a soft purple, and the view Dev had imagined was already dimming. He expected to feel disappointed. Instead, as the guide clapped him on the shoulder and Nico grinned beside him, Dev realized that the moment he would remember from this trip had not happened at the top at all."
+  ],
+  "questions": [
+   {
+    "prompt": "Why did Dev want to reach the rim first?",
+    "choices": [
+     "To see the view in the late light",
+     "To catch the bus",
+     "To find his friend"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What was wrong with Nico?",
+    "choices": [
+     "He was exhausted and out of water",
+     "He had hurt his ankle",
+     "He was lost"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why might Dev have been tempted to keep walking?",
+    "choices": [
+     "He had no water to share",
+     "He didn’t like Nico",
+     "The guide would reach Nico eventually and nobody would blame him"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What does the final sentence suggest Dev learned?",
+    "choices": [
+     "He should train harder",
+     "Helping Nico mattered more than being first",
+     "Canyons are dangerous"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "kindness",
+   "adventure",
+   "outdoors"
+  ],
+  "names": [
+   "Dev",
+   "Nico"
+  ],
+  "level": 11
+ },
+ {
+  "id": "l11-immune-system",
+  "title": "How Your Immune System Learns",
+  "emoji": "🛡️",
+  "color": "#7BC47F",
+  "genre": "nonfiction",
+  "summary": "White cells, antibodies and memory cells defend the body, and vaccines give them a safe practice run.",
+  "pages": [
+   "Every day your body encounters countless microscopic invaders: bacteria on a doorknob, viruses in the air, fungi on food. Most never make you sick, thanks to your immune system, a network of organs, cells and proteins working together to recognize threats and remove them. What makes this system remarkable is that it can learn.",
+   "The first line of defense is the innate immune system. Skin acts as a physical barrier, mucus traps particles, and certain white cells called phagocytes engulf and digest intruders they recognize as foreign. This response is fast but general: it treats most invaders the same way, whether it has seen them before or not.",
+   "The adaptive immune system is slower to start but far more precise. Special cells called B cells produce antibodies, Y-shaped proteins that lock onto specific molecules on a germ’s surface, like a key fitting a lock. T cells help coordinate the response and can destroy the body’s own cells that have been infected. It can take a week or more to build a strong response to a brand-new germ.",
+   "After the threat is cleared, some B cells and T cells remain as memory cells. If the same germ appears again, these memory cells recognize it immediately and launch a fast, powerful response, often before you notice any symptoms. This is why you usually catch illnesses like chickenpox only once.",
+   "Vaccines take advantage of immune memory. A vaccine contains a harmless piece or weakened version of a germ, or instructions for your cells to make one harmless protein from it. Your immune system practices on this safe version and creates memory cells, so it is ready if the real germ ever arrives. Scientists study each vaccine carefully in large trials before it is approved for use."
+  ],
+  "questions": [
+   {
+    "prompt": "How does the innate immune system differ from the adaptive one?",
+    "choices": [
+     "It is fast but general",
+     "It only works in children",
+     "It is slow but precise"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What do antibodies do?",
+    "choices": [
+     "Digest food",
+     "Carry oxygen",
+     "Lock onto specific molecules on a germ"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Why do people usually catch chickenpox only once?",
+    "choices": [
+     "Memory cells recognize it quickly the second time",
+     "The germ disappears forever",
+     "Skin becomes thicker"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How do vaccines help?",
+    "choices": [
+     "They let the immune system practice on a harmless version of a germ",
+     "They remove all bacteria",
+     "They replace white cells"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "science",
+   "health",
+   "biology"
+  ],
+  "names": [],
+  "level": 11
+ },
+ {
+  "id": "l11-startup-in-the-garage",
+  "title": "The Startup in the Garage",
+  "emoji": "🔧",
+  "color": "#5B8DEF",
+  "genre": "fiction",
+  "summary": "Three friends build a solar phone charger for their town’s farmers market and discover that customers know things engineers don’t.",
+  "pages": [
+   "The idea started at the Saturday farmers market, where Lena’s mother sold jars of honey from a folding table. Half the vendors spent the morning asking if anyone had a spare outlet to charge the phones they used for card payments. There were no outlets in the parking lot. Lena, who was fifteen and spent most weekends taking apart old electronics, saw an opportunity.",
+   "She recruited her friends Tomás, who was good with spreadsheets, and Grace, who could design almost anything on a computer. In Lena’s garage, they built a prototype: a solar panel mounted on a lightweight frame, connected to a battery pack with four charging ports. It was heavy, ugly and worked perfectly on the first sunny test. They named it SunStation.",
+   "They lent SunStation to vendors for free for three Saturdays and asked for honest feedback. The answers surprised them. Nobody cared about the extra charging ports. What vendors really wanted was something light enough to carry with one hand, since their arms were usually full of crates. And on cloudy mornings, the battery ran low before noon.",
+   "The team redesigned everything. Grace created a folding panel that clipped onto a market umbrella. Tomás calculated that a smaller battery with two ports would cut the weight in half while lasting longer, because fewer devices would drain it at once. Lena added a simple light that turned green, yellow or red so vendors could see the charge level at a glance.",
+   "By the end of the summer, eleven vendors had paid for their own SunStation, enough to cover the cost of parts and a little profit. More valuable than the money was the lesson written on the whiteboard in Lena’s garage, in Grace’s neat lettering: “Build what people need, not what you assume they need. Then ask again.”"
+  ],
+  "questions": [
+   {
+    "prompt": "What problem did the vendors have?",
+    "choices": [
+     "No customers",
+     "No place to charge their phones",
+     "No tables"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What surprising feedback did vendors give?",
+    "choices": [
+     "They wanted something light to carry, not more ports",
+     "They wanted it painted red",
+     "They wanted a bigger battery"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why did a smaller battery with two ports last longer?",
+    "choices": [
+     "Fewer devices would drain it at once",
+     "It was made of gold",
+     "It charged faster in rain"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What is the main lesson of the story?",
+    "choices": [
+     "Ask people what they need and keep listening",
+     "Never sell to friends",
+     "Always build the biggest product"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "inventing",
+   "money",
+   "teamwork"
+  ],
+  "names": [
+   "Lena",
+   "Tomás",
+   "Grace",
+   "SunStation"
+  ],
+  "level": 11
+ },
+ {
+  "id": "l11-glaciers",
+  "title": "Glaciers: Rivers of Ice",
+  "emoji": "🧊",
+  "color": "#8D9DF5",
+  "genre": "nonfiction",
+  "summary": "Glaciers carve valleys, store most of Earth’s fresh water and record the history of the climate.",
+  "pages": [
+   "A glacier is a huge mass of ice that slowly moves under its own weight. Glaciers form in places where more snow falls in winter than melts in summer. Year after year, the snow piles up and its weight squeezes the lower layers into dense, bluish ice. When the ice becomes thick enough, usually more than thirty meters, it begins to flow downhill like an extremely slow river.",
+   "Glaciers are powerful sculptors of the landscape. As they creep forward, they pick up rocks and drag them along the ground, grinding the bedrock like sandpaper. Over thousands of years, glaciers have carved deep U-shaped valleys, sharp mountain peaks and the long, narrow inlets called fjords found in Norway, Alaska and New Zealand. The Great Lakes of North America were dug out by ancient ice sheets.",
+   "About sixty-nine percent of Earth’s fresh water is frozen in glaciers and ice sheets, mostly in Antarctica and Greenland. Many communities depend on glaciers as natural water towers. In summer, glacial meltwater feeds rivers that supply drinking water and irrigation for crops, especially in mountain regions such as the Andes and the Himalayas.",
+   "Glacier ice also works like a time capsule. As snow is buried, it traps tiny bubbles of air. Scientists drill long cylinders called ice cores and analyze these bubbles to learn what the atmosphere was like hundreds of thousands of years ago. Ice cores have shown how carbon dioxide levels and temperatures have changed together over Earth’s history.",
+   "Today most of the world’s glaciers are shrinking because average temperatures are rising. Scientists track them with satellite images and on-site measurements, comparing photographs taken decades apart. Studying glaciers helps people prepare for changes in water supply and sea level, and it shows why reducing greenhouse gas emissions matters for communities around the world."
+  ],
+  "questions": [
+   {
+    "prompt": "How does a glacier form?",
+    "choices": [
+     "Lakes freeze in winter",
+     "Snow piles up year after year and compresses into ice",
+     "Rain freezes on mountains"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What is a fjord?",
+    "choices": [
+     "A long, narrow inlet carved by glaciers",
+     "A frozen lake",
+     "A type of iceberg"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How do ice cores act like a time capsule?",
+    "choices": [
+     "They are buried with fossils",
+     "Trapped air bubbles show what the ancient atmosphere was like",
+     "They contain old letters"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Why does the author say studying glaciers matters?",
+    "choices": [
+     "It is a fun hobby",
+     "It helps people prepare for changes in water and sea level",
+     "Glaciers are getting bigger"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "earth",
+   "science",
+   "climate"
+  ],
+  "names": [],
+  "level": 11
+ }
+]

@@ -1,0 +1,254 @@
+[
+ {
+  "id": "l02-dot-the-duck",
+  "title": "Dot the Duck Gets Wet",
+  "emoji": "🦆",
+  "color": "#5B8DEF",
+  "genre": "fiction",
+  "summary": "Dot the duck is scared of the pond until her mom shows her how to swim.",
+  "pages": [
+   "Dot is a little duck. She will not go in the pond.",
+   "“It is too big,” said Dot.",
+   "Mom Duck went in. Splash! “Come in, Dot,” she said.",
+   "Dot put one foot in. Then she put in two feet.",
+   "Dot can swim! “I like the pond,” said Dot."
+  ],
+  "questions": [
+   {
+    "prompt": "Why would Dot not go in the pond at first?",
+    "choices": [
+     "It was dark",
+     "It was too hot",
+     "It was too big"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What can Dot do at the end?",
+    "choices": [
+     "Fly",
+     "Swim",
+     "Sing"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "animals",
+   "brave"
+  ],
+  "names": [
+   "Dot"
+  ],
+  "level": 2
+ },
+ {
+  "id": "l02-lost-mitten",
+  "title": "The Lost Mitten",
+  "emoji": "🧤",
+  "color": "#B57EDC",
+  "genre": "fiction",
+  "summary": "Nell looks everywhere for her lost mitten on a snowy day.",
+  "pages": [
+   "Nell has one mitten. Where is the other one?",
+   "It is not in her bag. It is not on the mat.",
+   "Nell looks in the snow. She sees a little bump.",
+   "She digs and digs. It is her mitten!",
+   "Now Nell has two warm hands."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Nell lose?",
+    "choices": [
+     "A boot",
+     "A hat",
+     "A mitten"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Where did Nell find it?",
+    "choices": [
+     "In her bag",
+     "On the mat",
+     "In the snow"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "winter"
+  ],
+  "names": [
+   "Nell"
+  ],
+  "level": 2
+ },
+ {
+  "id": "l02-ben-bakes-bread",
+  "title": "Ben Bakes Bread",
+  "emoji": "🍞",
+  "color": "#F28C6B",
+  "genre": "fiction",
+  "summary": "Ben and Dad mix, wait and bake a warm loaf of bread.",
+  "pages": [
+   "Ben and Dad will make bread.",
+   "They mix flour and water in a big bowl.",
+   "Ben pats the dough. Pat, pat, pat.",
+   "They wait for the dough to get big. Then it goes in the oven.",
+   "The bread is warm and good. Yum!"
+  ],
+  "questions": [
+   {
+    "prompt": "What do Ben and Dad make?",
+    "choices": [
+     "Bread",
+     "Soup",
+     "Rice"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Where does the dough go to bake?",
+    "choices": [
+     "In the oven",
+     "In a bag",
+     "In the sink"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "food",
+   "family"
+  ],
+  "names": [
+   "Ben"
+  ],
+  "level": 2
+ },
+ {
+  "id": "l02-frogs-can-jump",
+  "title": "Frogs Can Jump",
+  "emoji": "🐸",
+  "color": "#7BC47F",
+  "genre": "nonfiction",
+  "summary": "Frogs hatch from eggs, grow legs and jump.",
+  "pages": [
+   "A frog starts as a little egg in a pond.",
+   "The egg hatches. Out comes a tadpole with a tail.",
+   "The tadpole grows legs. Its tail gets small.",
+   "Now it is a frog! It has long back legs.",
+   "Frogs use their legs to jump far. Boing!"
+  ],
+  "questions": [
+   {
+    "prompt": "What comes out of a frog egg?",
+    "choices": [
+     "A bird",
+     "A fish",
+     "A tadpole"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What helps a frog jump far?",
+    "choices": [
+     "Its long back legs",
+     "Its tail",
+     "Its eyes"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "animals",
+   "science"
+  ],
+  "names": [],
+  "level": 2
+ },
+ {
+  "id": "l02-mia-and-the-kite",
+  "title": "Mia and the Kite",
+  "emoji": "🪁",
+  "color": "#F06C9B",
+  "genre": "fiction",
+  "summary": "Mia’s kite will not fly until the wind comes.",
+  "pages": [
+   "Mia has a new kite. It is pink and green.",
+   "She runs, but the kite falls down.",
+   "“I need wind,” said Mia. She sits on the hill to wait.",
+   "Then the wind comes. Whoosh! The kite goes up.",
+   "Up, up, up it goes. Mia laughs and holds on tight."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Mia need to fly the kite?",
+    "choices": [
+     "A dog",
+     "Wind",
+     "Rain"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What colors is the kite?",
+    "choices": [
+     "Black and white",
+     "Red and blue",
+     "Pink and green"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "outdoors"
+  ],
+  "names": [
+   "Mia"
+  ],
+  "level": 2
+ },
+ {
+  "id": "l02-night-sky",
+  "title": "Night Sky",
+  "emoji": "🌙",
+  "color": "#8D9DF5",
+  "genre": "poem",
+  "summary": "A short poem about the moon and stars at bedtime.",
+  "pages": [
+   "The sun goes down, the sky is dark.",
+   "I see the moon above the park.",
+   "The stars come out, one, two, and three.",
+   "They wink and shine down on me.",
+   "Good night, moon. Good night, sky. I close my eyes and say goodbye."
+  ],
+  "questions": [
+   {
+    "prompt": "What comes out when the sky is dark?",
+    "choices": [
+     "The sun",
+     "The stars",
+     "The clouds"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "What does the child do at the end?",
+    "choices": [
+     "Eat a snack",
+     "Run outside",
+     "Close their eyes"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "bedtime",
+   "space"
+  ],
+  "names": [],
+  "level": 2
+ }
+]

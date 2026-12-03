@@ -1,0 +1,265 @@
+[
+ {
+  "id": "l04-lulu-the-llama",
+  "title": "Lulu the Llama Learns to Share",
+  "emoji": "🦙",
+  "color": "#F06C9B",
+  "genre": "fiction",
+  "summary": "Lulu wants every carrot for herself until a hungry friend shows up.",
+  "pages": [
+   "Lulu the llama lived on a hill with a big basket of carrots. Every morning she counted them. “All mine,” she said with a happy hum.",
+   "One cold morning, a small goat named Gus walked up the hill. His tummy rumbled loudly. “I have not eaten since yesterday,” he said quietly.",
+   "Lulu looked at her basket. She had so many carrots. But she did not want to give any away. “Sorry,” she said, and turned around.",
+   "That night Lulu could not sleep. She kept thinking about Gus and his rumbling tummy. Her full basket did not make her feel happy anymore.",
+   "In the morning she carried the basket down the hill. “Gus, let’s share,” she said. They munched carrots together, and Lulu felt warm all the way to her toes."
+  ],
+  "questions": [
+   {
+    "prompt": "What did Lulu have in her basket?",
+    "choices": [
+     "Carrots",
+     "Corn",
+     "Apples"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Why couldn’t Lulu sleep?",
+    "choices": [
+     "It was too noisy",
+     "She kept thinking about hungry Gus",
+     "She was too cold"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "How did Lulu feel after sharing?",
+    "choices": [
+     "Hungry",
+     "Angry",
+     "Warm and happy"
+    ],
+    "answer": 2
+   }
+  ],
+  "tags": [
+   "animals",
+   "sharing"
+  ],
+  "names": [
+   "Lulu",
+   "Gus"
+  ],
+  "level": 4
+ },
+ {
+  "id": "l04-missing-muffins",
+  "title": "The Mystery of the Missing Muffins",
+  "emoji": "🧁",
+  "color": "#F6B73C",
+  "genre": "fiction",
+  "summary": "Detective Priya follows a trail of crumbs to find out who took the muffins.",
+  "pages": [
+   "Priya’s dad baked six blueberry muffins and set them on the window to cool. When Priya came back, there were only four!",
+   "“This is a mystery,” said Priya. She got her notebook and a magnifying glass. “Every good detective looks for clues.”",
+   "On the window she found tiny crumbs. On the grass outside she found more crumbs. The trail went all the way to the old oak tree.",
+   "Priya looked up into the branches. Two fluffy squirrels were nibbling blueberry muffins! Their cheeks were full and round.",
+   "Priya laughed. “Case closed,” she said. Dad laughed too, and from then on he cooled his muffins on the kitchen table."
+  ],
+  "questions": [
+   {
+    "prompt": "How many muffins were left when Priya came back?",
+    "choices": [
+     "Four",
+     "Six",
+     "Two"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "What clue did Priya follow?",
+    "choices": [
+     "Footprints",
+     "A note",
+     "A trail of crumbs"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "Who took the muffins?",
+    "choices": [
+     "Two squirrels",
+     "Her dad",
+     "A dog"
+    ],
+    "answer": 0
+   }
+  ],
+  "tags": [
+   "mystery",
+   "food"
+  ],
+  "names": [
+   "Priya"
+  ],
+  "level": 4
+ },
+ {
+  "id": "l04-penguins-on-ice",
+  "title": "Penguins on Ice",
+  "emoji": "🐧",
+  "color": "#5B8DEF",
+  "genre": "nonfiction",
+  "summary": "Emperor penguins keep warm and look after their chicks in Antarctica.",
+  "pages": [
+   "Emperor penguins live in Antarctica, the coldest place on Earth. The wind is icy, and snow covers the ground almost all year.",
+   "Penguins are birds, but they cannot fly. Instead, they are amazing swimmers. Their wings work like flippers in the water.",
+   "To stay warm, penguins huddle together in a big group. They take turns standing in the middle, where it is warmest.",
+   "A penguin dad keeps the egg warm on top of his feet. He covers it with a soft fold of skin called a brood pouch.",
+   "When the chick hatches, mom and dad take turns bringing it fish to eat. Soon the fluffy chick grows big and strong."
+  ],
+  "questions": [
+   {
+    "prompt": "Where do emperor penguins live?",
+    "choices": [
+     "Antarctica",
+     "The desert",
+     "The jungle"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How do penguins stay warm?",
+    "choices": [
+     "They fly south",
+     "They huddle together",
+     "They sleep in caves"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "Where does a penguin dad keep the egg?",
+    "choices": [
+     "In a nest of sticks",
+     "On top of his feet",
+     "In the water"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "animals",
+   "science",
+   "ocean"
+  ],
+  "names": [],
+  "level": 4
+ },
+ {
+  "id": "l04-sams-first-day",
+  "title": "Sam’s First Day",
+  "emoji": "🎒",
+  "color": "#7BC47F",
+  "genre": "fiction",
+  "summary": "Sam is nervous about a new school, until he finds a friend who likes dinosaurs too.",
+  "pages": [
+   "Sam held his backpack tightly. It was his first day at a new school, and his tummy felt full of butterflies.",
+   "The classroom was big and bright. Everybody seemed to know each other already. Sam sat at a table by himself.",
+   "Then he noticed a girl drawing a long-necked dinosaur. “That’s a brachiosaurus,” said Sam. The girl looked up and smiled.",
+   "“I’m Ava,” she said. “Do you like dinosaurs too?” Sam nodded so hard his hair bounced. They drew dinosaurs all through art time.",
+   "At the end of the day, Mom asked how school went. Sam grinned. “Great,” he said. “I made a friend, and tomorrow we’re drawing a T. rex!”"
+  ],
+  "questions": [
+   {
+    "prompt": "How did Sam feel at the start of the day?",
+    "choices": [
+     "Sleepy",
+     "Angry",
+     "Nervous"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What was Ava drawing?",
+    "choices": [
+     "A horse",
+     "A rocket",
+     "A dinosaur"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "What will Sam and Ava draw tomorrow?",
+    "choices": [
+     "A cat",
+     "A T. rex",
+     "A castle"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "school",
+   "friends"
+  ],
+  "names": [
+   "Sam",
+   "Ava"
+  ],
+  "level": 4
+ },
+ {
+  "id": "l04-picnic-in-the-park",
+  "title": "A Picnic in the Park",
+  "emoji": "🧺",
+  "color": "#F28C6B",
+  "genre": "fiction",
+  "summary": "The Ortiz family packs a picnic, but the wind has other plans.",
+  "pages": [
+   "The Ortiz family packed a picnic basket. They put in cheese sandwiches, grapes, crunchy cucumbers and a big jug of lemonade.",
+   "They walked to the park and spread a checkered blanket on the grass. Little Rosa sat right in the middle.",
+   "Suddenly a gust of wind blew. Whoosh! The napkins flew up into the air like white birds. Rosa giggled and chased them.",
+   "Papa put rocks on the corners of the blanket. Mama held the cups. Rosa caught the last napkin by the pond.",
+   "Then they ate every bite and watched the clouds. “This is the best picnic ever,” said Rosa, “even with the windy napkins.”"
+  ],
+  "questions": [
+   {
+    "prompt": "What did the wind blow away?",
+    "choices": [
+     "The napkins",
+     "The basket",
+     "The sandwiches"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "How did Papa keep the blanket down?",
+    "choices": [
+     "He put rocks on the corners",
+     "He sat on it",
+     "He folded it up"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "Who caught the last napkin?",
+    "choices": [
+     "Papa",
+     "Rosa",
+     "Mama"
+    ],
+    "answer": 1
+   }
+  ],
+  "tags": [
+   "family",
+   "food",
+   "outdoors"
+  ],
+  "names": [
+   "Ortiz",
+   "Rosa"
+  ],
+  "level": 4
+ }
+]
