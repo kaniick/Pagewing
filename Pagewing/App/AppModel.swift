@@ -54,9 +54,48 @@ final class AppModel {
     }
 
     func setAvatar(_ emoji: String, for childID: UUID) {
+        edit(childID) { $0.avatar = emoji }
+    }
+
+    func setRing(_ id: String, for childID: UUID) {
+        edit(childID) { $0.ring = id }
+    }
+
+    func setBackdrop(_ id: String, for childID: UUID) {
+        edit(childID) { $0.backdrop = id }
+    }
+
+    /// Reader look choices a child may change without the parent PIN: theme, font and text size.
+    func setReadingLook(theme: ThemeID? = nil, font: FontChoice? = nil, textScale: Double? = nil, for childID: UUID) {
+        edit(childID) { c in
+            if let theme { c.theme = theme }
+            if let font { c.font = font }
+            if let textScale { c.textScale = min(max(textScale, 0.8), 1.5) }
+        }
+    }
+
+    private func edit(_ childID: UUID, _ change: (inout ChildProfile) -> Void) {
         guard let i = data.children.firstIndex(where: { $0.id == childID }) else { return }
-        data.children[i].avatar = emoji
+        change(&data.children[i])
         save()
+    }
+
+    func theme(for childID: UUID?) -> PWTheme {
+        guard let childID, let c = child(childID) else { return .lagoon }
+        return .named(c.theme)
+    }
+
+    /// The next story to suggest after finishing one: unread stories at the child's level first.
+    func nextStory(after story: Story, for child: ChildProfile) -> Story? {
+        let shelf = shelf(for: child).filter { $0.id != story.id }
+        let read = Set(data.records.filter { $0.childID == child.id }.map(\.storyID))
+        return shelf.first { !read.contains($0.id) && $0.level == child.level }
+            ?? shelf.first { !read.contains($0.id) }
+            ?? shelf.first
+    }
+
+    func isRead(storyID: String, childID: UUID) -> Bool {
+        data.records.contains { $0.childID == childID && $0.storyID == storyID }
     }
 
     // MARK: Reading

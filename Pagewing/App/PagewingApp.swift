@@ -3,16 +3,23 @@ import PagewingCore
 
 @main
 struct PagewingApp: App {
-    @State private var model = AppModel()
+    @State private var model: AppModel
 
     init() {
         FontRegistry.registerBundledFonts()
+        _model = State(initialValue: DemoMode.screen != nil ? DemoMode.makeModel() : AppModel())
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
+            Group {
+                if let screen = DemoMode.screen {
+                    DemoRootView(screen: screen)
+                } else {
+                    RootView()
+                }
+            }
+            .environment(model)
         }
     }
 }

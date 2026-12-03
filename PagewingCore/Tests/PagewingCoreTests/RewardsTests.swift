@@ -153,3 +153,27 @@ final class RewardsTests: XCTestCase {
         XCTAssertTrue(files.contains { $0.contains("unreadable") })
     }
 }
+
+final class CosmeticsTests: XCTestCase {
+    func testOldProfilesDecodeWithDefaults() throws {
+        let json = """
+        {"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","firstName":"Ana","age":6,"level":3,"levelLocked":false,
+         "avatar":"🦉","interests":[],"font":"lexend","textScale":1,"rewards":{"screenTimeEnabled":true,"moneyEnabled":false,
+         "minutesPerLevel":[5],"centsPerLevel":[10],"firstTryBonusPercent":50,"dailyMaxMinutes":60,"dailyMaxCents":300,
+         "rewardRereads":false,"currencyCode":"USD"},"createdAt":0}
+        """
+        let c = try JSONDecoder().decode(ChildProfile.self, from: Data(json.utf8))
+        XCTAssertEqual(c.theme, .lagoon)
+        XCTAssertEqual(c.ring, "plain")
+        XCTAssertEqual(c.backdrop, "cream")
+        XCTAssertEqual(c.font, .lexend)
+    }
+
+    func testCosmeticsUnlock() {
+        XCTAssertEqual(ThemeID.allCases.count, 6)
+        XCTAssertEqual(Ring.unlocked(xp: 0).count, 2)
+        XCTAssertEqual(Backdrop.unlocked(xp: 0).count, 2)
+        XCTAssertEqual(Ring.unlocked(xp: 1_000_000).count, Ring.all.count)
+        XCTAssertEqual(Ring.named("nope").id, "plain")
+    }
+}

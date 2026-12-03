@@ -62,12 +62,22 @@ struct ChildEditorView: View {
                     Slider(value: $child.textScale, in: 0.8...1.5, step: 0.1)
                 }
                 Text("The quick brown fox jumps over the lazy dog.")
-                    .font(Theme.readingFont(child.font, size: 22 * child.textScale))
-                    .lineSpacing(Theme.lineSpacing(child.font, size: 22))
+                    .font(PWFont.reading(child.font, size: 22 * child.textScale))
+                    .lineSpacing(PWFont.lineGap(child.font, size: 22))
+            }
+
+            Section {
+                ThemePicker(selection: $child.theme)
+                    .padding(.vertical, 4)
+            } header: {
+                Text("Colour theme")
+            } footer: {
+                Text("Night is a calm, dim theme for bedtime reading. Readers can also change this from the Aa button.")
             }
 
             RewardSettingsSection(rewards: $child.rewards, level: child.level)
         }
+        .pwList()
         .navigationTitle(isNew ? "New reader" : child.firstName)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -148,6 +158,7 @@ struct PerLevelRewardsView: View {
                 }
             }
         }
+        .pwList()
         .navigationTitle("Rewards by level")
     }
 

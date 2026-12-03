@@ -3,6 +3,7 @@ import SwiftUI
 
 /// The PIN pad in front of the parent area.
 struct ParentGateView: View {
+    @Environment(\.pw) private var pw
     enum Mode { case create, verify, change }
 
     @Environment(\.dismiss) private var dismiss
@@ -34,11 +35,11 @@ struct ParentGateView: View {
                 Button("Cancel") { dismiss() }
             }
             .padding(.horizontal)
-            Image(systemName: "lock.shield.fill").font(.system(size: 54)).foregroundStyle(Theme.accent)
-            Text(prompt).font(.system(.title2, design: .rounded, weight: .bold))
+            PWLogoMark(size: 72)
+            Text(prompt).font(PWFont.title2).foregroundStyle(pw.ink)
             if mode == .create && firstEntry == nil {
                 Text("Kids can’t open the parent area without it. Rewards, settings and stories stay protected.")
-                    .font(.system(.callout, design: .rounded))
+                    .font(PWFont.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 30)
@@ -46,21 +47,23 @@ struct ParentGateView: View {
             HStack(spacing: 18) {
                 ForEach(0..<length, id: \.self) { i in
                     Circle()
-                        .fill(i < entry.count ? Theme.accent : Color.secondary.opacity(0.25))
+                        .fill(i < entry.count ? pw.primary : pw.border)
                         .frame(width: 18, height: 18)
                 }
             }
             .modifier(Shake(amount: CGFloat(shake)))
-            Text(error ?? " ").font(.system(.callout, design: .rounded)).foregroundStyle(Theme.coral)
+            Text(error ?? " ").font(PWFont.callout).foregroundStyle(pw.danger)
             keypad
             if mode == .verify {
                 Button("Forgot PIN? Use Face ID or device passcode") { deviceOwnerUnlock() }
-                    .font(.system(.footnote, design: .rounded))
+                    .font(PWFont.caption)
             }
             Spacer(minLength: 0)
         }
         .padding(.top)
         .frame(maxWidth: 420)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(pw.background.ignoresSafeArea())
         .interactiveDismissDisabled(mode == .create)
     }
 
@@ -73,9 +76,9 @@ struct ParentGateView: View {
                 } else {
                     Button { tap(key) } label: {
                         Text(key)
-                            .font(.system(size: 30, weight: .semibold, design: .rounded))
+                            .font(PWFont.ui(30, .semibold, relativeTo: .title)).foregroundStyle(pw.ink)
                             .frame(width: 76, height: 76)
-                            .background(Circle().fill(Color(.secondarySystemBackground)))
+                            .background(Circle().fill(pw.surface)).overlay(Circle().strokeBorder(pw.border))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(key == "⌫" ? "Delete" : key)

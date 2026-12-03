@@ -1,3 +1,5 @@
+import SwiftUI
+import UIKit
 import XCTest
 import PagewingCore
 @testable import Pagewing
@@ -33,7 +35,8 @@ final class AppTests: XCTestCase {
     }
 
     func testBundledFontsShip() {
-        for name in ["Lexend.ttf", "OpenDyslexic-Regular.otf", "OpenDyslexic-Bold.otf"] {
+        for name in ["Lexend-Regular.ttf", "Lexend-Medium.ttf", "Lexend-SemiBold.ttf", "Lexend-Bold.ttf",
+                     "OpenDyslexic-Regular.otf", "OpenDyslexic-Bold.otf"] {
             let parts = name.split(separator: ".").map(String.init)
             XCTAssertNotNil(Bundle.main.url(forResource: parts[0], withExtension: parts[1]), name)
         }
@@ -62,5 +65,49 @@ final class AppTests: XCTestCase {
 
         let reloaded = AppModel(store: FamilyStore(url: url))
         XCTAssertEqual(reloaded.records(for: child.id).count, 1)
+    }
+
+    @MainActor
+    func testDesignFontsRegister() {
+        FontRegistry.registerBundledFonts()
+        for name in ["Lexend-Regular", "Lexend-Medium", "Lexend-SemiBold", "Lexend-Bold", "OpenDyslexic-Regular"] {
+            XCTAssertNotNil(UIFont(name: name, size: 17), name)
+        }
+    }
+
+    /// WCAG contrast: body text at least 7:1, buttons, chips and highlighted words at least 4.5:1, in every theme.
+    func testThemesMeetContrast() {
+        XCTAssertEqual(ThemeID.allCases.count, 6)
+        for id in ThemeID.allCases {
+            let t = PWTheme.named(id)
+            XCTAssertEqual(t.id, id)
+            XCTAssertGreaterThanOrEqual(contrast(t.ink, t.surface), 7, "\(id) ink")
+            XCTAssertGreaterThanOrEqual(contrast(t.onPrimary, t.primary), 4.5, "\(id) button")
+            XCTAssertGreaterThanOrEqual(contrast(t.tintInk, t.tint), 4.5, "\(id) chip")
+            XCTAssertGreaterThanOrEqual(contrast(t.readInk, t.readFill), 4.5, "\(id) read words")
+            XCTAssertGreaterThanOrEqual(contrast(t.accentInk, t.accentSoft), 4.5, "\(id) badge")
+            XCTAssertGreaterThanOrEqual(contrast(t.inkSoft, t.surface), 4.5, "\(id) secondary text")
+        }
+        XCTAssertTrue(PWTheme.night.isDark)
+    }
+
+    @MainActor
+    func testDemoFamilyIsSeededOffTheRealStore() throws {
+        let model = DemoMode.makeModel()
+        XCTAssertEqual(model.children.count, 2)
+        let ava = try XCTUnwrap(model.children.first)
+        XCTAssertEqual(ava.level, 3)
+        XCTAssertGreaterThan(model.stats(for: ava).xp, 0)
+        XCTAssertNotNil(DemoMode.readerStory(in: model))
+        XCTAssertNotNil(model.nextStory(after: try XCTUnwrap(DemoMode.readerStory(in: model)), for: ava))
+    }
+
+    private func contrast(_ a: Color, _ b: Color) -> Double {
+        func lum(_ c: Color) -> Double {
+            let r = c.resolve(in: EnvironmentValues())
+            return 0.2126 * Double(r.linearRed) + 0.7152 * Double(r.linearGreen) + 0.0722 * Double(r.linearBlue)
+        }
+        let x = lum(a), y = lum(b)
+        return (max(x, y) + 0.05) / (min(x, y) + 0.05)
     }
 }

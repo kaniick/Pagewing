@@ -3,6 +3,7 @@ import PagewingCore
 
 struct ParentHomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.pw) private var pw
     @Environment(\.dismiss) private var dismiss
     @State private var addingChild = false
     @State private var changingPIN = false
@@ -10,17 +11,27 @@ struct ParentHomeView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    HStack(spacing: 14) {
+                        PWLogoMark(size: 52)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Family overview").font(PWFont.title2).foregroundStyle(pw.ink)
+                            Text(overview).font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                }
                 Section("Readers") {
                     ForEach(model.children) { child in
                         NavigationLink {
                             ChildParentDetailView(childID: child.id)
                         } label: {
                             HStack(spacing: 12) {
-                                Text(child.avatar).font(.system(size: 34))
+                                AvatarBadge(child: child, size: 44)
                                 VStack(alignment: .leading) {
-                                    Text(child.firstName).font(.headline)
+                                    Text(child.firstName).font(PWFont.headline)
                                     Text("\(Level.number(child.level).title) · age \(child.age)")
-                                        .font(.subheadline).foregroundStyle(.secondary)
+                                        .font(PWFont.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                                 owedSummary(child)
@@ -68,6 +79,7 @@ struct ParentHomeView: View {
                 }
                 .font(.footnote)
             }
+            .pwList()
             .navigationTitle("Parent area")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
@@ -87,23 +99,31 @@ struct ParentHomeView: View {
         }
     }
 
+    private var overview: String {
+        let weekAgo = Date().addingTimeInterval(-7 * 86_400)
+        let week = model.children.flatMap { model.records(for: $0.id) }.filter { $0.date > weekAgo }.count
+        let readers = model.children.count
+        return "\(readers) \(readers == 1 ? "reader" : "readers") · \(week) \(week == 1 ? "story" : "stories") read this week"
+    }
+
     @ViewBuilder
     private func owedSummary(_ child: ChildProfile) -> some View {
         let b = model.balance(for: child.id)
         VStack(alignment: .trailing, spacing: 2) {
             if child.rewards.screenTimeEnabled {
-                Text(RewardEngine.formatMinutes(b.minutes)).font(.subheadline.weight(.semibold))
+                Text(RewardEngine.formatMinutes(b.minutes)).font(PWFont.subhead)
             }
             if child.rewards.moneyEnabled {
-                Text(RewardEngine.formatMoney(cents: b.cents, currencyCode: child.rewards.currencyCode)).font(.subheadline.weight(.semibold))
+                Text(RewardEngine.formatMoney(cents: b.cents, currencyCode: child.rewards.currencyCode)).font(PWFont.subhead)
             }
         }
-        .foregroundStyle(Theme.accent)
+        .foregroundStyle(pw.primary)
     }
 }
 
 struct ChildParentDetailView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.pw) private var pw
     @Environment(\.dismiss) private var dismiss
     let childID: UUID
     @State private var editing = false
@@ -178,7 +198,7 @@ struct ChildParentDetailView: View {
                                 }
                             }
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(e.kind == .earned ? Theme.leaf : .secondary)
+                            .foregroundStyle(e.kind == .earned ? pw.success : .secondary)
                         }
                         .swipeActions {
                             Button("Delete", role: .destructive) { model.deleteLedgerEntry(e.id) }
@@ -207,6 +227,7 @@ struct ChildParentDetailView: View {
                     Button("Remove \(child.firstName) and their history", role: .destructive) { confirmDelete = true }
                 }
             }
+            .pwList()
             .navigationTitle(child.firstName)
             .toolbar { Button("Edit") { editing = true } }
             .sheet(isPresented: $editing) {

@@ -59,6 +59,51 @@ public struct Avatar: Sendable, Hashable, Identifiable {
     public static func unlocked(xp: Int) -> [Avatar] { all.filter { $0.xpNeeded <= xp } }
 }
 
+/// A coloured ring around the avatar, unlocked with XP.
+public struct Ring: Sendable, Hashable, Identifiable {
+    public let id: String
+    public let name: String
+    /// #RRGGBB, or two colours "#A,#B" for a gradient ring.
+    public let colors: [String]
+    public let xpNeeded: Int
+
+    public static let all: [Ring] = [
+        Ring(id: "plain", name: "Plain", colors: ["#FFFFFF"], xpNeeded: 0),
+        Ring(id: "sunny", name: "Sunny", colors: ["#F4B740"], xpNeeded: 0),
+        Ring(id: "mint", name: "Mint", colors: ["#3FBF9B"], xpNeeded: 300),
+        Ring(id: "coral", name: "Coral", colors: ["#F07B5F"], xpNeeded: 700),
+        Ring(id: "ocean", name: "Ocean", colors: ["#2F8FD8", "#43C6C9"], xpNeeded: 1_500),
+        Ring(id: "berry", name: "Berry", colors: ["#B05CD6", "#F06C9B"], xpNeeded: 2_800),
+        Ring(id: "rainbow", name: "Rainbow", colors: ["#F07B5F", "#F4B740", "#3FBF9B", "#2F8FD8", "#B05CD6"], xpNeeded: 5_000),
+        Ring(id: "gold", name: "Gold", colors: ["#E8A317", "#FFE08A"], xpNeeded: 9_000)
+    ]
+
+    public static func unlocked(xp: Int) -> [Ring] { all.filter { $0.xpNeeded <= xp } }
+    public static func named(_ id: String) -> Ring { all.first { $0.id == id } ?? all[0] }
+}
+
+/// A background behind the avatar, unlocked with XP.
+public struct Backdrop: Sendable, Hashable, Identifiable {
+    public let id: String
+    public let name: String
+    public let colors: [String]
+    public let xpNeeded: Int
+
+    public static let all: [Backdrop] = [
+        Backdrop(id: "cream", name: "Cream", colors: ["#FFF4D6", "#FFE7B0"], xpNeeded: 0),
+        Backdrop(id: "sky", name: "Sky", colors: ["#DDF0FF", "#B8DCF7"], xpNeeded: 0),
+        Backdrop(id: "meadow", name: "Meadow", colors: ["#E3F6D8", "#BFE6A8"], xpNeeded: 250),
+        Backdrop(id: "peach", name: "Peach", colors: ["#FFE3D6", "#FFC2A8"], xpNeeded: 600),
+        Backdrop(id: "lilac", name: "Lilac", colors: ["#EFE3FF", "#D4BFF7"], xpNeeded: 1_200),
+        Backdrop(id: "lagoon", name: "Lagoon", colors: ["#CFF3F0", "#8FD9D3"], xpNeeded: 2_000),
+        Backdrop(id: "sunset", name: "Sunset", colors: ["#FFD9A8", "#F59E9E"], xpNeeded: 3_500),
+        Backdrop(id: "space", name: "Space", colors: ["#2B2F6B", "#5B3F8C"], xpNeeded: 6_000)
+    ]
+
+    public static func unlocked(xp: Int) -> [Backdrop] { all.filter { $0.xpNeeded <= xp } }
+    public static func named(_ id: String) -> Backdrop { all.first { $0.id == id } ?? all[0] }
+}
+
 public struct ReaderStats: Sendable, Hashable {
     public var storiesFinished = 0
     public var distinctStories = 0

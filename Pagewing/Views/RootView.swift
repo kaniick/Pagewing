@@ -18,57 +18,69 @@ struct RootView: View {
                 }
             }
             .navigationDestination(item: $activeChild) { id in
-                ChildHomeView(childID: id)
+                ChildHomeView(childID: id, onParents: { showParentGate = true })
             }
         }
+        .pwTheme(model.theme(for: activeChild))
         .sheet(isPresented: $showParentGate) {
             ParentGateView(mode: ParentPIN.isSet ? .verify : .create) {
                 showParentGate = false
                 showParentArea = true
             }
+            .pwTheme(.lagoon)
         }
         .fullScreenCover(isPresented: $showParentArea) {
-            ParentHomeView()
+            ParentHomeView().pwTheme(.lagoon)
         }
         .fullScreenCover(isPresented: $showSetup) {
-            FirstRunSetupView()
+            FirstRunSetupView().pwTheme(.lagoon)
         }
-        .tint(Theme.accent)
     }
 }
 
 struct WelcomeView: View {
+    @Environment(\.pw) private var pw
     let onStart: () -> Void
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
-                Text("🪽").font(.system(size: 90)).padding(.top, 40)
-                Text("Pagewing")
-                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+            VStack(spacing: PWSpace.xl) {
+                PWLogoMark(size: 104).shadow(color: pw.primary.opacity(0.25), radius: 14, y: 6).padding(.top, 40)
+                Image("Wordmark").resizable().scaledToFit().frame(height: 44).accessibilityLabel("Pagewing")
                 Text("Read stories out loud, answer a few questions, and earn screen time, pocket money, stars and trophies.")
-                    .font(.system(.title3, design: .rounded))
+                    .font(PWFont.ui(18, .regular, relativeTo: .title3))
+                    .foregroundStyle(pw.inkSoft)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
                     .padding(.horizontal)
-                VStack(alignment: .leading, spacing: 14) {
-                    Label("Words light up as you read, using speech recognition that stays on this device.", systemImage: "waveform")
-                    Label("63 stories across 12 levels, ages 4 to 16, plus stories written just for your child.", systemImage: "books.vertical")
-                    Label("A parent PIN protects rewards and settings.", systemImage: "lock.fill")
-                    Label("No accounts, ads or tracking. Voices are never recorded.", systemImage: "hand.raised.fill")
+                PWCard {
+                    VStack(alignment: .leading, spacing: PWSpace.l) {
+                        feature("waveform", "Words light up as you read, using speech recognition that stays on this device.")
+                        feature("books.vertical.fill", "63 stories across 12 levels, ages 4 to 16, plus stories written just for your child.")
+                        feature("lock.fill", "A parent PIN protects rewards and settings.")
+                        feature("hand.raised.fill", "No accounts, ads or tracking. Voices are never recorded.")
+                    }
                 }
-                .font(.system(.body, design: .rounded))
-                .padding()
-                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
                 .padding(.horizontal)
                 Button("Grown-up setup", action: onStart)
-                    .buttonStyle(BigButtonStyle())
+                    .buttonStyle(PWButtonStyle())
+                    .padding(.horizontal)
                     .padding(.bottom, 40)
             }
-            .frame(maxWidth: 640)
+            .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
         }
-        .background(Theme.paper.ignoresSafeArea())
+        .background(PWBackground())
+    }
+
+    private func feature(_ icon: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: PWSpace.m) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(pw.tintInk)
+                .frame(width: 34, height: 34)
+                .background(pw.tint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            Text(text).font(PWFont.body).foregroundStyle(pw.ink).fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -97,49 +109,96 @@ struct FirstRunSetupView: View {
 
 struct ProfilePickerView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.pw) private var pw
     let onPick: (UUID) -> Void
     let onParents: () -> Void
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 28) {
-                Text("Who’s reading?")
-                    .font(.system(size: 38, weight: .heavy, design: .rounded))
-                    .padding(.top, 30)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 20)], spacing: 20) {
+            VStack(spacing: PWSpace.xl) {
+                HStack {
+                    PWLogoMark(size: 40)
+                    Image("Wordmark").resizable().scaledToFit().frame(height: 24).accessibilityHidden(true)
+                    Spacer()
+                    Button(action: onParents) {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(pw.ink)
+                            .frame(width: 44, height: 44)
+                            .background(pw.surface, in: Circle())
+                            .overlay(Circle().strokeBorder(pw.border))
+                    }
+                    .accessibilityLabel("Parents")
+                }
+                VStack(spacing: 6) {
+                    Text("Who’s reading?").font(PWFont.hero).foregroundStyle(pw.ink)
+                    Text("Tap your name to see your stories").font(PWFont.callout).foregroundStyle(pw.inkSoft)
+                }
+                .padding(.top, PWSpace.s)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 230), spacing: PWSpace.l)], spacing: PWSpace.l) {
                     ForEach(model.children) { child in
+                        let t = PWTheme.named(child.theme)
+                        let stats = model.stats(for: child)
                         Button { onPick(child.id) } label: {
                             VStack(spacing: 10) {
-                                Text(child.avatar).font(.system(size: 64))
-                                    .frame(width: 110, height: 110)
-                                    .background(Circle().fill(Theme.sun.opacity(0.25)))
-                                Text(child.firstName)
-                                    .font(.system(.title2, design: .rounded, weight: .bold))
-                                    .foregroundStyle(.primary)
-                                Text(Level.number(child.level).title)
-                                    .font(.system(.footnote, design: .rounded))
-                                    .foregroundStyle(.secondary)
+                                AvatarBadge(child: child, size: 96)
+                                Text(child.firstName).font(PWFont.title2).foregroundStyle(pw.ink)
+                                PWChip(text: "Level \(child.level) · \(Level.number(child.level).name)")
+                                HStack(spacing: 4) {
+                                    Image(systemName: "star.fill").foregroundStyle(pw.accent)
+                                    Text("\(stats.totalStars)").font(PWFont.subhead).foregroundStyle(pw.inkSoft)
+                                    Circle().fill(t.primary).frame(width: 10, height: 10).padding(.leading, 8)
+                                    Text(child.theme.label).font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                                }
                             }
-                            .padding()
+                            .padding(.vertical, PWSpace.xl)
                             .frame(maxWidth: .infinity)
-                            .background(.background, in: RoundedRectangle(cornerRadius: 24))
-                            .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
+                            .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.card + 4, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: PWRadius.card + 4, style: .continuous).strokeBorder(pw.border))
+                            .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("\(child.firstName), level \(child.level)")
                     }
                 }
-                .padding(.horizontal)
             }
+            .padding()
             .frame(maxWidth: 900)
             .frame(maxWidth: .infinity)
         }
-        .background(Theme.paper.ignoresSafeArea())
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: onParents) {
-                    Label("Parents", systemImage: "lock.fill")
-                }
+        .background(PWBackground())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+/// Renders one screen with demo data for simulator screenshots (Debug builds, `-PWScreen`).
+struct DemoRootView: View {
+    @Environment(AppModel.self) private var model
+    let screen: DemoMode.Screen
+
+    var body: some View {
+        let ava = model.children.first!
+        let story = DemoMode.readerStory(in: model)!
+        Group {
+            switch screen {
+            case .library, .night:
+                NavigationStack { ChildHomeView(childID: ava.id, onParents: {}) }
+            case .reading:
+                ReaderView(story: story, childID: ava.id, demo: .reading)
+            case .quiz:
+                ReaderView(story: story, childID: ava.id, demo: .quiz)
+            case .complete:
+                ReaderView(story: story, childID: ava.id, demo: .complete)
+            case .trophies:
+                TrophiesView(childID: ava.id)
+            case .avatar:
+                AvatarPickerView(childID: ava.id)
+            case .parent:
+                ParentHomeView()
+            case .profiles:
+                NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
             }
         }
+        .pwTheme(screen == .parent || screen == .profiles ? .lagoon : model.theme(for: ava.id))
     }
 }

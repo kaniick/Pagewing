@@ -1,0 +1,80 @@
+name: Screenshots
+
+# Builds a Debug simulator app and captures marketing/design screenshots using the
+# built-in demo mode (-PWScreen <name>), which uses a throwaway demo family.
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          XC=/Applications/Xcode_26.3.app
+          [ -d "$XC" ] || XC=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC" && xcodebuild -version
+
+      - run: brew install xcodegen && xcodegen generate
+
+      - name: Pick simulators
+        id: sims
+        run: |
+          pick() {
+            xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          prefix, prefer = sys.argv[1], sys.argv[2:]
+          devices = json.load(sys.stdin)["devices"]
+          found = [(runtime, d) for runtime, group in sorted(devices.items(), reverse=True)
+                   if ".iOS-" in runtime and int(runtime.split(".iOS-")[1].split("-")[0]) >= 26
+                   for d in group if d["name"].startswith(prefix)]
+          if not found: sys.exit("no simulator for " + prefix)
+          for p in prefer:
+              for r, d in found:
+                  if d["name"] == p: print(d["udid"]); sys.exit()
+          print(found[0][1]["udid"])' "$@"
+          }
+          echo "iphone=$(pick iPhone 'iPhone 17 Pro' 'iPhone 16 Pro' 'iPhone 17')" >> "$GITHUB_OUTPUT"
+          echo "ipad=$(pick iPad 'iPad Pro 13-inch (M5)' 'iPad Pro 13-inch (M4)' 'iPad Air 13-inch (M3)')" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices available | grep -E "iPhone|iPad" | head -30
+
+      - name: Build for simulator
+        run: |
+          xcodebuild build -project Pagewing.xcodeproj -scheme Pagewing -configuration Debug \
+            -destination "id=${{ steps.sims.outputs.iphone }}" \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet
+          ls build/dd/Build/Products/Debug-iphonesimulator/
+
+      - name: Capture
+        run: |
+          APP=build/dd/Build/Products/Debug-iphonesimulator/Pagewing.app
+          BUNDLE=com.innovativeholdings.pagewing
+          mkdir -p shots
+          capture() {
+            local sim=$1 device=$2; shift 2
+            xcrun simctl boot "$sim" || true
+            xcrun simctl bootstatus "$sim" -b
+            xcrun simctl status_bar "$sim" override --time "9:41" --batteryState charged --batteryLevel 100 \
+              --cellularBars 4 --wifiBars 3 --dataNetwork wifi || true
+            xcrun simctl ui "$sim" appearance light || true
+            xcrun simctl install "$sim" "$APP"
+            for screen in "$@"; do
+              xcrun simctl terminate "$sim" "$BUNDLE" 2>/dev/null || true
+              xcrun simctl launch "$sim" "$BUNDLE" -PWScreen "$screen"
+              sleep 7
+              xcrun simctl io "$sim" screenshot "shots/pagewing-$device-$screen.png"
+              echo "captured $device $screen"
+            done
+            xcrun simctl shutdown "$sim" || true
+          }
+          capture "${{ steps.sims.outputs.iphone }}" iphone profiles library reading quiz complete trophies avatar parent night
+          capture "${{ steps.sims.outputs.ipad }}" ipad library reading
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pagewing-screenshots
+          path: shots/*.png
+          if-no-files-found: error

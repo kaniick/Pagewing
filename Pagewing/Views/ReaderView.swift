@@ -14,7 +14,10 @@ final class ReaderSession {
     var phase: Phase = .reading
     var permissionDenied = false
     var tapMode = false
+    var paused = false
     var message: String?
+    /// Words the child skipped or asked to hear. Shown as "helps" at the end.
+    var helps: Int { hearCount }
 
     let speech = SpeechReader()
     @ObservationIgnored private let speaker = WordSpeaker()
@@ -31,6 +34,17 @@ final class ReaderSession {
     var pageCount: Int { story.pages.count }
     var isListening: Bool { speech.state == .listening }
     var durationSeconds: Int { Int(Date().timeIntervalSince(started)) }
+
+    /// Screenshot mode: no microphone, cursor parked part-way through the first page.
+    func beginDemo(wordsRead: Int) {
+        for _ in 0..<max(0, min(wordsRead, tracker.tokens.count - 1)) { tracker.advanceByTap() }
+        hearCount = 1
+    }
+
+    var overallProgress: Double {
+        guard pageCount > 0 else { return 1 }
+        return (Double(pageIndex) + tracker.progress) / Double(pageCount)
+    }
 
     func begin(allowTapMode: Bool) async {
         active = true
@@ -64,7 +78,7 @@ final class ReaderSession {
     }
 
     func listen() {
-        guard active, case .reading = phase, !tracker.isComplete else { return }
+        guard active, !paused, case .reading = phase, !tracker.isComplete else { return }
         tracker.beginSession()
         let hints = Array(Set(tracker.tokens.map { $0.display.trimmingCharacters(in: .punctuationCharacters) }))
         speech.start(hints: hints + story.names)
@@ -80,7 +94,7 @@ final class ReaderSession {
     }
 
     private func sessionEnded() {
-        guard active, case .reading = phase, !tracker.isComplete, !advancing else { return }
+        guard active, !paused, case .reading = phase, !tracker.isComplete, !advancing else { return }
         failedRestarts += 1
         if failedRestarts > 4 {
             message = "Tap the microphone to keep reading."
@@ -104,6 +118,25 @@ final class ReaderSession {
             guard let self, !self.tapMode, !self.permissionDenied else { return }
             self.failedRestarts = 0
             self.listen()
+        }
+    }
+
+    /// Moves past a word the child is stuck on. Counts as a help.
+    func skipWord() {
+        guard tracker.current != nil else { return }
+        hearCount += 1
+        tracker.advanceByTap()
+        if tracker.isComplete { pageDone() }
+    }
+
+    func togglePause() {
+        if paused || !isListening {
+            paused = false
+            restartListening()
+        } else {
+            paused = true
+            speech.stop()
+            message = nil
         }
     }
 
@@ -138,16 +171,25 @@ final class ReaderSession {
 }
 
 struct ReaderView: View {
+    enum Demo { case reading, quiz, complete }
+
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
-    let story: Story
+    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
     let childID: UUID
+    let demo: Demo?
+    @State private var story: Story
     @State private var session: ReaderSession
+    @State private var showLook = false
 
-    init(story: Story, childID: UUID) {
-        self.story = story
+    /// Read straight from the model so a theme picked in the Aa sheet applies at once.
+    private var pw: PWTheme { model.theme(for: childID) }
+
+    init(story: Story, childID: UUID, demo: Demo? = nil) {
         self.childID = childID
+        self.demo = demo
+        _story = State(initialValue: story)
         _session = State(initialValue: ReaderSession(story: story))
     }
 
@@ -159,150 +201,244 @@ struct ReaderView: View {
             case .reading:
                 readingBody(child: child)
             case .quiz:
-                QuizView(story: story) { firstTry in
-                    if let result = model.finish(story: story, childID: childID, questionCount: story.questions.count,
-                                                 firstTryCorrect: firstTry, hearWordCount: session.hearCount,
-                                                 durationSeconds: session.durationSeconds) {
-                        session.phase = .done(result)
-                    } else {
-                        dismiss()
-                    }
+                QuizView(story: story, child: child) { firstTry in
+                    finish(firstTry: firstTry)
                 }
             case .done(let result):
-                CompletionView(result: result, child: child) { dismiss() }
+                CompletionView(result: result, child: child, helps: session.helps, durationSeconds: session.durationSeconds,
+                               next: child.flatMap { model.nextStory(after: story, for: $0) },
+                               onReadAgain: { restart(with: story) },
+                               onNext: { restart(with: $0) },
+                               onHome: { dismiss() })
             }
         }
-        .background(Theme.paper.ignoresSafeArea())
-        .task { await session.begin(allowTapMode: model.settings.allowTapToAdvance) }
+        .background(pw.background.ignoresSafeArea())
+        .pwTheme(pw)
+        .task(id: ObjectIdentifier(session)) { await start() }
         .onDisappear { session.end() }
+        .sheet(isPresented: $showLook) {
+            ReaderLookSheet(childID: childID)
+                .pwTheme(model.theme(for: childID))
+                .presentationDetents([.medium, .large])
+        }
+    }
+
+    private func start() async {
+        switch demo {
+        case .reading?: session.beginDemo(wordsRead: 9)
+        case .quiz?: session.phase = .quiz
+        case .complete?:
+            session.beginDemo(wordsRead: 0)
+            finish(firstTry: story.questions.count)
+        case nil: await session.begin(allowTapMode: model.settings.allowTapToAdvance)
+        }
+    }
+
+    private func finish(firstTry: Int) {
+        let duration = demo == nil ? session.durationSeconds : max(story.wordCount * 60 / 52, 30)
+        if let result = model.finish(story: story, childID: childID, questionCount: story.questions.count,
+                                     firstTryCorrect: firstTry, hearWordCount: session.hearCount,
+                                     durationSeconds: duration) {
+            session.phase = .done(result)
+        } else {
+            dismiss()
+        }
+    }
+
+    private func restart(with next: Story) {
+        session.end()
+        story = next
+        session = ReaderSession(story: next)
     }
 
     private var topBar: some View {
-        HStack {
-            Button { session.end(); dismiss() } label: {
-                Image(systemName: "xmark.circle.fill").font(.system(size: 30)).foregroundStyle(.secondary)
+        VStack(spacing: 10) {
+            HStack(spacing: PWSpace.m) {
+                Button { session.end(); dismiss() } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(pw.ink)
+                        .frame(width: 40, height: 40)
+                        .background(pw.surface, in: Circle())
+                        .overlay(Circle().strokeBorder(pw.border))
+                }
+                .accessibilityLabel("Close")
+                VStack(spacing: 1) {
+                    Text(story.title).font(PWFont.headline).foregroundStyle(pw.ink).lineLimit(1)
+                    Group {
+                        if case .reading = session.phase {
+                            Text("Page \(session.pageIndex + 1) of \(session.pageCount) · Level \(story.level)")
+                        } else if case .quiz = session.phase {
+                            Text("Quiz time")
+                        } else {
+                            Text("Finished!")
+                        }
+                    }
+                    .font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                }
+                .frame(maxWidth: .infinity)
+                Button { showLook = true } label: {
+                    Text("Aa")
+                        .font(PWFont.ui(16, .bold, relativeTo: .body))
+                        .foregroundStyle(pw.ink)
+                        .frame(width: 40, height: 40)
+                        .background(pw.surface, in: Circle())
+                        .overlay(Circle().strokeBorder(pw.border))
+                }
+                .accessibilityLabel("Text and colours")
             }
-            .accessibilityLabel("Close")
-            Spacer()
-            Text(story.title)
-                .font(.system(.headline, design: .rounded))
-                .lineLimit(1)
-            Spacer()
             if case .reading = session.phase {
-                Text("\(session.pageIndex + 1)/\(session.pageCount)")
-                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(minWidth: 40)
-            } else {
-                Color.clear.frame(width: 40, height: 1)
+                PWProgressBar(value: session.overallProgress, height: 6)
             }
         }
         .padding(.horizontal)
-        .padding(.vertical, 10)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
     }
 
     @ViewBuilder
     private func readingBody(child: ChildProfile?) -> some View {
         let wide = sizeClass == .regular
-        let size = Theme.readingSize(level: story.level, scale: child?.textScale ?? 1, wide: wide)
-        let font = child?.font ?? .standard
+        let size = PWFont.readingSize(level: story.level, scale: child?.textScale ?? 1, wide: wide) * min(typeScale, 1.6)
+        let font = child?.font ?? .lexend
         let tokens = session.tracker.tokens
         let paragraphs = Set(tokens.map(\.paragraph)).sorted()
         let currentParagraph = session.tracker.current?.paragraph ?? 0
 
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: size * 0.8) {
-                    if session.pageIndex == 0 || story.level <= 6 {
-                        CoverArt(story: story, height: wide ? 220 : 160, corner: 24)
+                VStack(alignment: .leading, spacing: size * 0.7) {
+                    if session.pageIndex == 0 && story.level <= 6 {
+                        CoverArt(story: story, height: wide ? 200 : 150, corner: 18)
                     }
                     ForEach(paragraphs, id: \.self) { p in
-                        Text(attributed(tokens: tokens, paragraph: p))
-                            .font(Theme.readingFont(font, size: size))
-                            .lineSpacing(Theme.lineSpacing(font, size: size))
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        paragraph(tokens: tokens, paragraph: p, font: font, size: size)
                             .id(p)
                     }
                 }
-                .padding(.horizontal, wide ? 48 : 20)
-                .padding(.vertical)
-                .frame(maxWidth: 900)
+                .padding(wide ? 40 : 22)
+                .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.sheet, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: PWRadius.sheet, style: .continuous).strokeBorder(pw.border))
+                .padding(.horizontal, wide ? 40 : 14)
+                .padding(.vertical, 6)
+                .frame(maxWidth: 940)
                 .frame(maxWidth: .infinity)
             }
             .onChange(of: currentParagraph) { _, p in
                 withAnimation { proxy.scrollTo(p, anchor: .center) }
             }
         }
-        ProgressView(value: session.tracker.progress)
-            .tint(Theme.leaf)
-            .padding(.horizontal)
         controls
     }
 
-    private func attributed(tokens: [WordToken], paragraph: Int) -> AttributedString {
-        var out = AttributedString()
+    /// One paragraph as separate word chips so read words get a soft fill and the current word an outline.
+    private func paragraph(tokens: [WordToken], paragraph p: Int, font: FontChoice, size: CGFloat) -> some View {
         let cursor = session.tracker.cursor
-        for (i, token) in tokens.enumerated() where token.paragraph == paragraph {
-            var word = AttributedString(token.display)
-            if i < cursor {
-                word.foregroundColor = Theme.leaf.opacity(0.95)
-            } else if i == cursor {
-                word.backgroundColor = Theme.highlight
-                word.foregroundColor = .black
-            } else {
-                word.foregroundColor = .primary
+        let indexed = tokens.enumerated().filter { $0.element.paragraph == p }
+        return FlowLayout(spacing: size * 0.12, lineSpacing: PWFont.lineGap(font, size: size) * 0.6) {
+            ForEach(indexed, id: \.offset) { i, token in
+                let isRead = i < cursor
+                let isCurrent = i == cursor
+                Text(token.display)
+                    .font(PWFont.reading(font, size: size))
+                    .foregroundStyle(isRead ? pw.readInk : pw.ink)
+                    .padding(.horizontal, size * 0.13)
+                    .padding(.vertical, size * 0.06)
+                    .background(isRead ? pw.readFill : (isCurrent ? pw.accentSoft : .clear),
+                                in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                        .strokeBorder(isCurrent ? pw.accent : .clear, lineWidth: max(2, size * 0.08)))
+                    .animation(.easeOut(duration: 0.15), value: isRead)
             }
-            out += word
-            out += AttributedString(" ")
         }
-        return out
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(indexed.map { $0.element.display }.joined(separator: " "))
     }
 
     private var controls: some View {
         VStack(spacing: 10) {
             if let message = session.message {
                 Text(message)
-                    .font(.system(.callout, design: .rounded))
+                    .font(PWFont.callout)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(pw.inkSoft)
                     .padding(.horizontal)
+            } else if demo == nil && session.paused {
+                Text("Paused. Tap Listen when you’re ready.").font(PWFont.callout).foregroundStyle(pw.inkSoft)
             }
-            HStack(spacing: 16) {
-                micIndicator
-                Button {
-                    session.hearWord()
-                } label: {
-                    Label("Hear word", systemImage: "speaker.wave.2.fill")
+            HStack(spacing: 8) {
+                if session.tapMode || session.permissionDenied {
+                    PWBarButton(icon: "arrow.right", title: "Next word", prominent: true) { session.tapNextWord() }
+                } else {
+                    let listening = session.isListening || demo != nil
+                    PWBarButton(icon: listening ? "pause.fill" : "mic.fill", title: listening ? "Pause" : "Listen",
+                                prominent: true, dot: listening) { session.togglePause() }
                 }
-                .buttonStyle(BigButtonStyle(color: Theme.coral))
-                .disabled(session.tracker.current == nil)
-                if session.tapMode {
-                    Button {
-                        session.tapNextWord()
-                    } label: {
-                        Label("Next word", systemImage: "arrow.right")
-                    }
-                    .buttonStyle(BigButtonStyle(color: Theme.accent))
+                PWBarButton(icon: "speaker.wave.2.fill", title: "Hear word") { session.hearWord() }
+                    .disabled(session.tracker.current == nil)
+                if !session.tapMode && !session.permissionDenied {
+                    PWBarButton(icon: "forward.fill", title: "Skip word") { session.skipWord() }
+                        .disabled(session.tracker.current == nil)
                 }
             }
+            .padding(6)
+            .background(pw.tint.opacity(0.7), in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
+            .frame(maxWidth: 640)
         }
-        .padding(.vertical, 14)
+        .padding(.horizontal)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
     }
+}
 
-    @ViewBuilder
-    private var micIndicator: some View {
-        if !session.tapMode && !session.permissionDenied {
-            Button {
-                session.restartListening()
-            } label: {
-                Image(systemName: session.isListening ? "mic.fill" : "mic.slash.fill")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 58, height: 58)
-                    .background(Circle().fill(session.isListening ? Theme.leaf : Color.gray))
-                    .symbolEffect(.pulse, isActive: session.isListening)
+/// Quick reading settings a child can change: font, text size and colour theme.
+struct ReaderLookSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.pw) private var pw
+    @Environment(\.dismiss) private var dismiss
+    let childID: UUID
+
+    var body: some View {
+        NavigationStack {
+            if let child = model.child(childID) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: PWSpace.l) {
+                        PWEyebrow(text: "Font")
+                        HStack(spacing: PWSpace.s) {
+                            ForEach(FontChoice.allCases, id: \.self) { f in
+                                Button { model.setReadingLook(font: f, for: childID) } label: {
+                                    VStack(spacing: 4) {
+                                        Text("Aa").font(PWFont.reading(f, size: 26)).foregroundStyle(pw.ink)
+                                        Text(f.label).font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                                    }
+                                    .frame(maxWidth: .infinity, minHeight: 76)
+                                    .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.tile, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: PWRadius.tile, style: .continuous)
+                                        .strokeBorder(child.font == f ? pw.primary : pw.border, lineWidth: child.font == f ? 2.5 : 1))
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(child.font == f ? .isSelected : [])
+                            }
+                        }
+                        PWEyebrow(text: "Text size")
+                        HStack {
+                            Text("A").font(PWFont.ui(14, .semibold))
+                            Slider(value: Binding(get: { child.textScale }, set: { model.setReadingLook(textScale: $0, for: childID) }),
+                                   in: 0.8...1.5, step: 0.1)
+                            Text("A").font(PWFont.ui(26, .semibold))
+                        }
+                        .foregroundStyle(pw.ink)
+                        PWEyebrow(text: "Colours")
+                        ThemePicker(selection: Binding(get: { child.theme }, set: { model.setReadingLook(theme: $0, for: childID) }))
+                    }
+                    .padding()
+                }
+                .background(PWBackground())
+                .navigationTitle("Reading look")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.font(PWFont.headline) } }
             }
-            .accessibilityLabel(session.isListening ? "Listening" : "Start listening")
         }
     }
 }

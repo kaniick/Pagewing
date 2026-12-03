@@ -6,7 +6,10 @@
 	<false/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Lexend.ttf</string>
+		<string>Lexend-Regular.ttf</string>
+		<string>Lexend-Medium.ttf</string>
+		<string>Lexend-SemiBold.ttf</string>
+		<string>Lexend-Bold.ttf</string>
 		<string>OpenDyslexic-Regular.otf</string>
 		<string>OpenDyslexic-Bold.otf</string>
 	</array>

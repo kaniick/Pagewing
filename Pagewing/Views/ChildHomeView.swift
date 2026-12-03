@@ -2,15 +2,28 @@ import SwiftUI
 import PagewingCore
 
 struct ChildHomeView: View {
+    enum Shelf: Hashable { case mine, earlier, read }
+
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let childID: UUID
+    var onParents: () -> Void = {}
     @State private var reading: Story?
     @State private var showTrophies = false
-    @State private var showAvatars = false
+    @State private var showLooks = false
+    @State private var shelfTab: Shelf = .mine
 
     var body: some View {
         if let child = model.child(childID) {
+            let theme = PWTheme.named(child.theme)
             content(child)
+                .pwTheme(theme)
+                .fullScreenCover(item: $reading) { story in
+                    ReaderView(story: story, childID: child.id).pwTheme(model.theme(for: child.id))
+                }
+                .sheet(isPresented: $showTrophies) { TrophiesView(childID: child.id).pwTheme(theme) }
+                .sheet(isPresented: $showLooks) { AvatarPickerView(childID: child.id).pwTheme(theme) }
         } else {
             ContentUnavailableView("Reader not found", systemImage: "person.crop.circle.badge.questionmark")
         }
@@ -18,228 +31,424 @@ struct ChildHomeView: View {
 
     @ViewBuilder
     private func content(_ child: ChildProfile) -> some View {
-        let stats = model.stats(for: child)
         let shelf = model.shelf(for: child)
         let made = shelf.filter(\.isGenerated)
-        let bundled = shelf.filter { !$0.isGenerated }
+        let mine = shelf.filter { !$0.isGenerated && $0.level == child.level }
+        let earlier = shelf.filter { !$0.isGenerated && $0.level < child.level }
+        let read = shelf.filter { model.isRead(storyID: $0.id, childID: child.id) }
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                header(child, stats: stats)
-                if !made.isEmpty {
-                    section(title: "Made for \(child.firstName)", subtitle: "Stories written just for you", stories: made, child: child)
-                }
-                ForEach(Array(Set(bundled.map(\.level))).sorted(by: >), id: \.self) { level in
-                    let lv = Level.number(level)
-                    section(title: "\(lv.emoji) \(lv.title)",
-                            subtitle: level == child.level ? "Your level" : "Earlier level",
-                            stories: bundled.filter { $0.level == level }, child: child)
-                }
-                if child.level < Level.count {
-                    let next = Level.number(child.level + 1)
-                    HStack {
-                        Image(systemName: "lock.fill")
-                        Text("\(next.title) unlocks when you level up")
+            VStack(alignment: .leading, spacing: PWSpace.l) {
+                TopBar(child: child, xp: model.stats(for: child).xp, onLooks: { showLooks = true },
+                       onTrophies: { showTrophies = true }, onParents: onParents, onSwitch: { dismiss() })
+                greeting(child)
+                rewardPills(child)
+                levelCard(child)
+                PWTabs(tabs: [
+                    .init(id: Shelf.read, title: "Read ✓", subtitle: "\(read.count) stories"),
+                    .init(id: Shelf.mine, title: "Level \(child.level)", subtitle: "Your stories", dot: !made.isEmpty),
+                    .init(id: Shelf.earlier, title: "Warm-ups", subtitle: child.level > 1 ? "Levels 1–\(child.level - 1)" : "None yet")
+                ], selection: $shelfTab)
+                switch shelfTab {
+                case .mine:
+                    if !made.isEmpty {
+                        PWSectionHeader(title: "Made for \(child.firstName)", badge: "Just for you")
+                        rows(made, child: child)
                     }
-                    .font(.system(.callout, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal)
+                    let lv = Level.number(child.level)
+                    PWSectionHeader(title: "\(lv.title)", badge: "For you",
+                                    trailing: "\(mine.filter { model.isRead(storyID: $0.id, childID: child.id) }.count) of \(mine.count) read")
+                    rows(mine, child: child)
+                    nextLevelRow(child)
+                case .earlier:
+                    ForEach(Array(Set(earlier.map(\.level))).sorted(by: >), id: \.self) { level in
+                        PWSectionHeader(title: Level.number(level).title, trailing: "\(earlier.filter { $0.level == level }.count) stories")
+                        rows(earlier.filter { $0.level == level }, child: child)
+                    }
+                    if earlier.isEmpty { emptyNote("Warm-up stories from earlier levels appear here as you level up.") }
+                case .read:
+                    if read.isEmpty {
+                        emptyNote("Stories you finish land here, with your stars.")
+                    } else {
+                        PWSectionHeader(title: "Stories you’ve read", trailing: "Read them again any time")
+                        rows(read, child: child)
+                    }
                 }
             }
-            .padding(.vertical)
-            .frame(maxWidth: 1000)
+            .padding(.horizontal, sizeClass == .regular ? PWSpace.xxl : PWSpace.l)
+            .padding(.bottom, PWSpace.xxl)
+            .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
-        .background(Theme.paper.ignoresSafeArea())
-        .navigationTitle(child.firstName)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button { showAvatars = true } label: { Label("Avatar", systemImage: "face.smiling") }
-                Button { showTrophies = true } label: { Label("Trophies", systemImage: "trophy.fill") }
-            }
-        }
-        .fullScreenCover(item: $reading) { story in
-            ReaderView(story: story, childID: child.id)
-        }
-        .sheet(isPresented: $showTrophies) { TrophiesView(childID: child.id) }
-        .sheet(isPresented: $showAvatars) { AvatarPickerView(childID: child.id) }
+        .background(PWBackground())
+        .toolbar(.hidden, for: .navigationBar)
     }
 
-    private func header(_ child: ChildProfile, stats: ReaderStats) -> some View {
-        let progress = model.levelProgress(for: child)
+    private func greeting(_ child: ChildProfile) -> some View {
+        let lv = Level.number(child.level)
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("Hi \(child.firstName)!").font(PWFont.hero)
+            Text("Level \(lv.number) · \(lv.name) is your level \(lv.emoji)").font(PWFont.callout).foregroundStyle(PWTheme.named(child.theme).inkSoft)
+        }
+        .foregroundStyle(PWTheme.named(child.theme).ink)
+        .padding(.top, PWSpace.s)
+    }
+
+    @ViewBuilder
+    private func rewardPills(_ child: ChildProfile) -> some View {
         let balance = model.balance(for: child.id)
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 16) {
-                Text(child.avatar).font(.system(size: 56))
-                    .frame(width: 84, height: 84)
-                    .background(Circle().fill(Theme.sun.opacity(0.3)))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Hi, \(child.firstName)!")
-                        .font(.system(.title, design: .rounded, weight: .heavy))
-                    Text("\(Level.number(child.level).emoji) \(Level.number(child.level).title)")
-                        .font(.system(.headline, design: .rounded))
-                        .foregroundStyle(.secondary)
+        let stats = model.stats(for: child)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: PWSpace.s) {
+                if child.rewards.screenTimeEnabled {
+                    PWPill(icon: "iphone", text: RewardEngine.formatMinutes(balance.minutes), detail: "screen time", style: .primaryOutline)
                 }
-                Spacer()
-            }
-            if child.level < Level.count && !child.levelLocked {
-                VStack(alignment: .leading, spacing: 6) {
-                    ProgressView(value: Double(progress.done), total: Double(max(progress.needed, 1)))
-                        .tint(Theme.leaf)
-                    Text("\(progress.done) of \(progress.needed) stories with 2+ stars to level up")
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.secondary)
+                if child.rewards.moneyEnabled {
+                    PWPill(icon: "dollarsign.circle.fill", text: RewardEngine.formatMoney(cents: balance.cents, currencyCode: child.rewards.currencyCode),
+                           detail: "saved", style: .accentOutline)
                 }
+                PWPill(icon: "star.fill", text: "\(stats.totalStars)", detail: "stars")
+                PWPill(icon: "flame.fill", text: "\(stats.currentStreak)", detail: stats.currentStreak == 1 ? "day" : "days")
             }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    chip("⭐️", "\(stats.totalStars) stars")
-                    chip("✨", "\(stats.xp) XP")
-                    chip("🔥", "\(stats.currentStreak)-day streak")
-                    if child.rewards.screenTimeEnabled {
-                        chip("📱", RewardEngine.formatMinutes(balance.minutes) + " earned")
-                    }
-                    if child.rewards.moneyEnabled {
-                        chip("🪙", RewardEngine.formatMoney(cents: balance.cents, currencyCode: child.rewards.currencyCode) + " earned")
-                    }
-                }
-            }
+            .padding(.vertical, 2)
         }
-        .padding()
-        .background(.background, in: RoundedRectangle(cornerRadius: 24))
-        .shadow(color: .black.opacity(0.06), radius: 8, y: 3)
-        .padding(.horizontal)
     }
 
-    private func chip(_ emoji: String, _ text: String) -> some View {
-        HStack(spacing: 6) {
-            Text(emoji)
-            Text(text).font(.system(.subheadline, design: .rounded, weight: .semibold))
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Theme.sun.opacity(0.18), in: Capsule())
-    }
-
-    private func section(title: String, subtitle: String, stories: [Story], child: ChildProfile) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(.title2, design: .rounded, weight: .bold))
-                Text(subtitle).font(.system(.subheadline, design: .rounded)).foregroundStyle(.secondary)
-            }
-            .padding(.horizontal)
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 16) {
-                    ForEach(stories) { story in
-                        Button { reading = story } label: {
-                            StoryCard(story: story, stars: model.bestStars(storyID: story.id, childID: child.id))
+    @ViewBuilder
+    private func levelCard(_ child: ChildProfile) -> some View {
+        let pw = PWTheme.named(child.theme)
+        if child.level < Level.count && !child.levelLocked {
+            let progress = model.levelProgress(for: child)
+            let next = Level.number(child.level + 1)
+            PWCard(padding: 14) {
+                HStack(spacing: PWSpace.m) {
+                    Text(next.emoji).font(.system(size: 28))
+                        .frame(width: 48, height: 48)
+                        .background(pw.accentSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Next: \(next.title)").font(PWFont.subhead).foregroundStyle(pw.ink)
+                            Spacer()
+                            Text("\(progress.done)/\(progress.needed)").font(PWFont.caption).foregroundStyle(pw.inkSoft)
                         }
-                        .buttonStyle(.plain)
+                        PWProgressBar(value: Double(progress.done) / Double(max(progress.needed, 1)))
+                        Text("Finish \(max(progress.needed - progress.done, 0)) more with 2+ stars to level up")
+                            .font(PWFont.caption).foregroundStyle(pw.inkSoft)
                     }
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 6)
             }
         }
+    }
+
+    @ViewBuilder
+    private func rows(_ stories: [Story], child: ChildProfile) -> some View {
+        let columns = sizeClass == .regular ? [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)] : [GridItem(.flexible())]
+        LazyVGrid(columns: columns, spacing: 12) {
+            ForEach(stories) { story in
+                Button { reading = story } label: {
+                    StoryRow(story: story, child: child, stars: model.bestStars(storyID: story.id, childID: child.id))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func nextLevelRow(_ child: ChildProfile) -> some View {
+        let pw = PWTheme.named(child.theme)
+        return Group {
+            if child.level < Level.count {
+                HStack(spacing: PWSpace.m) {
+                    Image(systemName: "lock.fill").foregroundStyle(pw.inkSoft)
+                    Text("\(Level.number(child.level + 1).title) stories unlock when you level up")
+                        .font(PWFont.subhead).foregroundStyle(pw.inkSoft)
+                }
+                .padding(PWSpace.l)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .overlay(RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous)
+                    .strokeBorder(pw.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5])))
+            }
+        }
+    }
+
+    private func emptyNote(_ text: String) -> some View {
+        PWCard { Text(text).font(PWFont.callout).foregroundStyle(.secondary) }
     }
 }
 
-struct StoryCard: View {
+/// The child home top bar: logo, avatar + name, XP, trophies, parents.
+struct TopBar: View {
+    @Environment(\.pw) private var pw
+    let child: ChildProfile
+    let xp: Int
+    let onLooks: () -> Void
+    let onTrophies: () -> Void
+    let onParents: () -> Void
+    let onSwitch: () -> Void
+
+    var body: some View {
+        HStack(spacing: PWSpace.s) {
+            Button(action: onSwitch) { PWLogoMark(size: 38) }
+                .accessibilityLabel("Switch reader")
+            Spacer(minLength: 4)
+            Button(action: onLooks) {
+                HStack(spacing: 8) {
+                    AvatarBadge(child: child, size: 30)
+                    Text(child.firstName).font(PWFont.ui(15, .semibold, relativeTo: .subheadline)).foregroundStyle(pw.ink).lineLimit(1)
+                }
+                .padding(.leading, 4).padding(.trailing, 12).padding(.vertical, 4)
+                .background(pw.surface, in: Capsule())
+                .overlay(Capsule().strokeBorder(pw.border))
+            }
+            .accessibilityLabel("Change my look")
+            HStack(spacing: 4) {
+                Image(systemName: "sparkles").foregroundStyle(pw.accent)
+                Text("\(xp) XP").font(PWFont.ui(14, .semibold, relativeTo: .subheadline)).foregroundStyle(pw.ink)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .background(pw.accentSoft, in: Capsule())
+            .accessibilityElement(children: .combine)
+            circle("trophy.fill", "Trophies", onTrophies)
+            circle("lock.fill", "Parents", onParents)
+        }
+        .padding(.top, PWSpace.s)
+    }
+
+    private func circle(_ icon: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(pw.ink)
+                .frame(width: 40, height: 40)
+                .background(pw.surface, in: Circle())
+                .overlay(Circle().strokeBorder(pw.border))
+        }
+        .accessibilityLabel(label)
+    }
+}
+
+struct PWProgressBar: View {
+    @Environment(\.pw) private var pw
+    let value: Double
+    var height: CGFloat = 8
+    var color: Color?
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(pw.tint)
+                Capsule().fill(color ?? pw.primary).frame(width: max(height, geo.size.width * min(max(value, 0), 1)))
+            }
+        }
+        .frame(height: height)
+        .accessibilityElement()
+        .accessibilityValue("\(Int(value * 100)) percent")
+    }
+}
+
+/// A library row: cover thumbnail, title, words, reward chips and stars.
+struct StoryRow: View {
+    @Environment(\.pw) private var pw
     let story: Story
+    let child: ChildProfile
     let stars: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            CoverArt(story: story, height: 130)
-            Text(story.title)
-                .font(.system(.headline, design: .rounded))
-                .lineLimit(2, reservesSpace: true)
-            HStack {
-                Text(story.genre.label)
-                    .font(.system(.caption, design: .rounded, weight: .semibold))
-                    .padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(Color(hex: story.color).opacity(0.18), in: Capsule())
-                Spacer()
-                if let stars { StarsView(count: stars, size: 12) }
+        HStack(spacing: 14) {
+            CoverArt(story: story, height: 68, width: 68, corner: 16)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 6) {
+                    Text(story.title).font(PWFont.headline).foregroundStyle(pw.ink).lineLimit(2).multilineTextAlignment(.leading)
+                }
+                Text("\(story.genre.label) · \(story.wordCount) words").font(PWFont.caption).foregroundStyle(pw.inkSoft)
+                HStack(spacing: 6) {
+                    if stars == nil {
+                        if child.rewards.screenTimeEnabled { PWChip(text: "+\(child.rewards.minutes(forLevel: story.level)) min") }
+                        if child.rewards.moneyEnabled {
+                            PWChip(text: "+" + RewardEngine.formatMoney(cents: child.rewards.cents(forLevel: story.level), currencyCode: child.rewards.currencyCode))
+                        }
+                    } else if let stars {
+                        StarsView(count: stars, size: 13)
+                    }
+                }
+            }
+            Spacer(minLength: 4)
+            VStack(alignment: .trailing, spacing: 8) {
+                if stars == nil { PWBadge(text: story.isGenerated ? "New · for you" : "New") } else { PWBadge(text: "Read", kind: .done) }
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(pw.inkSoft)
             }
         }
-        .frame(width: 200)
-        .padding(10)
-        .background(.background, in: RoundedRectangle(cornerRadius: 20))
-        .shadow(color: .black.opacity(0.07), radius: 6, y: 3)
+        .padding(12)
+        .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous).strokeBorder(pw.border))
+        .shadow(color: .black.opacity(pw.isDark ? 0 : 0.04), radius: 5, y: 2)
         .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens the story")
     }
 }
 
 struct TrophiesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pw) private var pw
     let childID: UUID
 
     var body: some View {
         NavigationStack {
             if let child = model.child(childID) {
                 let stats = model.stats(for: child)
-                List(Trophy.all) { trophy in
-                    let earned = trophy.isEarned(stats)
-                    HStack(spacing: 14) {
-                        Text(trophy.emoji).font(.system(size: 36))
-                            .grayscale(earned ? 0 : 1).opacity(earned ? 1 : 0.35)
-                        VStack(alignment: .leading) {
-                            Text(trophy.name).font(.system(.headline, design: .rounded))
-                            Text(trophy.detail).font(.system(.subheadline, design: .rounded)).foregroundStyle(.secondary)
+                let earned = Trophy.all.filter { $0.isEarned(stats) }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: PWSpace.l) {
+                        PWCard {
+                            VStack(alignment: .leading, spacing: PWSpace.m) {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        PWEyebrow(text: "Trophy shelf")
+                                        Text("\(earned.count) of \(Trophy.all.count) earned").font(PWFont.title2).foregroundStyle(pw.ink)
+                                    }
+                                    Spacer()
+                                    Text("🏆").font(.system(size: 40))
+                                }
+                                PWProgressBar(value: Double(earned.count) / Double(Trophy.all.count), height: 10, color: pw.accent)
+                                HStack(spacing: PWSpace.s) {
+                                    PWStatTile(value: "\(stats.totalStars)", label: "stars")
+                                    PWStatTile(value: "\(stats.xp)", label: "XP")
+                                    PWStatTile(value: "\(stats.bestStreak)", label: "best streak")
+                                    PWStatTile(value: "\(stats.wordsRead)", label: "words")
+                                }
+                            }
                         }
-                        Spacer()
-                        if earned { Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.leaf) }
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 158), spacing: 12)], spacing: 12) {
+                            ForEach(Trophy.all) { trophy in
+                                TrophyCard(trophy: trophy, earned: trophy.isEarned(stats))
+                            }
+                        }
                     }
+                    .padding()
+                    .frame(maxWidth: 900)
+                    .frame(maxWidth: .infinity)
                 }
+                .background(PWBackground())
                 .navigationTitle("Trophies")
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.font(PWFont.headline) } }
             }
         }
     }
 }
 
+struct TrophyCard: View {
+    @Environment(\.pw) private var pw
+    let trophy: Trophy
+    let earned: Bool
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(trophy.emoji).font(.system(size: 38))
+                .grayscale(earned ? 0 : 1).opacity(earned ? 1 : 0.35)
+                .frame(width: 68, height: 68)
+                .background(earned ? pw.accentSoft : pw.tint.opacity(0.6), in: Circle())
+                .overlay(Circle().strokeBorder(earned ? pw.accent : pw.border, lineWidth: earned ? 2 : 1))
+            Text(trophy.name).font(PWFont.subhead).foregroundStyle(pw.ink).multilineTextAlignment(.center)
+            Text(trophy.detail).font(PWFont.caption).foregroundStyle(pw.inkSoft).multilineTextAlignment(.center).lineLimit(3)
+            if earned { PWBadge(text: "Earned", kind: .done) } else { PWBadge(text: "Locked", kind: .forYou) }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 196, alignment: .top)
+        .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous).strokeBorder(pw.border))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Avatar buddies, rings and backgrounds, all unlocked with XP.
 struct AvatarPickerView: View {
+    enum Part: Hashable { case buddy, ring, backdrop }
+
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pw) private var pw
     let childID: UUID
+    @State private var part: Part = .buddy
 
     var body: some View {
         NavigationStack {
             if let child = model.child(childID) {
                 let xp = model.stats(for: child).xp
                 ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 16)], spacing: 16) {
-                        ForEach(Avatar.all) { avatar in
-                            let unlocked = avatar.xpNeeded <= xp
-                            Button {
-                                model.setAvatar(avatar.emoji, for: childID)
-                                dismiss()
-                            } label: {
-                                VStack(spacing: 4) {
-                                    Text(avatar.emoji).font(.system(size: 48))
-                                        .grayscale(unlocked ? 0 : 1).opacity(unlocked ? 1 : 0.3)
-                                    Text(unlocked ? avatar.name : "\(avatar.xpNeeded) XP")
-                                        .font(.system(.caption, design: .rounded, weight: .semibold))
-                                        .foregroundStyle(unlocked ? .primary : .secondary)
+                    VStack(spacing: PWSpace.l) {
+                        PWCard {
+                            HStack(spacing: PWSpace.l) {
+                                AvatarBadge(child: child, size: 104)
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(child.firstName).font(PWFont.title).foregroundStyle(pw.ink)
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "sparkles").foregroundStyle(pw.accent)
+                                        Text("\(xp) XP").font(PWFont.subhead).foregroundStyle(pw.ink)
+                                    }
+                                    Text("Read more stories to unlock new buddies, rings and backgrounds!")
+                                        .font(PWFont.caption).foregroundStyle(pw.inkSoft)
                                 }
-                                .frame(width: 96, height: 96)
-                                .background(RoundedRectangle(cornerRadius: 18)
-                                    .stroke(child.avatar == avatar.emoji ? Theme.accent : .clear, lineWidth: 3))
                             }
-                            .buttonStyle(.plain)
-                            .disabled(!unlocked)
+                        }
+                        PWTabs(tabs: [
+                            .init(id: Part.buddy, title: "Buddies", subtitle: "\(Avatar.unlocked(xp: xp).count)/\(Avatar.all.count)"),
+                            .init(id: Part.ring, title: "Rings", subtitle: "\(Ring.unlocked(xp: xp).count)/\(Ring.all.count)"),
+                            .init(id: Part.backdrop, title: "Backgrounds", subtitle: "\(Backdrop.unlocked(xp: xp).count)/\(Backdrop.all.count)")
+                        ], selection: $part)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 12)], spacing: 12) {
+                            switch part {
+                            case .buddy:
+                                ForEach(Avatar.all) { a in
+                                    tile(selected: child.avatar == a.emoji, need: a.xpNeeded, xp: xp, name: a.name) {
+                                        AvatarBadge(emoji: a.emoji, ring: Ring.named(child.ring), backdrop: Backdrop.named(child.backdrop), size: 60)
+                                    } action: { model.setAvatar(a.emoji, for: childID) }
+                                }
+                            case .ring:
+                                ForEach(Ring.all) { r in
+                                    tile(selected: child.ring == r.id, need: r.xpNeeded, xp: xp, name: r.name) {
+                                        AvatarBadge(emoji: child.avatar, ring: r, backdrop: Backdrop.named(child.backdrop), size: 60)
+                                    } action: { model.setRing(r.id, for: childID) }
+                                }
+                            case .backdrop:
+                                ForEach(Backdrop.all) { b in
+                                    tile(selected: child.backdrop == b.id, need: b.xpNeeded, xp: xp, name: b.name) {
+                                        AvatarBadge(emoji: child.avatar, ring: Ring.named(child.ring), backdrop: b, size: 60)
+                                    } action: { model.setBackdrop(b.id, for: childID) }
+                                }
+                            }
                         }
                     }
                     .padding()
-                    Text("You have \(xp) XP. Read more stories to unlock new friends!")
-                        .font(.system(.callout, design: .rounded))
-                        .foregroundStyle(.secondary)
+                    .frame(maxWidth: 800)
+                    .frame(maxWidth: .infinity)
                 }
-                .navigationTitle("Pick your avatar")
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+                .background(PWBackground())
+                .navigationTitle("My look")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.font(PWFont.headline) } }
             }
         }
+    }
+
+    private func tile<Preview: View>(selected: Bool, need: Int, xp: Int, name: String,
+                                     @ViewBuilder preview: () -> Preview, action: @escaping () -> Void) -> some View {
+        let unlocked = need <= xp
+        return Button(action: action) {
+            VStack(spacing: 6) {
+                preview()
+                    .grayscale(unlocked ? 0 : 1)
+                    .opacity(unlocked ? 1 : 0.35)
+                    .overlay { if !unlocked { Image(systemName: "lock.fill").foregroundStyle(pw.inkSoft) } }
+                Text(unlocked ? name : "\(need) XP").font(PWFont.caption).foregroundStyle(unlocked ? pw.ink : pw.inkSoft)
+            }
+            .frame(maxWidth: .infinity, minHeight: 104)
+            .background(pw.surface, in: RoundedRectangle(cornerRadius: PWRadius.tile + 2, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: PWRadius.tile + 2, style: .continuous)
+                .strokeBorder(selected ? pw.primary : pw.border, lineWidth: selected ? 2.5 : 1))
+        }
+        .buttonStyle(.plain)
+        .disabled(!unlocked)
+        .accessibilityLabel(unlocked ? name : "\(name), locked, needs \(need) XP")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

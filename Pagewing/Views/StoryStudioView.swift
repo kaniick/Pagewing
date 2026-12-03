@@ -4,6 +4,7 @@ import PagewingCore
 /// Parents write personalised stories with an AI service they choose, then review them
 /// before they appear on the child's shelf.
 struct StoryStudioView: View {
+    @Environment(\.pw) private var pw
     @Environment(AppModel.self) private var model
     @State private var baseURL = ""
     @State private var modelName = ""
@@ -47,7 +48,7 @@ struct StoryStudioView: View {
                     }
                     .disabled(generating || childID == nil || (apiKey.isEmpty && !isLocalServer))
                     if let error {
-                        Text(error).font(.footnote).foregroundStyle(Theme.coral)
+                        Text(error).font(.footnote).foregroundStyle(pw.danger)
                     }
                 }
             } header: {
@@ -95,6 +96,7 @@ struct StoryStudioView: View {
                 Text("Works with any OpenAI-compatible service (OpenAI, OpenRouter, or a local Ollama or LM Studio server). The key is kept in this device’s Keychain. Only the first name (if allowed), age, level, interests and your idea are sent. Pagewing works fully without this.")
             }
         }
+        .pwList()
         .navigationTitle("Story Studio")
         .onAppear(perform: load)
     }
@@ -158,6 +160,7 @@ struct StoryStudioView: View {
 }
 
 struct StoryPreviewView: View {
+    @Environment(\.pw) private var pw
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let story: Story
@@ -178,7 +181,7 @@ struct StoryPreviewView: View {
                         Text(q.prompt).font(.headline)
                         ForEach(Array(q.choices.enumerated()), id: \.offset) { j, c in
                             Label(c, systemImage: j == q.answer ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(j == q.answer ? Theme.leaf : .secondary)
+                                .foregroundStyle(j == q.answer ? pw.success : .secondary)
                         }
                     }
                 }
@@ -196,6 +199,7 @@ struct StoryPreviewView: View {
                 }
             }
         }
+        .pwList()
         .navigationTitle(story.title)
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -166,6 +166,22 @@ public struct RewardSettings: Codable, Sendable, Hashable {
     }
 }
 
+/// The six colour themes a reader can pick. Night is calm and dark for bedtime reading.
+public enum ThemeID: String, Codable, Sendable, CaseIterable {
+    case lagoon, meadow, sunset, berry, sky, night
+
+    public var label: String {
+        switch self {
+        case .lagoon: "Lagoon"
+        case .meadow: "Meadow"
+        case .sunset: "Sunset"
+        case .berry: "Berry"
+        case .sky: "Sky"
+        case .night: "Night"
+        }
+    }
+}
+
 public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
     public var id: UUID
     /// First name only. Pagewing never asks for anything more.
@@ -180,11 +196,17 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
     public var textScale: Double
     public var rewards: RewardSettings
     public var createdAt: Date
+    public var theme: ThemeID
+    /// Avatar ring colour id (see `Ring.all`).
+    public var ring: String
+    /// Avatar background id (see `Backdrop.all`).
+    public var backdrop: String
 
     public init(
         id: UUID = UUID(), firstName: String, age: Int, level: Int? = nil, levelLocked: Bool = false,
-        avatar: String = Avatar.all[0].emoji, interests: [String] = [], font: FontChoice = .standard,
-        textScale: Double = 1.0, rewards: RewardSettings = RewardSettings(), createdAt: Date = Date()
+        avatar: String = Avatar.all[0].emoji, interests: [String] = [], font: FontChoice = .lexend,
+        textScale: Double = 1.0, rewards: RewardSettings = RewardSettings(), createdAt: Date = Date(),
+        theme: ThemeID = .lagoon, ring: String = Ring.all[0].id, backdrop: String = Backdrop.all[0].id
     ) {
         self.id = id
         self.firstName = firstName
@@ -197,6 +219,32 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
         self.textScale = textScale
         self.rewards = rewards
         self.createdAt = createdAt
+        self.theme = theme
+        self.ring = ring
+        self.backdrop = backdrop
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id, firstName, age, level, levelLocked, avatar, interests, font, textScale, rewards, createdAt, theme, ring, backdrop
+    }
+
+    // Fields added after v0.1 decode with defaults so existing family files keep working.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        firstName = try c.decode(String.self, forKey: .firstName)
+        age = try c.decode(Int.self, forKey: .age)
+        level = try c.decode(Int.self, forKey: .level)
+        levelLocked = try c.decodeIfPresent(Bool.self, forKey: .levelLocked) ?? false
+        avatar = try c.decodeIfPresent(String.self, forKey: .avatar) ?? Avatar.all[0].emoji
+        interests = try c.decodeIfPresent([String].self, forKey: .interests) ?? []
+        font = try c.decodeIfPresent(FontChoice.self, forKey: .font) ?? .standard
+        textScale = try c.decodeIfPresent(Double.self, forKey: .textScale) ?? 1
+        rewards = try c.decodeIfPresent(RewardSettings.self, forKey: .rewards) ?? RewardSettings()
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date()
+        theme = try c.decodeIfPresent(ThemeID.self, forKey: .theme) ?? .lagoon
+        ring = try c.decodeIfPresent(String.self, forKey: .ring) ?? Ring.all[0].id
+        backdrop = try c.decodeIfPresent(String.self, forKey: .backdrop) ?? Backdrop.all[0].id
     }
 }
 
