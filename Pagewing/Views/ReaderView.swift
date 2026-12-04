@@ -205,7 +205,22 @@ struct ReaderView: View {
         _story = State(initialValue: story)
         let session = ReaderSession(story: story)
         if demo == .quiz { session.phase = .quiz }
+        // Screenshot setups that only touch this story's free skips (no family data needed).
+        if demo == .skip {
+            session.beginDemo(wordsRead: 2)
+            session.freeSkipsUsed = 1
+            session.skipWord()
+            for _ in 0..<4 { session.tapNextWord() }
+        } else if demo == .trade {
+            session.beginDemo(wordsRead: 5)
+            for _ in 0..<2 {
+                session.freeSkipsUsed += 1
+                session.skipWord()
+                session.tapNextWord()
+            }
+        }
         _session = State(initialValue: session)
+        _showSkips = State(initialValue: demo == .trade)
     }
 
     var body: some View {
@@ -251,17 +266,7 @@ struct ReaderView: View {
     private func start() async {
         switch demo {
         case .reading?: session.beginDemo(wordsRead: 9)
-        case .skip?:
-            session.beginDemo(wordsRead: 2)
-            if model.useSkip(childID: childID, freeUsed: &session.freeSkipsUsed) { session.skipWord() }
-            for _ in 0..<4 { session.tapNextWord() }
-        case .trade?:
-            session.beginDemo(wordsRead: 5)
-            for _ in 0..<2 where model.useSkip(childID: childID, freeUsed: &session.freeSkipsUsed) {
-                session.skipWord()
-                session.tapNextWord()
-            }
-            showSkips = true
+        case .skip?, .trade?: break
         case .quiz?: break
         case .complete?:
             session.beginDemo(wordsRead: 0)
