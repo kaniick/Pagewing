@@ -166,6 +166,31 @@ final class AppTests: XCTestCase {
     }
 
     @MainActor
+    func testListeningSettingsPersist() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("family.json")
+        let model = AppModel(store: FamilyStore(url: url))
+        let child = ChildProfile(firstName: "Ada", age: 5)
+        model.upsert(child)
+        XCTAssertNil(model.child(child.id)?.readingLeniency)
+        XCTAssertEqual(model.child(child.id)?.effectiveLeniency, .easy)
+        XCTAssertEqual(model.child(child.id)?.showIReadIt, true)
+        model.setListening(leniency: .some(.strict), showIReadIt: false, for: child.id)
+        let reloaded = AppModel(store: FamilyStore(url: url))
+        XCTAssertEqual(reloaded.child(child.id)?.readingLeniency, .strict)
+        XCTAssertEqual(reloaded.child(child.id)?.showIReadIt, false)
+        reloaded.setListening(leniency: .some(nil), for: child.id)
+        XCTAssertNil(reloaded.child(child.id)?.readingLeniency)
+    }
+
+    @MainActor
+    func testReaderFollowsAlongForgivinglyAtEasy() {
+        // The read-along at Easy: a misheard short word doesn't stop the page.
+        var t = WordTracker(page: "The big red ball rolled away.", leniency: .easy)
+        t.update(transcript: ["The", "big", "rid", "ball", "rolled", "away"])
+        XCTAssertTrue(t.isComplete)
+    }
+
+    @MainActor
     func testDemoSpellWordIsReady() throws {
         let model = DemoMode.makeModel()
         let ava = try XCTUnwrap(model.children.first)

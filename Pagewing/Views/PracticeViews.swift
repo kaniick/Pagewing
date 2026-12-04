@@ -420,7 +420,7 @@ struct PracticeSessionView: View {
 
     private func heard(_ words: [String]) {
         guard step == .say, let w = current, feedback == nil else { return }
-        guard words.map(Tokenizer.normalize).contains(where: { WordTracker.matches($0, w.word) }) else { return }
+        guard words.map(Tokenizer.normalize).contains(where: { WordTracker.matches($0, w.word, leniency: child?.effectiveLeniency ?? .normal) }) else { return }
         speech.stop()
         let outcome = model.practiceSuccess(wordID: w.id, session: sessionID)
         switch outcome {

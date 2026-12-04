@@ -247,14 +247,21 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
     public var maxSpellingBlanks: Int
 
     public static let defaultMaxSpellingBlanks = 3
+    /// Read-along forgiveness; nil = automatic (Easy for levels 1–6, Normal after).
+    public var readingLeniency: Leniency?
+    /// Show a free "I read it" button when the child has been trying a word for a few seconds.
+    public var showIReadIt: Bool
 
     public init(
         id: UUID = UUID(), firstName: String, age: Int, level: Int? = nil, levelLocked: Bool = false,
         avatar: String = Avatar.all[0].emoji, interests: [String] = [], font: FontChoice = .lexend,
         textScale: Double = 1.0, rewards: RewardSettings = RewardSettings(), createdAt: Date = Date(),
         theme: ThemeID = .lagoon, ring: String = Ring.all[0].id, backdrop: String = Backdrop.all[0].id,
-        spellingEnabled: Bool = true, maxSpellingBlanks: Int = ChildProfile.defaultMaxSpellingBlanks
+        spellingEnabled: Bool = true, maxSpellingBlanks: Int = ChildProfile.defaultMaxSpellingBlanks,
+        readingLeniency: Leniency? = nil, showIReadIt: Bool = true
     ) {
+        self.readingLeniency = readingLeniency
+        self.showIReadIt = showIReadIt
         self.spellingEnabled = spellingEnabled
         self.maxSpellingBlanks = maxSpellingBlanks
         self.id = id
@@ -275,7 +282,7 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case id, firstName, age, level, levelLocked, avatar, interests, font, textScale, rewards, createdAt, theme, ring, backdrop,
-             spellingEnabled, maxSpellingBlanks
+             spellingEnabled, maxSpellingBlanks, readingLeniency, showIReadIt
     }
 
     // Fields added after v0.1 decode with defaults so existing family files keep working.
@@ -288,6 +295,8 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
         levelLocked = try c.decodeIfPresent(Bool.self, forKey: .levelLocked) ?? false
         spellingEnabled = try c.decodeIfPresent(Bool.self, forKey: .spellingEnabled) ?? true
         maxSpellingBlanks = try c.decodeIfPresent(Int.self, forKey: .maxSpellingBlanks) ?? Self.defaultMaxSpellingBlanks
+        readingLeniency = try c.decodeIfPresent(Leniency.self, forKey: .readingLeniency)
+        showIReadIt = try c.decodeIfPresent(Bool.self, forKey: .showIReadIt) ?? true
         avatar = try c.decodeIfPresent(String.self, forKey: .avatar) ?? Avatar.all[0].emoji
         interests = try c.decodeIfPresent([String].self, forKey: .interests) ?? []
         font = try c.decodeIfPresent(FontChoice.self, forKey: .font) ?? .standard

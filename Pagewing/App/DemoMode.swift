@@ -1,10 +1,10 @@
 import Foundation
 import PagewingCore
 
-/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings`.
+/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings|listening|listensettings`.
 /// Uses a throwaway family file in the temp folder, never the real one. Debug builds only.
 enum DemoMode {
-    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings }
+    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings, listening, listensettings }
 
     static var screen: Screen? {
         #if DEBUG

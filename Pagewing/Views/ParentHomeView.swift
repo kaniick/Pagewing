@@ -179,6 +179,11 @@ struct ChildParentDetailView: View {
                     LabeledContent("Best streak", value: "\(stats.bestStreak) days")
                     LabeledContent("Trophies", value: "\(model.trophies(for: child).count) of \(Trophy.all.count)")
                     NavigationLink {
+                        ListeningParentView(childID: childID)
+                    } label: {
+                        LabeledContent("Reading & listening", value: child.readingLeniency?.label ?? "Automatic (\(child.effectiveLeniency.label))")
+                    }
+                    NavigationLink {
                         SkipPracticeParentView(childID: childID)
                     } label: {
                         LabeledContent("Skips & practice words", value: "\(model.practiceList(for: childID).filter { !$0.isMastered }.count) to practise")

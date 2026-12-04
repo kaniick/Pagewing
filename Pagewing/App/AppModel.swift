@@ -174,6 +174,14 @@ final class AppModel {
         return r
     }
 
+    /// Read-along settings. Pass `.some(nil)` for leniency to go back to automatic.
+    func setListening(leniency: Leniency?? = nil, showIReadIt: Bool? = nil, for childID: UUID) {
+        edit(childID) { c in
+            if let leniency { c.readingLeniency = leniency }
+            if let showIReadIt { c.showIReadIt = showIReadIt }
+        }
+    }
+
     func setSpelling(enabled: Bool? = nil, maxBlanks: Int? = nil, for childID: UUID) {
         edit(childID) { c in
             if let enabled { c.spellingEnabled = enabled }

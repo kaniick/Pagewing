@@ -25,12 +25,29 @@ final class ReaderSession {
     /// Words the child skipped or asked to hear. Shown as "helps" at the end.
     var helps: Int { hearCount }
 
+    /// How forgiving the read-along is (from the child's profile).
+    private(set) var leniency: Leniency = .easy
+    /// Parent setting: offer the free "I read it" button.
+    private(set) var allowIReadIt = true
+    /// The free "I read it" button is showing (the child has been trying this word for a bit).
+    private(set) var showIReadIt = false
+    /// Offline speech isn't ready on this device, so the child moves on with "I read it".
+    private(set) var recognizerDown = false
+    /// A short, always-positive note ("Great try! Let's keep going").
+    private(set) var cheer: String?
+    /// Screenshot mode: a fixed microphone level.
+    var demoLevel: Float?
+
     let speech = SpeechReader()
     @ObservationIgnored private let speaker = WordSpeaker()
     @ObservationIgnored private let started = Date()
-    @ObservationIgnored private var failedRestarts = 0
+    @ObservationIgnored private var quickFailures = 0
+    @ObservationIgnored private var taskStarted = Date()
     @ObservationIgnored private var active = false
     @ObservationIgnored private var advancing = false
+    @ObservationIgnored private var stuckSince = Date()
+    @ObservationIgnored private var voiceTicks = 0
+    @ObservationIgnored private var monitor: Task<Void, Never>?
 
     init(story: Story) {
         self.story = story
@@ -39,6 +56,7 @@ final class ReaderSession {
 
     var pageCount: Int { story.pages.count }
     var isListening: Bool { speech.state == .listening }
+    var level: Float { demoLevel ?? speech.level }
     var durationSeconds: Int { Int(Date().timeIntervalSince(started)) }
 
     /// Screenshot mode: no microphone, cursor parked part-way through the first page.
@@ -47,13 +65,23 @@ final class ReaderSession {
         hearCount = 1
     }
 
+    /// Screenshot mode: the listening indicator hearing the child, with "I read it" offered.
+    func beginListeningDemo(wordsRead: Int) {
+        beginDemo(wordsRead: wordsRead)
+        demoLevel = 0.62
+        showIReadIt = true
+    }
+
     var overallProgress: Double {
         guard pageCount > 0 else { return 1 }
         return (Double(pageIndex) + tracker.progress) / Double(pageCount)
     }
 
-    func begin(allowTapMode: Bool) async {
+    func begin(allowTapMode: Bool, leniency: Leniency, allowIReadIt: Bool) async {
         active = true
+        self.leniency = leniency
+        self.allowIReadIt = allowIReadIt
+        tracker.leniency = leniency
         speech.onWords = { [weak self] words in self?.heard(words) }
         speech.onSessionEnded = { [weak self] in self?.sessionEnded() }
         let ok = await speech.requestPermissions()
@@ -61,23 +89,29 @@ final class ReaderSession {
         if !ok {
             permissionDenied = true
             tapMode = allowTapMode
+            recognizerDown = !allowTapMode
             message = allowTapMode
                 ? "Microphone is off, so tap Next word as you read."
-                : "Pagewing needs the microphone and speech recognition to follow along. A grown-up can turn them on in Settings."
+                : "The microphone is off. Tap I read it as you go. A grown-up can turn the microphone on in Settings."
+            showIReadIt = recognizerDown && allowIReadIt
             return
         }
         if !speech.supportsOnDevice {
             tapMode = allowTapMode
+            recognizerDown = !allowTapMode
             message = allowTapMode
-                ? "This device can’t recognise speech offline, so tap Next word as you read."
-                : "This device can’t recognise speech offline. A grown-up can turn on Tap to advance in the parent area."
+                ? "Tap Next word as you read. (Grown-ups: see Reading & listening in the parent area.)"
+                : "Tap I read it as you go. (Grown-ups: offline speech isn’t set up yet; see Reading & listening in the parent area.)"
+            showIReadIt = recognizerDown && allowIReadIt
             return
         }
+        startMonitor()
         listen()
     }
 
     func end() {
         active = false
+        monitor?.cancel()
         speech.stop()
         speaker.stop()
         speech.deactivateSession()
@@ -86,30 +120,93 @@ final class ReaderSession {
     func listen() {
         guard active, !paused, case .reading = phase, !tracker.isComplete else { return }
         tracker.beginSession()
-        let hints = Array(Set(tracker.tokens.map { $0.display.trimmingCharacters(in: .punctuationCharacters) }))
-        speech.start(hints: hints + story.names)
-        if case .unavailable(let why) = speech.state { message = why } else { message = nil }
+        taskStarted = Date()
+        speech.start(hints: hints())
+        if case .unavailable(let why) = speech.state {
+            message = why
+            sessionEnded()   // try again shortly
+        } else {
+            message = nil
+        }
+    }
+
+    /// Current sentence first, then the rest of the page and the story's names.
+    private func hints() -> [String] {
+        let clean = { (t: WordToken) in t.display.trimmingCharacters(in: .punctuationCharacters.union(.symbols)) }
+        let ahead = tracker.tokens.dropFirst(tracker.cursor).prefix(12).map(clean)
+        var seen = Set<String>()
+        return (ahead + tracker.tokens.map(clean) + story.names).filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
     }
 
     private func heard(_ words: [String]) {
         guard case .reading = phase else { return }
+        voiceTicks += 2
         let before = tracker.cursor
         tracker.update(transcript: words)
-        if tracker.cursor != before { failedRestarts = 0 }
+        if tracker.cursor != before { moved() }
         if tracker.isComplete { pageDone() }
     }
 
+    /// A recognition task ended. Never give up: restart straight away, backing off only if tasks fail instantly.
     private func sessionEnded() {
         guard active, !paused, case .reading = phase, !tracker.isComplete, !advancing else { return }
-        failedRestarts += 1
-        if failedRestarts > 4 {
-            message = "Tap the microphone to keep reading."
-            return
-        }
+        if Date().timeIntervalSince(taskStarted) < 1.5 { quickFailures += 1 } else { quickFailures = 0 }
+        let delay = quickFailures == 0 ? 0 : min(2000, 150 * (1 << min(quickFailures, 4)))
+        if quickFailures >= 6 { message = "Getting the microphone ready…" }
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(250))
+            if delay > 0 { try? await Task.sleep(for: .milliseconds(delay)) }
+            guard self.active, !self.paused, !self.speech.isRecognizing else { return }
             self.listen()
         }
+    }
+
+    // MARK: Stuck help
+
+    private func moved() {
+        stuckSince = Date()
+        voiceTicks = 0
+        showIReadIt = recognizerDown && allowIReadIt
+        quickFailures = 0
+        if message != nil, isListening { message = nil }
+    }
+
+    /// Watches for a child trying a word for a while: offers "I read it", then (Easy/Normal) moves on gently.
+    private func startMonitor() {
+        monitor?.cancel()
+        monitor = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard let self else { return }
+                guard self.active, !self.paused, !self.advancing, case .reading = self.phase, self.tracker.current != nil else { continue }
+                if self.speech.level > 0.35 { self.voiceTicks += 1 }
+                let trying = Date().timeIntervalSince(self.stuckSince)
+                if self.allowIReadIt, !self.showIReadIt, trying >= self.leniency.iReadItAfterSeconds, self.voiceTicks >= 3 {
+                    self.showIReadIt = true
+                }
+                if let auto = self.leniency.autoAdvanceSeconds, trying >= auto, self.voiceTicks >= 8 {
+                    self.creditCurrent(cheer: "Great try! Let’s keep going ⭐")
+                }
+            }
+        }
+    }
+
+    /// The free "I read it" tap: moves on without using a skip. Never a negative.
+    func iReadIt() {
+        creditCurrent(cheer: nil)
+    }
+
+    private func creditCurrent(cheer: String?) {
+        guard tracker.current != nil else { return }
+        tracker.advanceByTap()
+        moved()
+        if let cheer {
+            self.cheer = cheer
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(2))
+                if self.cheer == cheer { self.cheer = nil }
+            }
+        }
+        if tracker.isComplete { pageDone() }
     }
 
     /// Says the current word slowly. Listening pauses so the app doesn't hear itself,
@@ -121,8 +218,8 @@ final class ReaderSession {
         speech.stop()
         let clean = word.display.trimmingCharacters(in: .punctuationCharacters.union(.symbols).union(.whitespaces))
         speaker.speak(clean) { [weak self] in
-            guard let self, !self.tapMode, !self.permissionDenied else { return }
-            self.failedRestarts = 0
+            guard let self, !self.tapMode, !self.permissionDenied, !self.recognizerDown else { return }
+            self.quickFailures = 0
             self.listen()
         }
     }
@@ -136,6 +233,7 @@ final class ReaderSession {
         skippedWords.append(SkippedWord(tokens: tracker.tokens, index: idx))
         hearCount += 1
         tracker.advanceByTap()
+        moved()
         if tracker.isComplete { pageDone() }
     }
 
@@ -156,7 +254,8 @@ final class ReaderSession {
     }
 
     func restartListening() {
-        failedRestarts = 0
+        quickFailures = 0
+        moved()
         listen()
     }
 
@@ -171,8 +270,9 @@ final class ReaderSession {
             if self.pageIndex + 1 < self.story.pages.count {
                 self.pageIndex += 1
                 self.skippedOnPage = []
-                self.tracker = WordTracker(page: self.story.pages[self.pageIndex], names: self.story.names)
-                if !self.tapMode && !self.permissionDenied { self.listen() }
+                self.tracker = WordTracker(page: self.story.pages[self.pageIndex], names: self.story.names, leniency: self.leniency)
+                self.moved()
+                if !self.tapMode && !self.permissionDenied && !self.recognizerDown { self.listen() }
             } else {
                 self.speech.deactivateSession()
                 self.phase = .quiz
@@ -182,7 +282,7 @@ final class ReaderSession {
 }
 
 struct ReaderView: View {
-    enum Demo { case reading, quiz, complete, skip, trade }
+    enum Demo { case reading, quiz, complete, skip, trade, listening }
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -205,6 +305,7 @@ struct ReaderView: View {
         _story = State(initialValue: story)
         let session = ReaderSession(story: story)
         if demo == .quiz { session.phase = .quiz }
+        if demo == .listening { session.beginListeningDemo(wordsRead: 7) }
         // Screenshot setups that only touch this story's free skips (no family data needed).
         if demo == .skip {
             session.beginDemo(wordsRead: 2)
@@ -273,7 +374,11 @@ struct ReaderView: View {
         case .complete?:
             session.beginDemo(wordsRead: 0)
             finish(firstTry: story.questions.count)
-        case nil: await session.begin(allowTapMode: model.settings.allowTapToAdvance)
+        case .listening?: break
+        case nil:
+            let child = model.child(childID)
+            await session.begin(allowTapMode: model.settings.allowTapToAdvance,
+                                leniency: child?.effectiveLeniency ?? .easy, allowIReadIt: child?.showIReadIt ?? true)
         }
     }
 
@@ -434,7 +539,11 @@ struct ReaderView: View {
 
     private var controls: some View {
         VStack(spacing: 10) {
-            if let message = session.message {
+            if let cheer = session.cheer {
+                Label(cheer, systemImage: "star.fill")
+                    .font(PWFont.callout).foregroundStyle(pw.ink)
+                    .transition(.opacity)
+            } else if let message = session.message {
                 Text(message)
                     .font(PWFont.callout)
                     .multilineTextAlignment(.center)
@@ -442,21 +551,45 @@ struct ReaderView: View {
                     .padding(.horizontal)
             } else if demo == nil && session.paused {
                 Text("Paused. Tap Listen when you’re ready.").font(PWFont.callout).foregroundStyle(pw.inkSoft)
-            } else if !session.tapMode && !session.permissionDenied && skipBudget.total == 0 {
+            } else if !session.tapMode && !session.permissionDenied && skipBudget.total == 0 && !session.showIReadIt {
                 Label("Out of skips. Hear word can help, or sound it out!", systemImage: "lightbulb.fill")
                     .font(PWFont.callout).foregroundStyle(pw.inkSoft)
             }
+            if (session.isListening || demo == .listening || session.showIReadIt) && session.tracker.current != nil {
+                HStack(spacing: 10) {
+                    if session.isListening || demo == .listening {
+                        ListeningIndicator(level: session.level)
+                    }
+                    Spacer(minLength: 0)
+                    if session.showIReadIt {
+                        Button { session.iReadIt() } label: {
+                            Label("I read it", systemImage: "checkmark")
+                                .font(PWFont.ui(16, .semibold, relativeTo: .headline))
+                                .foregroundStyle(pw.accentInk)
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 44)
+                                .background(pw.accentSoft, in: Capsule())
+                                .overlay(Capsule().strokeBorder(pw.accent, lineWidth: 2))
+                        }
+                        .buttonStyle(.plain)
+                        .transition(.scale.combined(with: .opacity))
+                        .accessibilityHint("Moves to the next word. Doesn’t use a skip.")
+                    }
+                }
+                .frame(maxWidth: 640)
+                .animation(.spring(duration: 0.3), value: session.showIReadIt)
+            }
             HStack(spacing: 8) {
-                if session.tapMode || session.permissionDenied {
+                if session.tapMode {
                     PWBarButton(icon: "arrow.right", title: "Next word", prominent: true) { session.tapNextWord() }
-                } else {
+                } else if !session.permissionDenied && !session.recognizerDown {
                     let listening = session.isListening || demo != nil
                     PWBarButton(icon: listening ? "pause.fill" : "mic.fill", title: listening ? "Pause" : "Listen",
                                 prominent: true, dot: listening) { session.togglePause() }
                 }
                 PWBarButton(icon: "speaker.wave.2.fill", title: "Hear word") { session.hearWord() }
                     .disabled(session.tracker.current == nil)
-                if !session.tapMode && !session.permissionDenied {
+                if !session.tapMode {
                     let budget = skipBudget
                     PWBarButton(icon: "forward.fill", title: "Skip word", badge: "\(budget.total)", dimmed: budget.total == 0) { skipTapped() }
                         .disabled(session.tracker.current == nil)
@@ -470,6 +603,37 @@ struct ReaderView: View {
         .padding(.horizontal)
         .padding(.top, 8)
         .padding(.bottom, 10)
+    }
+}
+
+/// "Listening" with live bars that move with the child's voice, so they know they're being heard.
+struct ListeningIndicator: View {
+    @Environment(\.pw) private var pw
+    let level: Float
+
+    var body: some View {
+        let hearing = level > 0.35
+        HStack(spacing: 8) {
+            Image(systemName: "mic.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(pw.onPrimary)
+                .frame(width: 28, height: 28).background(pw.primary, in: Circle())
+            HStack(alignment: .center, spacing: 3) {
+                ForEach(0..<5, id: \.self) { i in
+                    let shape: [Float] = [0.55, 0.8, 1, 0.8, 0.55]
+                    Capsule().fill(hearing ? pw.primary : pw.inkSoft.opacity(0.5))
+                        .frame(width: 4, height: CGFloat(5 + 18 * min(1, level * shape[i] * 1.3)))
+                }
+            }
+            .frame(height: 24)
+            .animation(.easeOut(duration: 0.12), value: level)
+            Text(hearing ? "I hear you!" : "Listening…")
+                .font(PWFont.ui(15, .semibold, relativeTo: .subheadline))
+                .foregroundStyle(pw.ink)
+        }
+        .padding(.leading, 6).padding(.trailing, 14).padding(.vertical, 6)
+        .background(pw.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(pw.border))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(hearing ? "Listening, hearing you" : "Listening")
     }
 }
 

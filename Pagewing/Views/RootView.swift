@@ -197,6 +197,10 @@ struct DemoRootView: View {
                                     demo: .init(word: word, child: ava, step: screen == .spell ? .spell : .done))
             case .reading:
                 ReaderView(story: story, childID: ava.id, demo: .reading)
+            case .listening:
+                ReaderView(story: story, childID: ava.id, demo: .listening)
+            case .listensettings:
+                NavigationStack { ListeningParentView(childID: ava.id) }
             case .quiz:
                 ReaderView(story: story, childID: ava.id, demo: .quiz)
             case .complete:
@@ -211,6 +215,6 @@ struct DemoRootView: View {
                 NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
             }
         }
-        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings || screen == .spellsettings ? .lagoon : model.theme(for: ava.id))
+        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings || screen == .spellsettings || screen == .listensettings ? .lagoon : model.theme(for: ava.id))
     }
 }
