@@ -150,6 +150,7 @@ final class SkipsTests: XCTestCase {
 
     func testMasteryNeedsThreeSeparateSessions() {
         var (data, id) = family(stories: 0)
+        data.children[0].spellingEnabled = false  // say-only mastery
         Practice.record([SkippedWord(display: "giant", word: "giant", sentence: "")], story: nil, childID: id, data: &data)
         let wordID = data.practice[0].id
         let s1 = UUID(), s2 = UUID(), s3 = UUID()

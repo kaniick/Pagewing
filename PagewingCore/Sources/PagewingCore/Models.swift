@@ -241,13 +241,22 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
     public var ring: String
     /// Avatar background id (see `Backdrop.all`).
     public var backdrop: String
+    /// Practice words: after saying a word, spell it by filling in missing letters.
+    public var spellingEnabled: Bool
+    /// Most letters blanked in a spelling puzzle (a word shorter than this can be spelled in full).
+    public var maxSpellingBlanks: Int
+
+    public static let defaultMaxSpellingBlanks = 3
 
     public init(
         id: UUID = UUID(), firstName: String, age: Int, level: Int? = nil, levelLocked: Bool = false,
         avatar: String = Avatar.all[0].emoji, interests: [String] = [], font: FontChoice = .lexend,
         textScale: Double = 1.0, rewards: RewardSettings = RewardSettings(), createdAt: Date = Date(),
-        theme: ThemeID = .lagoon, ring: String = Ring.all[0].id, backdrop: String = Backdrop.all[0].id
+        theme: ThemeID = .lagoon, ring: String = Ring.all[0].id, backdrop: String = Backdrop.all[0].id,
+        spellingEnabled: Bool = true, maxSpellingBlanks: Int = ChildProfile.defaultMaxSpellingBlanks
     ) {
+        self.spellingEnabled = spellingEnabled
+        self.maxSpellingBlanks = maxSpellingBlanks
         self.id = id
         self.firstName = firstName
         self.age = age
@@ -265,7 +274,8 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, firstName, age, level, levelLocked, avatar, interests, font, textScale, rewards, createdAt, theme, ring, backdrop
+        case id, firstName, age, level, levelLocked, avatar, interests, font, textScale, rewards, createdAt, theme, ring, backdrop,
+             spellingEnabled, maxSpellingBlanks
     }
 
     // Fields added after v0.1 decode with defaults so existing family files keep working.
@@ -276,6 +286,8 @@ public struct ChildProfile: Codable, Sendable, Hashable, Identifiable {
         age = try c.decode(Int.self, forKey: .age)
         level = try c.decode(Int.self, forKey: .level)
         levelLocked = try c.decodeIfPresent(Bool.self, forKey: .levelLocked) ?? false
+        spellingEnabled = try c.decodeIfPresent(Bool.self, forKey: .spellingEnabled) ?? true
+        maxSpellingBlanks = try c.decodeIfPresent(Int.self, forKey: .maxSpellingBlanks) ?? Self.defaultMaxSpellingBlanks
         avatar = try c.decodeIfPresent(String.self, forKey: .avatar) ?? Avatar.all[0].emoji
         interests = try c.decodeIfPresent([String].self, forKey: .interests) ?? []
         font = try c.decodeIfPresent(FontChoice.self, forKey: .font) ?? .standard

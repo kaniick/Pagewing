@@ -261,7 +261,7 @@ struct ReaderView: View {
                 .presentationDragIndicator(.visible)
         }
         .fullScreenCover(item: $practiceWords) { req in
-            PracticeSessionView(childID: childID, only: req.words, demo: false).pwTheme(model.theme(for: childID))
+            PracticeSessionView(childID: childID, only: req.words).pwTheme(model.theme(for: childID))
         }
     }
 

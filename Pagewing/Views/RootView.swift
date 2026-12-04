@@ -189,8 +189,12 @@ struct DemoRootView: View {
                 ReaderView(story: story, childID: ava.id, demo: .skip)
             case .trade:
                 ReaderView(story: story, childID: ava.id, demo: .trade)
-            case .skipsettings:
-                NavigationStack { SkipPracticeParentView(childID: ava.id) }
+            case .skipsettings, .spellsettings:
+                NavigationStack { SkipPracticeParentView(childID: ava.id, demoScrollToSpelling: screen == .spellsettings) }
+            case .spell, .spelldone:
+                let word = model.practiceList(for: ava.id).first { $0.word == "the" }!
+                PracticeSessionView(childID: ava.id, only: nil,
+                                    demo: .init(word: word, child: ava, step: screen == .spell ? .spell : .done))
             case .reading:
                 ReaderView(story: story, childID: ava.id, demo: .reading)
             case .quiz:
@@ -207,6 +211,6 @@ struct DemoRootView: View {
                 NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
             }
         }
-        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings ? .lagoon : model.theme(for: ava.id))
+        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings || screen == .spellsettings ? .lagoon : model.theme(for: ava.id))
     }
 }

@@ -89,6 +89,11 @@ final class AppTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(contrast(t.skipInk, t.surface), 4.5, "\(id) skipped outline and icon on the page")
             XCTAssertGreaterThanOrEqual(contrast(t.accentInk, t.accentSoft), 4.5, "\(id) badge")
             XCTAssertGreaterThanOrEqual(contrast(t.inkSoft, t.surface), 4.5, "\(id) secondary text")
+            // Spelling step: fixed letters on tint, letter tiles on surface, hinted tile on accentSoft, slot borders.
+            XCTAssertGreaterThanOrEqual(contrast(t.ink, t.tint), 4.5, "\(id) spelling fixed letters")
+            XCTAssertGreaterThanOrEqual(contrast(t.ink, t.accentSoft), 4.5, "\(id) hinted tile")
+            XCTAssertGreaterThanOrEqual(contrast(t.success, t.surface), 3, "\(id) spelled slot border")
+            XCTAssertGreaterThanOrEqual(contrast(t.primary, t.surface), 3, "\(id) next blank border")
         }
         XCTAssertTrue(PWTheme.night.isDark)
     }
@@ -134,6 +139,40 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(reloaded.practiceList(for: child.id).count, 1)
         XCTAssertEqual(reloaded.practiceList(for: child.id).first?.storyID, story.id)
         XCTAssertEqual(reloaded.stats(for: try XCTUnwrap(reloaded.child(child.id))).totalStars, before - 15)
+    }
+
+    @MainActor
+    func testSpellingSettingsAndProgressPersist() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("family.json")
+        let model = AppModel(store: FamilyStore(url: url))
+        let child = ChildProfile(firstName: "Ada", age: 7)
+        model.upsert(child)
+        XCTAssertEqual(model.child(child.id)?.spellingEnabled, true)
+        XCTAssertEqual(model.child(child.id)?.maxSpellingBlanks, 3)
+        model.setSpelling(maxBlanks: 99, for: child.id)
+        XCTAssertEqual(model.child(child.id)?.maxSpellingBlanks, 10)
+        model.setSpelling(maxBlanks: 2, for: child.id)
+        XCTAssertTrue(model.addPracticeWord("the", childID: child.id))
+        let word = try XCTUnwrap(model.practiceList(for: child.id).first)
+        XCTAssertEqual(model.practiceSuccess(wordID: word.id, session: UUID()), .counted(1))
+        XCTAssertEqual(model.practiceSpelled(wordID: word.id, session: UUID()), .counted(1))
+        model.setSpelling(enabled: false, for: child.id)
+        let reloaded = AppModel(store: FamilyStore(url: url))
+        XCTAssertEqual(reloaded.child(child.id)?.spellingEnabled, false)
+        XCTAssertEqual(reloaded.child(child.id)?.maxSpellingBlanks, 2)
+        let w = try XCTUnwrap(reloaded.practiceList(for: child.id).first)
+        XCTAssertEqual(w.saySuccesses, 1)
+        XCTAssertEqual(w.spellSuccesses, 1)
+    }
+
+    @MainActor
+    func testDemoSpellWordIsReady() throws {
+        let model = DemoMode.makeModel()
+        let ava = try XCTUnwrap(model.children.first)
+        let the = try XCTUnwrap(model.practiceList(for: ava.id).first { $0.word == "the" })
+        let p = Spelling.puzzle(word: the.display, level: ava.level, spellSuccesses: the.spellSuccesses, maxBlanks: ava.maxSpellingBlanks, seed: 7)
+        XCTAssertEqual(p.masked, "t _ e")
+        XCTAssertNotNil(model.practiceList(for: ava.id).first { $0.word == "giant" }?.masteredAt)
     }
 
     private func contrast(_ a: Color, _ b: Color) -> Double {

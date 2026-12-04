@@ -65,6 +65,9 @@ public struct PracticeWord: Codable, Sendable, Hashable, Identifiable {
     /// Practice sessions in which the word was said correctly (one success per session counts).
     public var successSessions: [UUID]
     public var successDates: [Date]
+    /// Practice sessions in which the word was spelled correctly (one per session counts).
+    public var spellSessions: [UUID]
+    public var spellDates: [Date]
     public var masteredAt: Date?
     public var addedByParent: Bool
 
@@ -84,12 +87,43 @@ public struct PracticeWord: Codable, Sendable, Hashable, Identifiable {
         self.lastSkipped = date
         self.successSessions = []
         self.successDates = []
+        self.spellSessions = []
+        self.spellDates = []
         self.masteredAt = nil
         self.addedByParent = addedByParent
     }
 
     public var isMastered: Bool { masteredAt != nil }
+    /// Say progress (sessions said correctly), capped at the mastery target.
     public var successes: Int { min(successSessions.count, Self.sessionsToMaster) }
+    public var saySuccesses: Int { successes }
+    public var spellSuccesses: Int { min(spellSessions.count, Self.sessionsToMaster) }
+
+    enum CodingKeys: String, CodingKey {
+        case id, childID, word, display, sentence, storyID, storyTitle, skipCount, firstSkipped, lastSkipped,
+             successSessions, successDates, spellSessions, spellDates, masteredAt, addedByParent
+    }
+
+    // Spelling progress arrived in build 107: older lists start at 0 and keep their mastery.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        childID = try c.decode(UUID.self, forKey: .childID)
+        word = try c.decode(String.self, forKey: .word)
+        display = try c.decodeIfPresent(String.self, forKey: .display) ?? word
+        sentence = try c.decodeIfPresent(String.self, forKey: .sentence) ?? ""
+        storyID = try c.decodeIfPresent(String.self, forKey: .storyID)
+        storyTitle = try c.decodeIfPresent(String.self, forKey: .storyTitle)
+        skipCount = try c.decodeIfPresent(Int.self, forKey: .skipCount) ?? 0
+        firstSkipped = try c.decodeIfPresent(Date.self, forKey: .firstSkipped) ?? Date()
+        lastSkipped = try c.decodeIfPresent(Date.self, forKey: .lastSkipped) ?? firstSkipped
+        successSessions = try c.decodeIfPresent([UUID].self, forKey: .successSessions) ?? []
+        successDates = try c.decodeIfPresent([Date].self, forKey: .successDates) ?? []
+        spellSessions = try c.decodeIfPresent([UUID].self, forKey: .spellSessions) ?? []
+        spellDates = try c.decodeIfPresent([Date].self, forKey: .spellDates) ?? []
+        masteredAt = try c.decodeIfPresent(Date.self, forKey: .masteredAt)
+        addedByParent = try c.decodeIfPresent(Bool.self, forKey: .addedByParent) ?? false
+    }
 }
 
 /// A word skipped while reading, before it goes on the practice list.
@@ -205,6 +239,7 @@ public enum Practice {
                 if data.practice[i].isMastered {
                     data.practice[i].masteredAt = nil
                     data.practice[i].successSessions = []
+                    data.practice[i].spellSessions = []
                 }
             } else {
                 data.practice.append(PracticeWord(childID: childID, word: w.word, display: w.display, sentence: w.sentence,
@@ -225,20 +260,46 @@ public enum Practice {
 
     public enum Outcome: Equatable, Sendable { case counted(Int), alreadyCountedThisSession, mastered, notFound }
 
-    /// The child said the word correctly. Counts once per practice session; the third session masters it
-    /// and earns a small XP and star bonus.
+    /// The child said the word correctly. Counts once per practice session.
     @discardableResult
     public static func success(wordID: UUID, session: UUID, data: inout FamilyData, now: Date = Date()) -> Outcome {
+        record(.say, wordID: wordID, session: session, data: &data, now: now)
+    }
+
+    /// The child spelled the word correctly. Counts once per practice session.
+    @discardableResult
+    public static func spelled(wordID: UUID, session: UUID, data: inout FamilyData, now: Date = Date()) -> Outcome {
+        record(.spell, wordID: wordID, session: session, data: &data, now: now)
+    }
+
+    public enum Skill: Sendable { case say, spell }
+
+    /// Whether a word is ready to master: said in 3 sessions, and spelled in 3 when the child's spelling step is on.
+    public static func meetsMastery(_ w: PracticeWord, spellingEnabled: Bool) -> Bool {
+        w.successSessions.count >= PracticeWord.sessionsToMaster
+            && (!spellingEnabled || w.spellSessions.count >= PracticeWord.sessionsToMaster)
+    }
+
+    static func record(_ skill: Skill, wordID: UUID, session: UUID, data: inout FamilyData, now: Date) -> Outcome {
         guard let i = data.practice.firstIndex(where: { $0.id == wordID }) else { return .notFound }
         guard !data.practice[i].isMastered else { return .mastered }
-        guard !data.practice[i].successSessions.contains(session) else { return .alreadyCountedThisSession }
-        data.practice[i].successSessions.append(session)
-        data.practice[i].successDates.append(now)
-        guard data.practice[i].successSessions.count >= PracticeWord.sessionsToMaster else {
-            return .counted(data.practice[i].successSessions.count)
+        let count: Int
+        switch skill {
+        case .say:
+            guard !data.practice[i].successSessions.contains(session) else { return .alreadyCountedThisSession }
+            data.practice[i].successSessions.append(session)
+            data.practice[i].successDates.append(now)
+            count = data.practice[i].successSessions.count
+        case .spell:
+            guard !data.practice[i].spellSessions.contains(session) else { return .alreadyCountedThisSession }
+            data.practice[i].spellSessions.append(session)
+            data.practice[i].spellDates.append(now)
+            count = data.practice[i].spellSessions.count
         }
-        data.practice[i].masteredAt = now
         let childID = data.practice[i].childID
+        let spelling = data.children.first { $0.id == childID }?.spellingEnabled ?? true
+        guard meetsMastery(data.practice[i], spellingEnabled: spelling) else { return .counted(min(count, PracticeWord.sessionsToMaster)) }
+        data.practice[i].masteredAt = now
         var w = data.wallet(for: childID)
         w.bonusXP += masteryXP
         w.bonusStars += masteryStars

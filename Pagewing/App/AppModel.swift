@@ -168,6 +168,20 @@ final class AppModel {
     }
 
     @discardableResult
+    func practiceSpelled(wordID: UUID, session: UUID) -> Practice.Outcome {
+        let r = Practice.spelled(wordID: wordID, session: session, data: &data)
+        save()
+        return r
+    }
+
+    func setSpelling(enabled: Bool? = nil, maxBlanks: Int? = nil, for childID: UUID) {
+        edit(childID) { c in
+            if let enabled { c.spellingEnabled = enabled }
+            if let maxBlanks { c.maxSpellingBlanks = min(max(maxBlanks, 1), 10) }
+        }
+    }
+
+    @discardableResult
     func addPracticeWord(_ text: String, childID: UUID) -> Bool {
         let ok = Practice.add(text, childID: childID, data: &data)
         if ok { save() }
