@@ -35,7 +35,7 @@ animated on the device. Personalised stories keep the emoji cover.
 - Code: `StoryArt` / `KenBurns` in `PagewingCore/StoryArt.swift` (lookup and camera maths, tested on
   Linux), `Pagewing/Story/StoryArtView.swift` (SwiftUI view and effects), `CoverArt` uses page 1
   as the library cover and falls back to the emoji when a story has no art.
-- Source prompts, raw images and the export script live outside the repo in `/workspace/pagewing-art`
+- Source prompts, raw images and the export script are kept outside the repo (not published)
   (`spec_*.py`, `build_prompts.py`, `export.py`).
 
 ## Animation
