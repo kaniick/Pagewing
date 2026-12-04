@@ -256,7 +256,9 @@ struct ReaderView: View {
         .sheet(isPresented: $showSkips) {
             SkipsSheet(childID: childID, freeUsed: session.freeSkipsUsed)
                 .pwTheme(model.theme(for: childID))
-                .presentationDetents([.medium, .large])
+                // Full height so the Trade button is never cut off below the fold.
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
         }
         .fullScreenCover(item: $practiceWords) { req in
             PracticeSessionView(childID: childID, only: req.words, demo: false).pwTheme(model.theme(for: childID))
@@ -544,7 +546,6 @@ struct SkipsSheet: View {
             let progress = model.levelProgress(for: child)
             ScrollView {
                 VStack(spacing: PWSpace.l) {
-                    Capsule().fill(pw.border).frame(width: 40, height: 5).padding(.top, 8)
                     Image(systemName: "forward.fill")
                         .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(pw.skipInk)
@@ -568,9 +569,11 @@ struct SkipsSheet: View {
                     Button("Keep reading") { dismiss() }.buttonStyle(PWButtonStyle(kind: .secondary))
                 }
                 .padding()
+                .padding(.top, PWSpace.l)
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
             .background(PWBackground())
         }
     }
