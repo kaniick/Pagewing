@@ -180,7 +180,7 @@ struct PracticeSessionView: View {
                     VStack(spacing: PWSpace.l) {
                         stepper
                         if step == .say { sayCard(w) } else { spellCard(w) }
-                        PracticeProgress(word: w, spelling: spellingOn)
+                        PracticeProgress(word: progressWord(w), spelling: spellingOn)
                     }
                     .padding(.vertical, 4)
                 }
@@ -366,6 +366,14 @@ struct PracticeSessionView: View {
         }
         .padding(6)
         .background(pw.tint.opacity(0.7), in: RoundedRectangle(cornerRadius: PWRadius.card, style: .continuous))
+    }
+
+    /// Screenshot mode doesn't record anything, so show the spelled try on the progress pills.
+    private func progressWord(_ w: PracticeWord) -> PracticeWord {
+        guard demo?.step == .done else { return w }
+        var copy = w
+        copy.spellSessions.append(UUID())
+        return copy
     }
 
     private func readingFont(_ size: CGFloat) -> Font {
