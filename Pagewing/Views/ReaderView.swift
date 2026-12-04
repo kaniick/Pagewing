@@ -618,9 +618,9 @@ struct ListeningIndicator: View {
                 .frame(width: 28, height: 28).background(pw.primary, in: Circle())
             HStack(alignment: .center, spacing: 3) {
                 ForEach(0..<5, id: \.self) { i in
-                    let shape: [Float] = [0.55, 0.8, 1, 0.8, 0.55]
+                    let shape: [Float] = [0.35, 0.7, 1, 0.6, 0.3]
                     Capsule().fill(hearing ? pw.primary : pw.inkSoft.opacity(0.5))
-                        .frame(width: 4, height: CGFloat(5 + 18 * min(1, level * shape[i] * 1.3)))
+                        .frame(width: 4, height: CGFloat(5 + 18 * min(1, level * shape[i])))
                 }
             }
             .frame(height: 24)
