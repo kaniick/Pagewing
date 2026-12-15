@@ -261,7 +261,7 @@ struct InviteParentSheet: View {
     }
 
     private func send() {
-        let sync = model.sync
+        let sync: FamilySyncController = model.sync
         guard !sync.demo else { return }
         working = true
         error = nil
@@ -394,7 +394,7 @@ struct SyncPrompts: ViewModifier {
     @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {
-        let sync = model.sync
+        let sync: FamilySyncController = model.sync
         content
             .confirmationDialog(
                 "Join \(sync.joinChoice?.familyName ?? "the family")",
