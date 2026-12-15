@@ -229,7 +229,11 @@ final class AppModel {
     }
 
     func ledger(for childID: UUID) -> [LedgerEntry] {
-        data.ledger(for: childID).sorted { $0.date > $1.date }
+        // Newest first. Saved dates only keep whole seconds, so entries from the same second tie;
+        // the one added later comes first.
+        data.ledger.enumerated().filter { $0.element.childID == childID }
+            .sorted { $0.element.date != $1.element.date ? $0.element.date > $1.element.date : $0.offset > $1.offset }
+            .map(\.element)
     }
 
     // MARK: Screen time by hand (parent area). Never touches stars, XP, levels or trophies.

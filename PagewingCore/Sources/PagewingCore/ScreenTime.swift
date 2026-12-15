@@ -69,7 +69,8 @@ public enum ScreenTime {
 
     /// Gifts the child hasn't celebrated yet, oldest first.
     public static func unseenGifts(childID: UUID, data: FamilyData) -> [LedgerEntry] {
-        data.ledger.filter { $0.childID == childID && $0.kind == .bonus && $0.seenByChild == false }.sorted { $0.date < $1.date }
+        data.ledger.filter { $0.childID == childID && $0.kind == .bonus && $0.seenByChild == false }.enumerated().sorted { $0.element.date != $1.element.date ? $0.element.date < $1.element.date : $0.offset < $1.offset }
+            .map(\.element)
     }
 
     public static func markGiftsSeen(childID: UUID, data: inout FamilyData) {

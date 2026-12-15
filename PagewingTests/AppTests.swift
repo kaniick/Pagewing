@@ -185,6 +185,10 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(reloaded.balance(for: child.id).minutes, 6)
         XCTAssertTrue(reloaded.unseenGifts(for: child.id).isEmpty)
         XCTAssertEqual(reloaded.ledger(for: child.id).filter { $0.kind == .bonus }.map(\.givenBy), ["Mom", "Dad"])
+        // Same-second entries: newest added first, and the order survives saving and loading.
+        for _ in 0..<5 {
+            XCTAssertEqual(reloaded.ledger(for: child.id).filter { $0.kind == .bonus }.map(\.givenBy), ["Mom", "Dad"])
+        }
         XCTAssertEqual(reloaded.stats(for: try XCTUnwrap(reloaded.child(child.id))).xp, xp)
         XCTAssertEqual(LedgerText.kind(try XCTUnwrap(reloaded.ledger(for: child.id).first { $0.kind == .bonus })), "Given by Mom")
     }
