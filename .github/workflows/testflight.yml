@@ -116,8 +116,8 @@ jobs:
           ENT="$RUNNER_TEMP/ent" && mkdir -p "$ENT"
           cp Pagewing/Pagewing.entitlements "$ENT/full.plist"
           cp Pagewing/Pagewing.entitlements "$ENT/push.plist"
-          plutil -remove com.apple.developer.icloud-container-identifiers "$ENT/push.plist"
-          plutil -remove com.apple.developer.icloud-services "$ENT/push.plist"
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.developer.icloud-container-identifiers" "$ENT/push.plist"
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.developer.icloud-services" "$ENT/push.plist"
           plutil -create xml1 "$ENT/none.plist"
           attempt() {
             echo "::group::Export with $1 entitlements (PWCloudSync=$2)"
