@@ -166,6 +166,30 @@ final class AppTests: XCTestCase {
     }
 
     @MainActor
+    func testScreenTimeGiveUndoAndUsePersist() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("family.json")
+        let model = AppModel(store: FamilyStore(url: url))
+        let child = ChildProfile(firstName: "Ada", age: 7)
+        model.upsert(child)
+        let xp = model.stats(for: child).xp
+        let gift = try XCTUnwrap(model.giveScreenTime(minutes: 15, to: child.id, note: "Chores", givenBy: "Dad"))
+        XCTAssertEqual(model.balance(for: child.id).minutes, 15)
+        XCTAssertEqual(model.lastGiver, "Dad")
+        XCTAssertEqual(model.unseenGifts(for: child.id).count, 1)
+        XCTAssertEqual(model.markScreenTimeUsed(minutes: 20, by: child.id), 15)
+        XCTAssertEqual(model.undoScreenTimeGift(gift.id), .alreadyUsed(available: 0))
+        model.giveScreenTime(minutes: 10, to: child.id, givenBy: "Mom")
+        XCTAssertEqual(model.deductScreenTime(minutes: 4, from: child.id), 4)
+        model.markGiftsSeen(for: child.id)
+        let reloaded = AppModel(store: FamilyStore(url: url))
+        XCTAssertEqual(reloaded.balance(for: child.id).minutes, 6)
+        XCTAssertTrue(reloaded.unseenGifts(for: child.id).isEmpty)
+        XCTAssertEqual(reloaded.ledger(for: child.id).filter { $0.kind == .bonus }.map(\.givenBy), ["Mom", "Dad"])
+        XCTAssertEqual(reloaded.stats(for: try XCTUnwrap(reloaded.child(child.id))).xp, xp)
+        XCTAssertEqual(LedgerText.kind(try XCTUnwrap(reloaded.ledger(for: child.id).first { $0.kind == .bonus })), "Given by Mom")
+    }
+
+    @MainActor
     func testListeningSettingsPersist() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("family.json")
         let model = AppModel(store: FamilyStore(url: url))

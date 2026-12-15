@@ -127,9 +127,19 @@ struct ChildParentDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let childID: UUID
     @State private var editing = false
-    @State private var grantMinutes = 15
+    @State private var showScreenTime: Bool
+    @State private var lastGift: LedgerEntry?
+    @State private var undoProblem: String?
     @State private var payCents = 100
     @State private var confirmDelete = false
+
+    /// `demoScreenTimeSheet`: screenshot mode opens the screen-time sheet straight away.
+    init(childID: UUID, demoScreenTimeSheet: Bool = false) {
+        self.childID = childID
+        demoReason = demoScreenTimeSheet ? "Great reading week" : ""
+        _showScreenTime = State(initialValue: demoScreenTimeSheet)
+    }
+    private let demoReason: String
 
     var body: some View {
         if let child = model.child(childID) {
@@ -138,16 +148,33 @@ struct ChildParentDetailView: View {
             List {
                 Section("Owed to \(child.firstName)") {
                     if child.rewards.screenTimeEnabled {
-                        LabeledContent("Screen time", value: RewardEngine.formatMinutes(balance.minutes))
-                        Stepper("Grant \(grantMinutes) min", value: $grantMinutes, in: 5...240, step: 5)
-                        HStack {
-                            Button("Grant \(grantMinutes) min") { model.grant(minutes: grantMinutes, to: childID) }
-                                .disabled(balance.minutes <= 0)
-                            Spacer()
-                            Button("Grant all") { model.grant(minutes: balance.minutes, to: childID) }
-                                .disabled(balance.minutes <= 0)
+                        LabeledContent("Screen time", value: RewardEngine.formatMinutes(max(0, balance.minutes)))
+                        Button {
+                            showScreenTime = true
+                        } label: {
+                            Label("Give, remove or mark used…", systemImage: "plus.forwardslash.minus")
                         }
-                        .buttonStyle(.borderless)
+                        if let gift = lastGift, model.ledger(for: childID).contains(where: { $0.id == gift.id }) {
+                            HStack {
+                                Label("Gave \(RewardEngine.formatMinutes(gift.minutes))" + (gift.note.isEmpty ? "" : " · \(gift.note)"),
+                                      systemImage: "checkmark.circle.fill")
+                                    .font(.subheadline)
+                                Spacer()
+                                Button("Undo") {
+                                    if case .alreadyUsed(let left) = model.undoScreenTimeGift(gift.id) {
+                                        undoProblem = "Some of it was already used. \(RewardEngine.formatMinutes(left)) is left; use Remove to take that back."
+                                    } else {
+                                        lastGift = nil
+                                    }
+                                }
+                                .buttonStyle(.borderless)
+                            }
+                        }
+                        NavigationLink {
+                            ScreenTimeHistoryView(childID: childID)
+                        } label: {
+                            Text("Screen time history")
+                        }
                     }
                     if child.rewards.moneyEnabled {
                         LabeledContent("Pocket money", value: RewardEngine.formatMoney(cents: balance.cents, currencyCode: child.rewards.currencyCode))
@@ -166,7 +193,7 @@ struct ChildParentDetailView: View {
                         Text("Only stars, trophies and avatars are on. Turn on screen time or pocket money in Edit.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
-                    Text("Pagewing keeps the tally. Screen time isn’t unlocked automatically: use Grant when you give it.")
+                    Text("Pagewing keeps the tally; it doesn’t unlock iOS Screen Time. Use Mark used when \(child.firstName) spends it so the balance stays right. Gifts never change stars, XP, levels or trophies.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
 
@@ -194,25 +221,19 @@ struct ChildParentDetailView: View {
                     let entries = model.ledger(for: childID)
                     if entries.isEmpty { Text("Nothing yet").foregroundStyle(.secondary) }
                     ForEach(entries) { e in
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(e.note.isEmpty ? label(e.kind) : e.note).font(.subheadline)
-                                Text("\(label(e.kind)) · \(e.date.formatted(date: .abbreviated, time: .shortened))")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            VStack(alignment: .trailing) {
-                                if e.minutes != 0 { Text((e.minutes > 0 ? "+" : "") + RewardEngine.formatMinutes(e.minutes)) }
-                                if e.cents != 0 {
-                                    Text((e.cents > 0 ? "+" : "−") + RewardEngine.formatMoney(cents: abs(e.cents), currencyCode: child.rewards.currencyCode))
+                        LedgerRow(entry: e, currencyCode: child.rewards.currencyCode)
+                            .swipeActions {
+                                if e.kind == .bonus {
+                                    Button("Undo") {
+                                        if case .alreadyUsed(let left) = model.undoScreenTimeGift(e.id) {
+                                            undoProblem = "Some of it was already used. \(RewardEngine.formatMinutes(left)) is left; use Remove to take that back."
+                                        }
+                                    }
+                                    .tint(pw.primary)
+                                } else {
+                                    Button("Delete", role: .destructive) { model.deleteLedgerEntry(e.id) }
                                 }
                             }
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(e.kind == .earned ? pw.success : .secondary)
-                        }
-                        .swipeActions {
-                            Button("Delete", role: .destructive) { model.deleteLedgerEntry(e.id) }
-                        }
                     }
                 }
 
@@ -249,6 +270,18 @@ struct ChildParentDetailView: View {
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { editing = false } } }
                 }
             }
+            .sheet(isPresented: $showScreenTime) {
+                ScreenTimeSheet(childID: childID,
+                                reason: demoReason,
+                                onGave: { lastGift = $0 })
+                    .pwTheme(pw)
+                    .presentationDetents([.large])
+            }
+            .alert("Can’t undo all of it", isPresented: Binding(get: { undoProblem != nil }, set: { if !$0 { undoProblem = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(undoProblem ?? "")
+            }
             .confirmationDialog("Remove \(child.firstName)?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Remove", role: .destructive) {
                     model.remove(childID: childID)
@@ -257,15 +290,6 @@ struct ChildParentDetailView: View {
             } message: {
                 Text("This deletes their progress, reward history and personalised stories from this device.")
             }
-        }
-    }
-
-    private func label(_ kind: LedgerKind) -> String {
-        switch kind {
-        case .earned: "Earned"
-        case .granted: "Screen time granted"
-        case .paid: "Paid out"
-        case .adjustment: "Adjustment"
         }
     }
 }

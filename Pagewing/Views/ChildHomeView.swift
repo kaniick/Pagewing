@@ -15,6 +15,7 @@ struct ChildHomeView: View {
     @State private var showTrophies = false
     @State private var showLooks = false
     @State private var shelfTab: Shelf = .mine
+    @State private var celebrated = false
 
     var body: some View {
         if let child = model.child(childID) {
@@ -30,6 +31,18 @@ struct ChildHomeView: View {
                 .onAppear { if let startTab { shelfTab = startTab } }
                 .sheet(isPresented: $showTrophies) { TrophiesView(childID: child.id).pwTheme(theme) }
                 .sheet(isPresented: $showLooks) { AvatarPickerView(childID: child.id).pwTheme(theme) }
+                .overlay {
+                    // A parent gave screen time by hand: celebrate once, the next time the child opens their profile.
+                    let gifts = model.unseenGifts(for: child.id)
+                    if !gifts.isEmpty && !celebrated {
+                        ScreenTimeCelebration(gifts: gifts, balanceMinutes: max(0, model.balance(for: child.id).minutes)) {
+                            celebrated = true
+                            model.markGiftsSeen(for: child.id)
+                        }
+                        .pwTheme(theme)
+                        .transition(.opacity)
+                    }
+                }
         } else {
             ContentUnavailableView("Reader not found", systemImage: "person.crop.circle.badge.questionmark")
         }

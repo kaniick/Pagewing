@@ -366,6 +366,10 @@ public enum LedgerKind: String, Codable, Sendable {
     case paid
     /// A parent's manual correction, either sign.
     case adjustment
+    /// Screen time a parent gave by hand (positive minutes). Never touches stars, XP, levels or trophies.
+    case bonus
+    /// Screen time a parent took away by hand (negative minutes).
+    case deducted
 }
 
 public struct LedgerEntry: Codable, Sendable, Hashable, Identifiable {
@@ -377,11 +381,17 @@ public struct LedgerEntry: Codable, Sendable, Hashable, Identifiable {
     public var cents: Int
     public var note: String
     public var recordID: UUID?
+    /// Who gave a manual grant ("Mom", "Dad", "Grown-up"); nil for automatic entries.
+    public var givenBy: String?
+    /// For manual gifts: false until the child has seen the celebration. nil for everything else.
+    public var seenByChild: Bool?
 
     public init(
         id: UUID = UUID(), childID: UUID, date: Date = Date(), kind: LedgerKind, minutes: Int = 0,
-        cents: Int = 0, note: String = "", recordID: UUID? = nil
+        cents: Int = 0, note: String = "", recordID: UUID? = nil, givenBy: String? = nil, seenByChild: Bool? = nil
     ) {
+        self.givenBy = givenBy
+        self.seenByChild = seenByChild
         self.id = id
         self.childID = childID
         self.date = date
@@ -415,6 +425,8 @@ public struct AppSettings: Codable, Sendable, Hashable {
     /// Lets the child tap a word to move on when on-device speech recognition isn't available.
     public var allowTapToAdvance: Bool
     public var ai: AIStorySettings
+    /// Last "from" picked when giving screen time by hand ("Mom", "Dad", …), so the sheet remembers it.
+    public var lastGiver: String?
 
     public init(storiesToLevelUp: Int = 4, allowTapToAdvance: Bool = false, ai: AIStorySettings = AIStorySettings()) {
         self.storiesToLevelUp = storiesToLevelUp

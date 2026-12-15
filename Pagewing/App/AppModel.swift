@@ -232,10 +232,49 @@ final class AppModel {
         data.ledger(for: childID).sorted { $0.date > $1.date }
     }
 
-    /// A parent hands over screen time (minutes > 0 reduces what's owed).
+    // MARK: Screen time by hand (parent area). Never touches stars, XP, levels or trophies.
+
+    var lastGiver: String { data.settings.lastGiver ?? "Grown-up" }
+
+    @discardableResult
+    func giveScreenTime(minutes: Int, to childID: UUID, note: String = "", givenBy: String) -> LedgerEntry? {
+        let e = ScreenTime.give(minutes: minutes, to: childID, note: note, givenBy: givenBy, data: &data)
+        if e != nil { data.settings.lastGiver = givenBy; save() }
+        return e
+    }
+
+    @discardableResult
+    func deductScreenTime(minutes: Int, from childID: UUID, note: String = "", givenBy: String? = nil) -> Int {
+        let n = ScreenTime.deduct(minutes: minutes, from: childID, note: note, givenBy: givenBy, data: &data)
+        if n > 0 { save() }
+        return n
+    }
+
+    /// The child used screen time (keeps the balance accurate). Clamped to what's available.
+    @discardableResult
+    func markScreenTimeUsed(minutes: Int, by childID: UUID, note: String = "") -> Int {
+        let n = ScreenTime.markUsed(minutes: minutes, by: childID, note: note, data: &data)
+        if n > 0 { save() }
+        return n
+    }
+
+    /// Kept for older call sites: "grant" used to mean "the child used it".
     func grant(minutes: Int, to childID: UUID, note: String = "") {
-        guard minutes > 0 else { return }
-        data.ledger.append(LedgerEntry(childID: childID, kind: .granted, minutes: -minutes, note: note.isEmpty ? "Screen time used" : note))
+        markScreenTimeUsed(minutes: minutes, by: childID, note: note)
+    }
+
+    @discardableResult
+    func undoScreenTimeGift(_ entryID: UUID) -> ScreenTime.UndoResult {
+        let r = ScreenTime.undo(entryID: entryID, data: &data)
+        if r == .undone { save() }
+        return r
+    }
+
+    func unseenGifts(for childID: UUID) -> [LedgerEntry] { ScreenTime.unseenGifts(childID: childID, data: data) }
+
+    func markGiftsSeen(for childID: UUID) {
+        guard !unseenGifts(for: childID).isEmpty else { return }
+        ScreenTime.markGiftsSeen(childID: childID, data: &data)
         save()
     }
 

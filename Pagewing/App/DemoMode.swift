@@ -1,10 +1,10 @@
 import Foundation
 import PagewingCore
 
-/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings|listening|listensettings`.
+/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings|listening|listensettings|screentime|screentimeledger|screentimetoast`.
 /// Uses a throwaway family file in the temp folder, never the real one. Debug builds only.
 enum DemoMode {
-    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings, listening, listensettings }
+    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings, listening, listensettings, screentime, screentimeledger, screentimetoast }
 
     static var screen: Screen? {
         #if DEBUG
@@ -56,6 +56,17 @@ enum DemoMode {
         }
         if let i = data.children.firstIndex(where: { $0.id == leo.id }) { data.children[i].level = 8 }
         data.ledger.append(LedgerEntry(childID: ava.id, kind: .granted, minutes: -20, note: "Saturday cartoons"))
+        // Screen time given by hand (already celebrated), and one new gift for the celebration screenshot.
+        let twoDaysAgo = cal.date(byAdding: .day, value: -2, to: now) ?? now
+        let yesterday = cal.date(byAdding: .day, value: -1, to: now) ?? now
+        ScreenTime.give(minutes: 10, to: ava.id, note: "Chores", givenBy: "Dad", data: &data, now: twoDaysAgo)
+        ScreenTime.deduct(minutes: 5, from: ava.id, note: "Left toys out", givenBy: "Mom", data: &data, now: yesterday)
+        ScreenTime.markUsed(minutes: 15, by: ava.id, note: "Movie night", data: &data, now: yesterday.addingTimeInterval(3600))
+        ScreenTime.markGiftsSeen(childID: ava.id, data: &data)
+        if screen == .screentimetoast || screen == .screentimeledger {
+            ScreenTime.give(minutes: 15, to: ava.id, note: "Great reading week", givenBy: "Mom", data: &data, now: now.addingTimeInterval(-600))
+        }
+        data.settings.lastGiver = "Mom"
 
         // Skips and practice: one earlier star trade (at level 2) and a few practice words.
         let threeDaysAgo = cal.date(byAdding: .day, value: -3, to: now) ?? now

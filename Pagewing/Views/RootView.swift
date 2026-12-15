@@ -201,6 +201,12 @@ struct DemoRootView: View {
                 ReaderView(story: story, childID: ava.id, demo: .listening)
             case .listensettings:
                 NavigationStack { ListeningParentView(childID: ava.id) }
+            case .screentime:
+                NavigationStack { ChildParentDetailView(childID: ava.id, demoScreenTimeSheet: true) }
+            case .screentimeledger:
+                NavigationStack { ScreenTimeHistoryView(childID: ava.id) }
+            case .screentimetoast:
+                NavigationStack { ChildHomeView(childID: ava.id, onParents: {}) }
             case .quiz:
                 ReaderView(story: story, childID: ava.id, demo: .quiz)
             case .complete:
@@ -215,6 +221,6 @@ struct DemoRootView: View {
                 NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
             }
         }
-        .pwTheme(screen == .parent || screen == .profiles || screen == .skipsettings || screen == .spellsettings || screen == .listensettings ? .lagoon : model.theme(for: ava.id))
+        .pwTheme(screen == .parent || screen == .profiles || [.skipsettings, .spellsettings, .listensettings, .screentime, .screentimeledger].contains(screen) ? .lagoon : model.theme(for: ava.id))
     }
 }
