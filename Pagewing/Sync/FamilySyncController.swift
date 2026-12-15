@@ -19,7 +19,7 @@ import UIKit
 @Observable
 final class FamilySyncController {
     static let containerID = "iCloud.com.innovativeholdings.pagewing"
-    static let payloadKey = "payload"
+    nonisolated static let payloadKey = "payload"
     /// The controller for share links the system hands to the scene delegate.
     static weak var shared: FamilySyncController?
     /// A share link opened before the controller existed (cold launch).
