@@ -202,7 +202,7 @@ struct DemoRootView: View {
             case .listensettings:
                 NavigationStack { ListeningParentView(childID: ava.id) }
             case .screentime:
-                NavigationStack { ChildParentDetailView(childID: ava.id, demoScreenTimeSheet: true) }
+                ScreenTimeSheet(childID: ava.id, reason: "Great reading week", giver: "Mom")
             case .screentimeledger:
                 NavigationStack { ScreenTimeHistoryView(childID: ava.id) }
             case .screentimetoast:
