@@ -55,6 +55,20 @@ struct ParentHomeView: View {
                     Text("Personalised stories")
                 }
 
+                Section {
+                    NavigationLink {
+                        FamilySyncView()
+                    } label: {
+                        HStack {
+                            Label("Family & sync", systemImage: "icloud")
+                            Spacer()
+                            Text(syncSummary).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                } footer: {
+                    Text("Share the same readers with the other parent's iPhone and iPad.")
+                }
+
                 Section("Settings") {
                     let settings = model.settings
                     Stepper("Level up after \(settings.storiesToLevelUp) stories (2+ stars)",
@@ -74,7 +88,7 @@ struct ParentHomeView: View {
 
                 Section("Privacy") {
                     Label("Speech recognition runs on this device only. Voices are never recorded, saved or sent anywhere.", systemImage: "waveform.badge.mic")
-                    Label("Everything is stored on this iPhone or iPad. No accounts, ads, analytics or tracking.", systemImage: "iphone")
+                    Label("Everything is stored on this iPhone or iPad, and in your own iCloud when family sync is on. No accounts, ads, analytics or tracking.", systemImage: "iphone")
                     Label("Story Studio sends only what you allow (first name, age, level, interests and your idea) to the AI service you choose.", systemImage: "wand.and.stars")
                 }
                 .font(.footnote)
@@ -96,6 +110,17 @@ struct ParentHomeView: View {
             .sheet(isPresented: $changingPIN) {
                 ParentGateView(mode: .change) { changingPIN = false }
             }
+        }
+    }
+
+    private var syncSummary: String {
+        let sync = model.sync!
+        guard sync.isAvailable || sync.demo else { return "Not set up" }
+        switch sync.status {
+        case .idle where sync.membership != nil: return "On"
+        case .syncing: return "Syncing…"
+        case .problem: return "Needs attention"
+        default: return "Off"
         }
     }
 

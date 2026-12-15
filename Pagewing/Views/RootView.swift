@@ -7,12 +7,13 @@ struct RootView: View {
     @State private var showParentGate = false
     @State private var showParentArea = false
     @State private var showSetup = false
+    @State private var showJoin = false
 
     var body: some View {
         NavigationStack {
             Group {
                 if model.children.isEmpty {
-                    WelcomeView { showSetup = true }
+                    WelcomeView(onStart: { showSetup = true }, onJoin: { showJoin = true })
                 } else {
                     ProfilePickerView(onPick: { activeChild = $0 }, onParents: { showParentGate = true })
                 }
@@ -35,12 +36,17 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showSetup) {
             FirstRunSetupView().pwTheme(.lagoon)
         }
+        .sheet(isPresented: $showJoin) {
+            JoinFamilyView().pwTheme(.lagoon)
+        }
+        .syncPrompts()
     }
 }
 
 struct WelcomeView: View {
     @Environment(\.pw) private var pw
     let onStart: () -> Void
+    var onJoin: () -> Void = {}
 
     var body: some View {
         ScrollView {
@@ -58,13 +64,22 @@ struct WelcomeView: View {
                         feature("books.vertical.fill", "63 stories across 12 levels, ages 4 to 16, plus stories written just for your child.")
                         feature("lock.fill", "A parent PIN protects rewards and settings.")
                         feature("hand.raised.fill", "No accounts, ads or tracking. Voices are never recorded.")
+                        feature("icloud.fill", "Both parents' iPhones and iPads stay in sync through your own iCloud.")
                     }
                 }
                 .padding(.horizontal)
-                Button("Grown-up setup", action: onStart)
-                    .buttonStyle(PWButtonStyle())
-                    .padding(.horizontal)
-                    .padding(.bottom, 40)
+                VStack(spacing: PWSpace.m) {
+                    Button("Set up a new family", action: onStart)
+                        .buttonStyle(PWButtonStyle())
+                    Button("Join a family", action: onJoin)
+                        .buttonStyle(PWButtonStyle(kind: .secondary))
+                    Text("Joining shares the same readers, stars and screen time with the other parent's iPhone and iPad through iCloud.")
+                        .font(PWFont.caption)
+                        .foregroundStyle(pw.inkSoft)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 40)
             }
             .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
@@ -95,6 +110,10 @@ struct FirstRunSetupView: View {
             NavigationStack {
                 ChildEditorView(child: nil) { child in
                     model.upsert(child)
+                    // A new family syncs from the start, so the other parent can be invited later.
+                    if model.sync.isAvailable, model.sync.membership == nil {
+                        Task { await model.sync.setUpFamily() }
+                    }
                     dismiss()
                 }
                 .toolbar {
@@ -219,8 +238,16 @@ struct DemoRootView: View {
                 ParentHomeView()
             case .profiles:
                 NavigationStack { ProfilePickerView(onPick: { _ in }, onParents: {}) }
+            case .familysync, .familysyncjoined:
+                NavigationStack { FamilySyncView() }
+            case .invite:
+                InviteParentSheet()
+            case .welcome:
+                NavigationStack { WelcomeView(onStart: {}, onJoin: {}) }
+            case .join:
+                JoinFamilyView()
             }
         }
-        .pwTheme(screen == .parent || screen == .profiles || [.skipsettings, .spellsettings, .listensettings, .screentime, .screentimeledger].contains(screen) ? .lagoon : model.theme(for: ava.id))
+        .pwTheme(screen == .parent || screen == .profiles || [.skipsettings, .spellsettings, .listensettings, .screentime, .screentimeledger, .familysync, .familysyncjoined, .invite, .welcome, .join].contains(screen) ? .lagoon : model.theme(for: ava.id))
     }
 }

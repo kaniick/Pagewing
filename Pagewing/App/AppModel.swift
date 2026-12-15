@@ -11,11 +11,16 @@ final class AppModel {
     var lastSaveError: String?
 
     @ObservationIgnored private let store: FamilyStore
+    /// Family sync through iCloud. Off for tests and screenshot mode (sync: false).
+    @ObservationIgnored private(set) var sync: FamilySyncController!
 
-    init(store: FamilyStore = FamilyStore(url: FamilyStore.defaultURL()), bundled: [Story] = StoryLibrary.bundled) {
+    init(store: FamilyStore = FamilyStore(url: FamilyStore.defaultURL()), bundled: [Story] = StoryLibrary.bundled, sync: Bool = false) {
+        // Set before loading: per-device wallet counters are booked to this id.
+        DeviceIdentity.current = FamilySyncController.deviceID()
         self.store = store
         self.bundled = bundled
         self.data = store.load()
+        self.sync = FamilySyncController(model: self, enabled: sync)
     }
 
     private func save() {
@@ -25,6 +30,19 @@ final class AppModel {
         } catch {
             lastSaveError = error.localizedDescription
         }
+        sync?.localDataChanged()
+    }
+
+    /// Replaces the whole family (changes fetched from iCloud, or joining a family) and saves it.
+    func replaceAll(with newData: FamilyData, fromSync: Bool) {
+        data = newData
+        do {
+            try store.save(data)
+            lastSaveError = nil
+        } catch {
+            lastSaveError = error.localizedDescription
+        }
+        if !fromSync { sync?.localDataChanged() }
     }
 
     // MARK: Children

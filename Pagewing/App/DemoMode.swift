@@ -1,10 +1,10 @@
 import Foundation
 import PagewingCore
 
-/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings|listening|listensettings|screentime|screentimeledger|screentimetoast`.
+/// Screenshot mode for the simulator: `-PWScreen library|reading|quiz|complete|trophies|avatar|parent|profiles|night|skip|trade|practice|skipsettings|spell|spelldone|spellsettings|listening|listensettings|screentime|screentimeledger|screentimetoast|familysync|familysyncjoined|invite|welcome|join`.
 /// Uses a throwaway family file in the temp folder, never the real one. Debug builds only.
 enum DemoMode {
-    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings, listening, listensettings, screentime, screentimeledger, screentimetoast }
+    enum Screen: String { case library, reading, quiz, complete, trophies, avatar, parent, profiles, night, skip, trade, practice, skipsettings, spell, spelldone, spellsettings, listening, listensettings, screentime, screentimeledger, screentimetoast, familysync, familysyncjoined, invite, welcome, join }
 
     static var screen: Screen? {
         #if DEBUG
@@ -97,7 +97,21 @@ enum DemoMode {
         Progression.syncTrophies(childID: ava.id, data: &data)
         Progression.syncTrophies(childID: leo.id, data: &data)
         try? store.save(data)
-        return AppModel(store: store)
+        let model = AppModel(store: store)
+        switch screen {
+        case .familysync, .invite:
+            model.sync.showDemo(role: .owner, rows: [
+                .init(id: "1", name: "Sam Parker", detail: "Joined", joined: true, participant: nil)
+            ])
+        case .familysyncjoined:
+            model.sync.showDemo(role: .participant, rows: [])
+        case .join, .welcome:
+            model.sync.showDemo(role: .owner, rows: [])
+            model.sync.demoSignedOut()
+        default:
+            break
+        }
+        return model
     }
 
     /// The level 3 story Ava reads in the reading, quiz and completion screenshots.

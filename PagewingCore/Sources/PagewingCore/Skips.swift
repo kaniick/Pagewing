@@ -20,18 +20,103 @@ public struct StarSpend: Codable, Sendable, Hashable, Identifiable {
     }
 }
 
+/// One device's share of a wallet. Every field only ever grows, so two copies merge by taking the
+/// larger of each field (a grow-only counter per device): no skip, star or XP is ever lost or doubled.
+public struct WalletCounter: Codable, Sendable, Hashable {
+    public var skipsAdded: Int
+    public var skipsUsed: Int
+    public var starsAdded: Int
+    public var starsRemoved: Int
+    public var xpAdded: Int
+    public var xpRemoved: Int
+
+    public init(skipsAdded: Int = 0, skipsUsed: Int = 0, starsAdded: Int = 0, starsRemoved: Int = 0, xpAdded: Int = 0, xpRemoved: Int = 0) {
+        self.skipsAdded = skipsAdded
+        self.skipsUsed = skipsUsed
+        self.starsAdded = starsAdded
+        self.starsRemoved = starsRemoved
+        self.xpAdded = xpAdded
+        self.xpRemoved = xpRemoved
+    }
+
+    public func merged(with o: WalletCounter) -> WalletCounter {
+        WalletCounter(skipsAdded: max(skipsAdded, o.skipsAdded), skipsUsed: max(skipsUsed, o.skipsUsed),
+                      starsAdded: max(starsAdded, o.starsAdded), starsRemoved: max(starsRemoved, o.starsRemoved),
+                      xpAdded: max(xpAdded, o.xpAdded), xpRemoved: max(xpRemoved, o.xpRemoved))
+    }
+}
+
 /// Per-child counters: skips bought and not yet used, plus bonuses earned by mastering practice words.
+/// Stored per device (see WalletCounter) so phones and tablets that change it at the same time
+/// can be merged without losing anything. Reading and writing the totals works as before; a change
+/// is booked to DeviceIdentity.current.
 public struct SkipWallet: Codable, Sendable, Hashable {
     public var childID: UUID
-    public var bankedSkips: Int
-    public var bonusStars: Int
-    public var bonusXP: Int
+    public var counters: [String: WalletCounter]
 
     public init(childID: UUID, bankedSkips: Int = 0, bonusStars: Int = 0, bonusXP: Int = 0) {
         self.childID = childID
+        self.counters = [:]
         self.bankedSkips = bankedSkips
         self.bonusStars = bonusStars
         self.bonusXP = bonusXP
+    }
+
+    public var bankedSkips: Int {
+        get { counters.values.reduce(0) { $0 + $1.skipsAdded - $1.skipsUsed } }
+        set { book(newValue - bankedSkips) { c, up in if up > 0 { c.skipsAdded += up } else { c.skipsUsed -= up } } }
+    }
+
+    public var bonusStars: Int {
+        get { counters.values.reduce(0) { $0 + $1.starsAdded - $1.starsRemoved } }
+        set { book(newValue - bonusStars) { c, up in if up > 0 { c.starsAdded += up } else { c.starsRemoved -= up } } }
+    }
+
+    public var bonusXP: Int {
+        get { counters.values.reduce(0) { $0 + $1.xpAdded - $1.xpRemoved } }
+        set { book(newValue - bonusXP) { c, up in if up > 0 { c.xpAdded += up } else { c.xpRemoved -= up } } }
+    }
+
+    private mutating func book(_ delta: Int, _ apply: (inout WalletCounter, Int) -> Void) {
+        guard delta != 0 else { return }
+        let key = DeviceIdentity.current
+        var c = counters[key] ?? WalletCounter()
+        apply(&c, delta)
+        counters[key] = c
+    }
+
+    /// Both devices' changes, each counted once.
+    public func merged(with other: SkipWallet) -> SkipWallet {
+        var out = self
+        for (key, c) in other.counters {
+            out.counters[key] = out.counters[key].map { $0.merged(with: c) } ?? c
+        }
+        return out
+    }
+
+    enum CodingKeys: String, CodingKey { case childID, counters, bankedSkips, bonusStars, bonusXP }
+
+    // Files from before family sync hold plain totals; they become this device's opening balance.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        childID = try c.decode(UUID.self, forKey: .childID)
+        counters = try c.decodeIfPresent([String: WalletCounter].self, forKey: .counters) ?? [:]
+        if counters.isEmpty {
+            let b = try c.decodeIfPresent(Int.self, forKey: .bankedSkips) ?? 0
+            let s = try c.decodeIfPresent(Int.self, forKey: .bonusStars) ?? 0
+            let x = try c.decodeIfPresent(Int.self, forKey: .bonusXP) ?? 0
+            if b != 0 || s != 0 || x != 0 {
+                counters["legacy-" + DeviceIdentity.current] = WalletCounter(
+                    skipsAdded: max(0, b), skipsUsed: max(0, -b), starsAdded: max(0, s), starsRemoved: max(0, -s),
+                    xpAdded: max(0, x), xpRemoved: max(0, -x))
+            }
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(childID, forKey: .childID)
+        try c.encode(counters, forKey: .counters)
     }
 }
 

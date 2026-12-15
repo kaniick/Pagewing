@@ -103,38 +103,54 @@ jobs:
             CURRENT_PROJECT_VERSION="${{ steps.version.outputs.build }}" \
             -quiet
 
-      - name: Carry the entitlements into the archive
+      - name: Sign and upload to TestFlight
         if: steps.secrets.outputs.ready == 'true'
-        # The archive is unsigned, so it has no entitlements for the export to keep. An ad-hoc
-        # signature carries Pagewing.entitlements (iCloud/CloudKit, push); the export then re-signs
-        # with the cloud-managed distribution certificate and a profile that has those capabilities.
+        # The archive is unsigned, so an ad-hoc signature first carries the entitlements for the export to
+        # keep; the export then re-signs with the cloud-managed distribution certificate.
+        # Family sync needs the iCloud container iCloud.com.innovativeholdings.pagewing assigned to the App ID
+        # (done once in the Apple Developer portal, see docs/family-sync.md). Until it is, the cloud signing
+        # can't make a profile with iCloud, so the build falls back to push-only, then no entitlements, and
+        # sets PWCloudSync=NO so the app shows family sync as "not available yet" instead of failing.
         run: |
           APP="$RUNNER_TEMP/Pagewing.xcarchive/Products/Applications/Pagewing.app"
-          if [ -d "$APP/Frameworks" ]; then
-            find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign --force --sign - {} \;
-          fi
-          codesign --force --sign - --entitlements Pagewing/Pagewing.entitlements --generate-entitlement-der "$APP"
-          codesign -d --entitlements - --xml "$APP" | plutil -p - || true
-
-      - name: Upload to TestFlight
-        if: steps.secrets.outputs.ready == 'true'
-        run: |
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Pagewing.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-          echo "Signed entitlements:"
+          ENT="$RUNNER_TEMP/ent" && mkdir -p "$ENT"
+          cp Pagewing/Pagewing.entitlements "$ENT/full.plist"
+          cp Pagewing/Pagewing.entitlements "$ENT/push.plist"
+          plutil -remove com.apple.developer.icloud-container-identifiers "$ENT/push.plist"
+          plutil -remove com.apple.developer.icloud-services "$ENT/push.plist"
+          plutil -create xml1 "$ENT/none.plist"
+          attempt() {
+            echo "::group::Export with $1 entitlements (PWCloudSync=$2)"
+            /usr/libexec/PlistBuddy -c "Set :PWCloudSync $2" "$APP/Info.plist"
+            if [ -d "$APP/Frameworks" ]; then
+              find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign --force --sign - {} \;
+            fi
+            codesign --force --sign - --entitlements "$ENT/$1.plist" --generate-entitlement-der "$APP"
+            rm -rf "$RUNNER_TEMP/export"
+            local ok=0
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/Pagewing.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+              -exportPath "$RUNNER_TEMP/export" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
+              -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID" || ok=$?
+            echo "::endgroup::"
+            return $ok
+          }
+          if attempt full YES; then MODE="with family sync (iCloud + push)"
+          elif attempt push NO; then MODE="WITHOUT family sync: the iCloud container isn't assigned to the App ID yet"
+          elif attempt none NO; then MODE="WITHOUT family sync or push: the App ID is missing iCloud and push"
+          else exit 1; fi
+          echo "::notice title=Pagewing build::Exported $MODE"
           IPA=$(ls "$RUNNER_TEMP"/export/*.ipa 2>/dev/null | head -1)
           if [ -n "$IPA" ]; then
             mkdir -p "$RUNNER_TEMP/ipa" && unzip -q -o "$IPA" -d "$RUNNER_TEMP/ipa"
             codesign -d --entitlements - --xml "$RUNNER_TEMP"/ipa/Payload/*.app | plutil -p - || true
           fi
-          echo "### Uploaded Pagewing ${{ steps.version.outputs.marketing }} (${{ steps.version.outputs.build }}) to TestFlight" >> "$GITHUB_STEP_SUMMARY"
-          echo "Apple processes it for 5–30 minutes before it shows in TestFlight." >> "$GITHUB_STEP_SUMMARY"
+          echo "### Pagewing ${{ steps.version.outputs.marketing }} (${{ steps.version.outputs.build }}) $MODE" >> "$GITHUB_STEP_SUMMARY"
+          echo "Uploaded unless this was a provisioning check. Apple processes it for 5–30 minutes before it shows in TestFlight." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove the key
         if: always()
