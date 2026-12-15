@@ -13,6 +13,11 @@ name: TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to TestFlight (off = only sign and export, to check provisioning)
+        type: boolean
+        default: true
   push:
     tags: ['v*']
 
@@ -67,6 +72,9 @@ jobs:
           printf '%s' "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
           chmod 600 "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
           sed "s/TEAM_ID/$APPLE_TEAM_ID/" ci/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" = "false" ]; then
+            /usr/libexec/PlistBuddy -c "Set :destination export" "$RUNNER_TEMP/ExportOptions.plist"
+          fi
 
       - name: Select Xcode 26
         if: steps.secrets.outputs.ready == 'true'
@@ -95,6 +103,19 @@ jobs:
             CURRENT_PROJECT_VERSION="${{ steps.version.outputs.build }}" \
             -quiet
 
+      - name: Carry the entitlements into the archive
+        if: steps.secrets.outputs.ready == 'true'
+        # The archive is unsigned, so it has no entitlements for the export to keep. An ad-hoc
+        # signature carries Pagewing.entitlements (iCloud/CloudKit, push); the export then re-signs
+        # with the cloud-managed distribution certificate and a profile that has those capabilities.
+        run: |
+          APP="$RUNNER_TEMP/Pagewing.xcarchive/Products/Applications/Pagewing.app"
+          if [ -d "$APP/Frameworks" ]; then
+            find "$APP/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign --force --sign - {} \;
+          fi
+          codesign --force --sign - --entitlements Pagewing/Pagewing.entitlements --generate-entitlement-der "$APP"
+          codesign -d --entitlements - --xml "$APP" | plutil -p - || true
+
       - name: Upload to TestFlight
         if: steps.secrets.outputs.ready == 'true'
         run: |
@@ -106,6 +127,12 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "Signed entitlements:"
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa 2>/dev/null | head -1)
+          if [ -n "$IPA" ]; then
+            mkdir -p "$RUNNER_TEMP/ipa" && unzip -q -o "$IPA" -d "$RUNNER_TEMP/ipa"
+            codesign -d --entitlements - --xml "$RUNNER_TEMP"/ipa/Payload/*.app | plutil -p - || true
+          fi
           echo "### Uploaded Pagewing ${{ steps.version.outputs.marketing }} (${{ steps.version.outputs.build }}) to TestFlight" >> "$GITHUB_STEP_SUMMARY"
           echo "Apple processes it for 5–30 minutes before it shows in TestFlight." >> "$GITHUB_STEP_SUMMARY"
 
